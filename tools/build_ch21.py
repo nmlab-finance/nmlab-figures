@@ -120,7 +120,7 @@ LABELS = {
         accepted="Un actif accepté parce que\\nd'autres l'accepteront.",
         infl="Inflation zone euro", date="oct. 2022", later="un an plus tard",
         before="100 €", after="≈ 90 €",
-        note="Dix biens exigent 45 prix bilatéraux, un seul avec une unité monétaire ; l'inflation érode\\n"
+        note="Dix biens exigent 45 prix bilatéraux, dix avec une unité monétaire ; l'inflation érode\\n"
              "ensuite le pouvoir d'achat conservé."),
     "en": dict(
         title="Three functions, three tests",
@@ -131,7 +131,7 @@ LABELS = {
         accepted="An asset accepted because\\nothers will accept it.",
         infl="Euro-area inflation", date="Oct. 2022", later="a year later",
         before="€100", after="≈ €90",
-        note="Ten goods require 45 bilateral prices, just one with a monetary unit; inflation then\\n"
+        note="Ten goods require 45 bilateral prices, ten with a monetary unit; inflation then\\n"
              "erodes the purchasing power stored."),
 }
 

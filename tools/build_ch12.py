@@ -197,7 +197,7 @@ LABELS = {
         mult_slow="× 1,43",
         gap="+ 39 %\\nde revenu",
         note="Un écart de 1,4 point de croissance annuelle — le prix du ralentissement — laisse une génération\\n"
-             "39 % plus pauvre. C'est pourquoi la productivité est « presque tout » (Krugman)."),
+             "28 % plus pauvre. C'est pourquoi la productivité est « presque tout » (Krugman)."),
     "en": dict(
         title="Why 1.4 points change a life",
         sub="Two economies over one generation (25 years)",
@@ -209,7 +209,7 @@ LABELS = {
         mult_slow="× 1.43",
         gap="+ 39%\\nin income",
         note="A gap of 1.4 points of annual growth — the price of the slowdown — leaves a generation\\n"
-             "39% poorer. That is why productivity is « almost everything » (Krugman)."),
+             "28% poorer. That is why productivity is « almost everything » (Krugman)."),
 }
 
 def build_figure(years: list[int], golden: list[float], slow: list[float], lang: str) -> Figure:
@@ -266,7 +266,7 @@ LABELS = {
         ylab="part de la force motrice des usines électrifiée, %",
         cats=["1899", "années 1920"],
         value_labels=["< 5 %", "53 %"],
-        span="≈ 40 ans",
+        span="≈ 40 ans après Edison (1882)",
         note="La première centrale d'Edison ouvre en 1882 ; il faut attendre les années 1920 pour que la moitié des usines\\n"
              "soit électrifiée — et que la productivité décolle. Toute technologie générale met une génération. Source : Paul David (1990)."),
     "en": dict(
@@ -275,7 +275,7 @@ LABELS = {
         ylab="share of factory mechanical drive electrified, %",
         cats=["1899", "1920s"],
         value_labels=["< 5%", "53%"],
-        span="≈ 40 years",
+        span="≈ 40 years after Edison (1882)",
         note="Edison's first power station opens in 1882; it takes until the 1920s for half of factories to be\\n"
              "electrified — and for productivity to take off. Every general technology takes a generation. Source: Paul David (1990)."),
 }

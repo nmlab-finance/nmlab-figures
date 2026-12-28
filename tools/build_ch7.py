@@ -63,11 +63,11 @@ LABELS = {
     "fr": dict(title="Deux lundis",
                sub="Les mêmes chiffres, gratuits, aux mêmes heures — deux méthodes",
                note="Au bout d'un an, le premier aura « suivi les marchés » ; le second saura où il en est —\\n"
-                    "en y ayant passé dix fois moins de temps."),
+                    "en y ayant passé cinq fois moins de temps."),
     "en": dict(title="Two Mondays",
                sub="The same figures, free, at the same hours — two methods",
                note="After a year, the first will have « followed the markets »; the second will know where things stand —\\n"
-                    "having spent ten times less time on it."),
+                    "having spent five times less time on it."),
 }
 
 def build_figure(content: dict, lang: str) -> Figure:

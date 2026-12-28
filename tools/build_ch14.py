@@ -282,7 +282,7 @@ DATA_4 = '''def load_dividend() -> tuple[list[float], list[float]]:
     Demographic boost and achieved GDP-per-capita growth: East Asia vs Latin America
     (Bloom & Williamson 1998 ; Bloom, Canning & Sevilla 2003)."""
     boost = [1.6, 1.1]
-    growth = [6.8, 0.7]
+    growth = [6.11, 0.7]
     return boost, growth
 
 boost, growth = load_dividend()'''
@@ -297,7 +297,7 @@ LABELS = {
         ylab="points de croissance annuelle",
         cats=["Asie de l'Est", "Amérique latine"],
         boost="coup de pouce démographique", growth="croissance du PIB par habitant",
-        boost_labels=["1,6 pt", "1,1 pt"], growth_labels=["6,8 %", "0,7 %"],
+        boost_labels=["1,6 pt", "1,1 pt"], growth_labels=["6,1 %", "0,7 %"],
         note="L'Amérique latine a reçu un coup de pouce démographique proche de celui de l'Asie — et a crû huit fois\\n"
              "moins vite. La démographie ouvre une fenêtre ; elle ne la traverse pas à votre place. Sources : Bloom &\\n"
              "Williamson (1998) ; Bloom, Canning & Sevilla (2003)."),
@@ -307,7 +307,7 @@ LABELS = {
         ylab="points of annual growth",
         cats=["East Asia", "Latin America"],
         boost="demographic boost", growth="GDP-per-capita growth",
-        boost_labels=["1.6 pt", "1.1 pt"], growth_labels=["6.8%", "0.7%"],
+        boost_labels=["1.6 pt", "1.1 pt"], growth_labels=["6.1%", "0.7%"],
         note="Latin America got a demographic boost close to Asia's — and grew eight times more slowly. Demography\\n"
              "opens a window; it does not climb through it for you. Sources: Bloom & Williamson (1998); Bloom,\\n"
              "Canning & Sevilla (2003)."),

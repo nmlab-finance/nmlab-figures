@@ -328,7 +328,7 @@ LABELS = {
         xword="an", ann_stock="le stock monte toujours :\\n1 000 → 1 910",
         ann_flow="le flux se tarit :\\ndéficit divisé par 3",
         note="Chiffres fictifs. Tant que le flux est un déficit, le stock grossit : la dette ne se stabilise qu'au retour à\\n"
-             "l'équilibre, et ne recule qu'en excédent (ou si le PIB croît plus vite qu'elle)."),
+             "l'équilibre, et ne recule qu'en excédent."),
     "en": dict(
         title="The deficit falls, the debt rises anyway",
         sub="Imaginary country — each annual deficit (flow) adds to the debt (stock)",
@@ -336,7 +336,7 @@ LABELS = {
         xword="yr", ann_stock="the stock keeps rising:\\n1,000 → 1,910",
         ann_flow="the flow dries up:\\ndeficit divided by 3",
         note="Fictional figures. As long as the flow is a deficit, the stock grows: the debt stabilizes only when the budget\\n"
-             "balances, and falls only in surplus (or when GDP grows faster than it)."),
+             "balances, and falls only in surplus."),
 }
 
 def build_figure(country: dict, lang: str) -> Figure:

@@ -41,8 +41,8 @@ LABELS = {
         ylab="taux d'épargne des ménages, % du revenu",
         mean="moyenne longue : 8,4 %",
         covid="31,8 % — avril 2020",
-        today="3,0 %\\naujourd'hui",
-        note="À 3 % aujourd'hui, deux fois et demie sous sa moyenne de long terme. Le bond de 2020 : de l'épargne forcée,\\n"
+        today="{v} %\\naujourd'hui",
+        note="Loin sous sa moyenne de long terme. Le bond de 2020 : de l'épargne forcée,\\n"
              "vite dépensée. Source : BEA via FRED (PSAVERT)."),
     "en": dict(
         title="American household saving, over sixty years",
@@ -50,8 +50,8 @@ LABELS = {
         ylab="household saving rate, % of income",
         mean="long-run average: 8.4%",
         covid="31.8% — April 2020",
-        today="3.0%\\ntoday",
-        note="At 3% today, two and a half times below its long-run average. The 2020 spike was forced saving,\\n"
+        today="{v}%\\ntoday",
+        note="Far below its long-run average. The 2020 spike was forced saving,\\n"
              "quickly spent. Source: BEA via FRED (PSAVERT)."),
 }
 
@@ -81,7 +81,8 @@ def build_figure(saving: Series, lang: str) -> Figure:
     # Dernier point / latest point
     last_date, last = saving.index[-1], saving.iloc[-1]
     ax.scatter([last_date], [last], s=95, color=nm.COLORS["rose"], zorder=5)
-    ax.annotate(text["today"], xy=(last_date, last), xytext=(-62, 52),
+    value = f"{last:.1f}".replace(".", ",") if lang == "fr" else f"{last:.1f}"
+    ax.annotate(text["today"].format(v=value), xy=(last_date, last), xytext=(-62, 52),
                 textcoords="offset points", ha="center", va="center", fontsize=22,
                 fontweight="bold", color=nm.COLORS["rose"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8))
@@ -112,7 +113,7 @@ LABELS = {
         cats=["Top 1 %", "Les 9 %\\nsuivants", "51e-90e\\npercentile", "Les 50 %\\ndu bas"],
         value_labels=[">40 %", "20 %", "12 %", "≈ 0 %"],
         note="Le 1 % le plus riche épargne plus de 40 % de son revenu ; la moitié du bas, rien. Ce « glut des riches »,\\n"
-             "aussi grand que celui de la Chine, a financé la dette du milieu — pas l'investissement. Source : Mian, Straub & Sufi (2025)."),
+             "aussi grand que le glut mondial, a financé la dette du milieu — pas l'investissement. Source : Mian, Straub & Sufi (2025)."),
     "en": dict(
         title="Saving is a phenomenon of the rich",
         sub="Saving rate by wealth bracket, United States, 1983-2019",
@@ -120,7 +121,7 @@ LABELS = {
         cats=["Top 1%", "Next 9%", "51st-90th\\npercentile", "Bottom 50%"],
         value_labels=[">40%", "20%", "12%", "≈ 0%"],
         note="The richest 1% save more than 40% of their income; the bottom half, nothing. This « glut of the rich »,\\n"
-             "as large as China's, financed the middle's debt — not investment. Source: Mian, Straub & Sufi (2025)."),
+             "as large as the global glut, financed the middle's debt — not investment. Source: Mian, Straub & Sufi (2025)."),
 }
 
 def build_figure(rates: list[float], lang: str) -> Figure:

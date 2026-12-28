@@ -243,7 +243,7 @@ def build_figure(shares: list[float], lang: str) -> Figure:
 build_figure(shares, LANG)'''
 
 
-# ── Figure 04 — le taux censé avoir doublé la productivité (embarqué) ─────────
+# ── Figure 04 — le taux censé avoir doublé le rythme de la productivité (embarqué) ─────────
 
 DATA_04 = '''def adoption() -> list[float]:
     """Part des grandes entreprises américaines déclarant utiliser l'IA : moins de 10 %
@@ -259,7 +259,7 @@ PALE = "{PALE}"
 
 LABELS = {{
     "fr": dict(
-        title="Le taux censé avoir doublé la productivité",
+        title="Le taux censé avoir doublé le rythme de la productivité",
         sub="Part des grandes entreprises américaines déclarant utiliser l'IA",
         ylab="part des grandes entreprises utilisant l'IA, %",
         cats=["4ᵉ trim. 2023", "3ᵉ trim. 2025"],
@@ -268,7 +268,7 @@ LABELS = {{
         note="Quand la productivité accélère, en 2023, moins d'une grande entreprise sur dix envisage même d'utiliser\\n"
              "l'IA ; deux ans plus tard, 12 %. Dater n'est pas attribuer. Source : U.S. Census Bureau (BTOS)."),
     "en": dict(
-        title="The rate supposed to have doubled productivity",
+        title="The rate supposed to have doubled productivity growth",
         sub="Share of large U.S. firms reporting they use AI",
         ylab="share of large firms using AI, %",
         cats=["Q4 2023", "Q3 2025"],
@@ -480,8 +480,8 @@ FIGURES = [
          fig_en="AI already weighs more than the dot-com bubble",
          live=False, data=DATA_03, fig=FIG_03),
     dict(name="fig04-adoption-ia",
-         fig_fr="Le taux censé avoir doublé la productivité",
-         fig_en="The rate supposed to have doubled productivity",
+         fig_fr="Le taux censé avoir doublé le rythme de la productivité",
+         fig_en="The rate supposed to have doubled productivity growth",
          live=False, data=DATA_04, fig=FIG_04),
     dict(name="fig05-paysage-etudes",
          fig_fr="Six études, une même prudence", fig_en="Six studies, one shared caution",

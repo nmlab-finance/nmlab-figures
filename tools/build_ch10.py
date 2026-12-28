@@ -630,7 +630,7 @@ DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
             ("Vos rendements aussi sont nominaux",
              "soustrayez l'inflation avant de vous réjouir — 6 % sous 8 % d'inflation appauvrit", nm.COLORS["rose"]),
             ("Un « réel » dépend de son déflateur",
-             "PIB, IPC, PCE : paniers différents, réponses différentes — module 4", nm.COLORS["blue"]),
+             "PIB, IPC, PCE : paniers différents, réponses différentes", nm.COLORS["blue"]),
         ]
     return [
         ("Headline growth numbers are real",
@@ -642,7 +642,7 @@ DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
         ("Your returns are nominal too",
          "subtract inflation before celebrating — 6% under 8% inflation impoverishes", nm.COLORS["rose"]),
         ("A « real » depends on its deflator",
-         "GDP, CPI, PCE: different baskets, different answers — module 4", nm.COLORS["blue"]),
+         "GDP, CPI, PCE: different baskets, different answers", nm.COLORS["blue"]),
     ]
 
 rows = reflexes(LANG)'''

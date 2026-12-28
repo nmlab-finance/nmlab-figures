@@ -526,14 +526,14 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Cinq lignes de plus, et le cycle apparaît",
+        title="Une boucle de plus, et le cycle apparaît",
         sub="Le PIB réel avec les récessions du NBER, ajoutées par une boucle",
         ylab="milliards de dollars de 2017",
         bands="bandes grises =\\nrécessions (NBER)",
         note="Une petite boucle sur la série USREC, un axvspan par récession, et votre graphique parle comme celui d'un\\n"
              "professionnel. Chaque récession y creuse une marche. Source : BEA et NBER via FRED (GDPC1, USREC)."),
     "en": dict(
-        title="Five more lines, and the cycle appears",
+        title="One more loop, and the cycle appears",
         sub="U.S. real GDP with NBER recessions, added by a loop",
         ylab="billions of 2017 dollars",
         bands="grey bands =\\nrecessions (NBER)",
@@ -854,21 +854,21 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Plus vous payez cher, moins vous gagnez",
-        sub="Valorisation de départ et rendement réel des 10 années suivantes, États-Unis, 1881-2024",
+        sub="Valorisation de départ et rendement réel des 10 années suivantes, États-Unis, 1881-2023",
         xlab="CAPE au départ (valorisation)",
         ylab="rendement réel des 10 années suivantes, %/an",
-        today="aujourd'hui\\n≈ 35-40",
-        expect="rendement réel attendu\\n≈ 0 %/an",
+        today="mi-2026\\n≈ 40",
+        expect="rendement réel attendu :\\nnul ou négatif",
         corr="corrélation ≈ −0,5",
         note="Chaque point : un mois depuis 1881. La valorisation de départ « explique » environ un quart du rendement\\n"
              "à dix ans — modeste, mais le signe est sans appel. Source : données de Robert Shiller (CAPE)."),
     "en": dict(
         title="The more you pay, the less you earn",
-        sub="Starting valuation and real return over the next 10 years, United States, 1881-2024",
+        sub="Starting valuation and real return over the next 10 years, United States, 1881-2023",
         xlab="starting CAPE (valuation)",
         ylab="real return over the next 10 years, %/yr",
-        today="today\\n≈ 35-40",
-        expect="expected real return\\n≈ 0%/yr",
+        today="mid-2026\\n≈ 40",
+        expect="expected real return:\\nzero or negative",
         corr="correlation ≈ −0.5",
         note="Each dot: one month since 1881. The starting valuation « explains » about a quarter of the ten-year\\n"
              "return — modest, but the sign is unmistakable. Source: Robert Shiller's data (CAPE)."),
@@ -881,7 +881,7 @@ def build_figure(shiller: "DataFrame", lang: str) -> Figure:
     x, y = pts["cape"].to_numpy(), pts["ret10"].to_numpy()
 
     fig = nm.figure(height_px=1083)
-    ax = nm.axes(fig, left=0.078, bottom=0.155)
+    ax = nm.axes(fig, left=0.078, bottom=0.2)
     ax.axvspan(35, 41, color=nm.COLORS["rose"], alpha=0.12, linewidth=0)
     ax.axhline(0, color=nm.COLORS["blue2"], linewidth=1.6, alpha=0.85)
     ax.scatter(x, y, s=12, color=nm.COLORS["blue"], alpha=0.32, linewidths=0, zorder=2)
@@ -917,17 +917,17 @@ LABELS = {
         title="Le futur est déjà, en grande partie, dans les cours",
         sub="Valorisation des actions américaines depuis 1881 (CAPE de Shiller)",
         ylab="CAPE (P/E ajusté du cycle)",
-        mean="moyenne longue : 17,5",
-        today="aujourd'hui : ~35-40\\n(97ᵉ centile de l'histoire)",
-        note="À plus du double de sa moyenne longue, la valorisation n'a été dépassée qu'en 1929, 2000 et 2021.\\n"
+        mean="moyenne longue : 17,4",
+        today="fin du fichier de données\\n({y})",
+        note="Au 24 juillet 2026, le CAPE valait 40,5 : seul le sommet de décembre 1999 (44,2) a fait plus.\\n"
              "Elle dit à quel point l'optimisme est déjà payé. Source : données de Robert Shiller."),
     "en": dict(
         title="The future is already, largely, in the price",
         sub="Valuation of U.S. equities since 1881 (Shiller CAPE)",
         ylab="CAPE (cyclically adjusted P/E)",
-        mean="long-run average: 17.5",
-        today="today: ~35-40\\n(97th percentile of history)",
-        note="At more than twice its long-run average, valuation has been exceeded only in 1929, 2000 and 2021.\\n"
+        mean="long-run average: 17.4",
+        today="end of the data file\\n({y})",
+        note="On July 24, 2026 the CAPE stood at 40.5: only the December 1999 peak (44.2) went higher.\\n"
              "It says how much optimism is already paid for. Source: Robert Shiller's data."),
 }
 
@@ -940,7 +940,7 @@ def build_figure(shiller: "DataFrame", lang: str) -> Figure:
     fig = nm.figure(height_px=1064)
     ax = nm.axes(fig, left=0.072)
     ax.plot(year, cape, color=nm.COLORS["blue"], linewidth=1.9)
-    ax.axhline(17.5, color=nm.COLORS["text"], linestyle=(0, (7, 5)), linewidth=2.2, alpha=0.9)
+    ax.axhline(17.4, color=nm.COLORS["text"], linestyle=(0, (7, 5)), linewidth=2.2, alpha=0.9)
     ax.set_ylim(0, 47)
     ax.set_yticks(range(0, 41, 10))
     ax.set_ylabel(text["ylab"])
@@ -953,7 +953,7 @@ def build_figure(shiller: "DataFrame", lang: str) -> Figure:
                     ha="center", va="bottom", fontsize=22, color=nm.COLORS["text"],
                     arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
     ax.scatter([year[-1]], [cape[-1]], s=95, color=nm.COLORS["rose"], zorder=5)
-    ax.annotate(text["today"], xy=(year[-1], cape[-1]), xytext=(1966, 39.2),
+    ax.annotate(text["today"].format(y=int(year[-1])), xy=(year[-1], cape[-1]), xytext=(1966, 39.2),
                 ha="center", va="center", fontsize=21, fontweight="bold",
                 color=nm.COLORS["rose"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["rose"], lw=1.8))
@@ -971,7 +971,7 @@ DATA_20_05 = '''def recession_cards(lang: str) -> list[tuple[str, str, list[list
     The two sides of the 2023 surprise: (title, color, paragraphs), localized."""
     if lang == "fr":
         return [
-            ("Ce que le consensus prévoyait", nm.COLORS["rose"],
+            ("Ce que l'on prévoyait", nm.COLORS["rose"],
              [["Octobre 2022"],
               ["100 %", "de probabilité de", "récession sous un an", "(modèle Bloomberg Economics)"]]),
             ("Ce qui s'est passé", nm.COLORS["blue"],
@@ -979,7 +979,7 @@ DATA_20_05 = '''def recession_cards(lang: str) -> list[tuple[str, str, list[list
               ["+ 26 %", "rendement total du", "S&P 500", "(dividendes réinvestis)"]]),
         ]
     return [
-        ("What the consensus expected", nm.COLORS["rose"],
+        ("What was expected", nm.COLORS["rose"],
          [["October 2022"],
           ["100%", "probability of", "recession within a year", "(Bloomberg Economics model)"]]),
         ("What actually happened", nm.COLORS["blue"],
@@ -992,12 +992,12 @@ FIG_20_05 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La récession que tout le monde attendait",
-        sub="Le consensus était unanime. Le marché a fait l'inverse.",
+        sub="Le consensus était large. Le marché a fait l'inverse.",
         note="Quand tout le monde attend déjà le pire, le pire est dans les cours : il suffit qu'il n'arrive pas pour que\\n"
              "le marché s'envole. Sources : Bloomberg Economics (17 oct. 2022) ; rendement total S&P 500 2023."),
     "en": dict(
         title="The recession everyone was expecting",
-        sub="The consensus was unanimous. The market did the opposite.",
+        sub="The consensus was broad. The market did the opposite.",
         note="When everyone already expects the worst, the worst is in the price: it need only fail to arrive for the\\n"
              "market to soar. Sources: Bloomberg Economics (Oct. 17, 2022); S&P 500 total return 2023."),
 }
@@ -1020,7 +1020,7 @@ def draw_cards(ax, cards, top, bottom):
             y -= 40
 
 def build_figure(cards: list, lang: str) -> Figure:
-    """Schéma : ce que le consensus prévoyait (rose) face à ce qui s'est passé (bleu)."""
+    """Schéma : ce que l'on prévoyait (rose) face à ce qui s'est passé (bleu)."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1045)
     ax = nm.blank_axes(fig)
@@ -1126,8 +1126,8 @@ NOTEBOOKS = {
         [SETUP, DATA_19_02, FIG_19_02],
     ),
     f"{DIR_19}/fig03-bandes-recession.ipynb": (
-        intro_md("19", "Cinq lignes de plus, et le cycle apparaît",
-                 "Five more lines, and the cycle appears"),
+        intro_md("19", "Une boucle de plus, et le cycle apparaît",
+                 "One more loop, and the cycle appears"),
         [SETUP, DATA_19_03, FIG_19_03],
     ),
     f"{DIR_19}/fig04-reinhart-rogoff.ipynb": (
