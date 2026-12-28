@@ -75,15 +75,19 @@ def caption(peak_val: float, latest_val: float, lang: str) -> str:
     decline = (peak_val - latest_val) / peak_val * 100
     if lang == "fr":
         value = f"{decline:.1f}".replace(".", ",")
-        return ("La population en âge de travailler culmine en 1995, TREIZE ANS avant la population totale, et a reculé de "
-                f"{value} %\\ndepuis. La « stagnation » japonaise est d'abord un fait démographique. Source : Banque du Japon, FRED.")
-    return ("The working-age population peaks in 1995, THIRTEEN YEARS before the total population, and has fallen "
-            f"{decline:.1f}%\\nsince. Japan's « stagnation » is first a demographic fact. Source: Bank of Japan, FRED.")
+        return ("La population en âge de travailler culmine en 1995 (moyenne annuelle), TREIZE ANS avant la population totale,\\n"
+                f"et a reculé de {value} % depuis. La « stagnation » japonaise est d'abord un fait démographique. Source : Banque du Japon, FRED.")
+    return ("The working-age population peaks in 1995 (annual average), THIRTEEN YEARS before the total population,\\n"
+            f"and has fallen {decline:.1f}% since. Japan's « stagnation » is first a demographic fact. Source: Bank of Japan, FRED.")
 
 def build_figure(pop: Series, lang: str) -> Figure:
     """Population en âge de travailler du Japon, avec le pic de 1995 et le dernier point."""
     text = LABELS[lang]
-    peak_date, peak_val = pop.idxmax(), pop.max()
+    # Un mois isolé ne fait pas un pic (mai 1994 et mars 1995 sont à égalité) :
+    # l'année vient de la moyenne annuelle, le point est son mois le plus haut.
+    peak_year = pop.resample("YS").mean().idxmax().year
+    peak_date = pop[pop.index.year == peak_year].idxmax()
+    peak_val = pop[peak_date]
     latest_date, latest_val = pop.index[-1], pop.iloc[-1]
 
     fig = nm.figure(height_px=1064)

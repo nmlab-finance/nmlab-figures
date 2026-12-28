@@ -199,14 +199,14 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La croissance nourrit les bénéfices",
-        sub="États-Unis, 1990-2025 : PIB et bénéfices des entreprises, base 100 en 1990",
+        sub="États-Unis, 1990-{end} : PIB et bénéfices des entreprises, base 100 en 1990",
         ylab="indice, base 100 en 1990",
         legend=["PIB (nominal)", "bénéfices des entreprises"],
         note="Les bénéfices montent avec le PIB, mais plus vite et avec plus d'à-coups. Bandes : récessions\\n"
              "NBER. Source : BEA et NBER via FRED (GDP, CP, USREC)."),
     "en": dict(
         title="Growth feeds profits",
-        sub="United States, 1990-2025: GDP and corporate profits, indexed to 100 in 1990",
+        sub="United States, 1990-{end}: GDP and corporate profits, indexed to 100 in 1990",
         ylab="index, 100 = 1990",
         legend=["GDP (nominal)", "corporate profits"],
         note="Profits rise with GDP, only faster and more unevenly. Bands: NBER recessions.\\n"
@@ -228,8 +228,10 @@ def build_figure(gdp: Series, profits: Series, recessions: Series, lang: str) ->
 
     ax.plot(g.index, g, color=nm.COLORS["blue"], linewidth=2.9, label=text["legend"][0])
     ax.plot(p.index, p, color=nm.COLORS["rose"], linewidth=2.9, label=text["legend"][1])
-    ax.set_ylim(60, 1520)
-    ax.set_yticks(range(200, 1401, 200))
+    # Les données sont celles du jour : l'échelle suit la courbe la plus haute.
+    top = max(1520, p.max() * 1.08)
+    ax.set_ylim(60, top)
+    ax.set_yticks(range(200, int(top), 200))
     ax.yaxis.set_major_formatter(nm.thousands(lang))
     ax.set_ylabel(text["ylab"])
     ax.margins(x=0.01)
@@ -248,7 +250,7 @@ def build_figure(gdp: Series, profits: Series, recessions: Series, lang: str) ->
     leg.get_frame().set_facecolor(nm.COLORS["card"])
     leg.get_frame().set_edgecolor(nm.COLORS["edge"])
     leg.get_frame().set_linewidth(1.4)
-    nm.header(fig, text["title"], text["sub"])
+    nm.header(fig, text["title"], text["sub"].format(end=p.index[-1].year))
     nm.footer(fig, text["note"])
     return fig
 
