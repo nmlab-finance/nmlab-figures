@@ -183,7 +183,7 @@ LABELS = {
         cats=["Solaire\\nphotovoltaïque", "Éolien\\nterrestre"],
         legend=["2010", "2023"],
         drops=["−90 %", "−70 %"],
-        note="Le solaire a chuté de 90 %, l'éolien de 70 %. Les batteries : −93 % depuis 2010. Le risque de transition\\n"
+        note="Le solaire a chuté de 90 %, l'éolien de 70 %. Les batteries : −89 % depuis 2010. Le risque de transition\\n"
              "est aussi une opportunité. Source : IRENA, Renewable Power Generation Costs 2023."),
     "en": dict(
         title="The transition is no longer expensive — it's cheap",
@@ -192,7 +192,7 @@ LABELS = {
         cats=["Solar\\nphotovoltaic", "Onshore\\nwind"],
         legend=["2010", "2023"],
         drops=["−90%", "−70%"],
-        note="Solar fell 90%, wind 70%. Batteries: −93% since 2010. The transition risk is also an\\n"
+        note="Solar fell 90%, wind 70%. Batteries: −89% since 2010. The transition risk is also an\\n"
              "opportunity. Source: IRENA, Renewable Power Generation Costs 2023."),
 }
 

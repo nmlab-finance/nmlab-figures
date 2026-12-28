@@ -21,7 +21,7 @@ META = dict(
 DIR = "macro/14-demographie-et-croissance"
 
 
-# ── Figure 01 — population active du Japon (FRED en direct) ───────────────────
+# ── Figure 01 — population en âge de travailler du Japon (FRED en direct) ───────────────────
 
 DATA_1 = '''from pandas import Series
 
@@ -42,7 +42,7 @@ MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
 
 LABELS = {
     "fr": dict(
-        title="Le Japon a perdu un actif sur six",
+        title="Le Japon a perdu un adulte en âge de travailler sur six",
         sub="Population en âge de travailler au Japon, 1970-2026",
         ylab="population de 15 à 64 ans, millions",
         total="pic de la population\\nTOTALE : 2008",
@@ -71,17 +71,17 @@ def latest_text(latest_val: float, lang: str) -> str:
     return f"{latest_val:.1f}M\\n{LABELS['en']['today']}"
 
 def caption(peak_val: float, latest_val: float, lang: str) -> str:
-    """Note interne dynamique : recul de la population active depuis son pic."""
+    """Note interne dynamique : recul de la population en âge de travailler depuis son pic."""
     decline = (peak_val - latest_val) / peak_val * 100
     if lang == "fr":
         value = f"{decline:.1f}".replace(".", ",")
-        return ("La population active culmine en 1995, TREIZE ANS avant la population totale, et a reculé de "
+        return ("La population en âge de travailler culmine en 1995, TREIZE ANS avant la population totale, et a reculé de "
                 f"{value} %\\ndepuis. La « stagnation » japonaise est d'abord un fait démographique. Source : Banque du Japon, FRED.")
     return ("The working-age population peaks in 1995, THIRTEEN YEARS before the total population, and has fallen "
             f"{decline:.1f}%\\nsince. Japan's « stagnation » is first a demographic fact. Source: Bank of Japan, FRED.")
 
 def build_figure(pop: Series, lang: str) -> Figure:
-    """Population active du Japon, avec le pic de 1995 et le dernier point."""
+    """Population en âge de travailler du Japon, avec le pic de 1995 et le dernier point."""
     text = LABELS[lang]
     peak_date, peak_val = pop.idxmax(), pop.max()
     latest_date, latest_val = pop.index[-1], pop.iloc[-1]
@@ -101,7 +101,7 @@ def build_figure(pop: Series, lang: str) -> Figure:
     ax.text(pd.Timestamp("2001-09-01"), 72.5, text["gap"], fontsize=22, fontweight="bold",
             color=nm.COLORS["text"], ha="center", va="bottom")
 
-    # Pic de la population active (rose) et dernier point (ambre).
+    # Pic de la population en âge de travailler (rose) et dernier point (ambre).
     ax.scatter([peak_date], [peak_val], s=130, color=nm.COLORS["rose"], zorder=5)
     ax.annotate(peak_text(peak_date, peak_val, lang), xy=(peak_date, peak_val),
                 xytext=(pd.Timestamp("1979-01-01"), 86.6), fontsize=22, fontweight="bold",
@@ -211,7 +211,7 @@ LABELS = {
         japan="Japon", usa="États-Unis",
         gaps=["écart 1,75", "écart 0,87", "écart 0,26"],
         note="Le même Japon paraît en panne (1,75 point de retard sur le PIB total) ou presque à parité\\n"
-             "(0,26 point par actif). Source : Fernández-Villaverde, Ventura & Yao (2025), tableau 1."),
+             "(0,26 point par adulte en âge de travailler). Source : Fernández-Villaverde, Ventura & Yao (2025), tableau 1."),
     "en": dict(
         title="It all depends on the denominator",
         sub="Japanese and U.S. growth by what you divide by, 1991-2019",
@@ -424,7 +424,7 @@ build_figure(y2024, y2100, LANG)'''
 
 FIGURES = [
     dict(name="fig01-japon-population-active",
-         fig_fr="Le Japon a perdu un actif sur six",
+         fig_fr="Le Japon a perdu un adulte en âge de travailler sur six",
          fig_en="Japan has lost one working-age adult in six",
          live=True, data=DATA_1, fig=FIG_1),
     dict(name="fig02-vitesse-vieillissement",

@@ -187,7 +187,7 @@ FIG_3 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Pourquoi un demi-point change une vie",
+        title="Pourquoi 1,4 point change une vie",
         sub="Deux économies sur une génération (25 ans)",
         ylab="niveau de vie (départ = 100)",
         xlab="années",
@@ -199,7 +199,7 @@ LABELS = {
         note="Un écart de 1,4 point de croissance annuelle — le prix du ralentissement — laisse une génération\\n"
              "39 % plus pauvre. C'est pourquoi la productivité est « presque tout » (Krugman)."),
     "en": dict(
-        title="Why half a point changes a life",
+        title="Why 1.4 points change a life",
         sub="Two economies over one generation (25 years)",
         ylab="living standard (start = 100)",
         xlab="years",
@@ -434,8 +434,8 @@ FIGURES = [
          fig_en="The great enrichment, hour by hour", live=True, data=DATA_1, fig=FIG_1),
     dict(name="fig02-vagues-productivite", fig_fr="Les vagues de la productivité",
          fig_en="The waves of productivity", live=False, data=DATA_2, fig=FIG_2),
-    dict(name="fig03-demi-point-generation", fig_fr="Pourquoi un demi-point change une vie",
-         fig_en="Why half a point changes a life", live=False, data=DATA_3, fig=FIG_3),
+    dict(name="fig03-demi-point-generation", fig_fr="Pourquoi 1,4 point change une vie",
+         fig_en="Why 1.4 points change a life", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-dynamo", fig_fr="La leçon de la dynamo",
          fig_en="The lesson of the dynamo", live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-idees-dures", fig_fr="Les idées deviennent plus dures à trouver",

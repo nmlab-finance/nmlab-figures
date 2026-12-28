@@ -202,14 +202,14 @@ LABELS = {
         sub="États-Unis, 1990-2025 : PIB et bénéfices des entreprises, base 100 en 1990",
         ylab="indice, base 100 en 1990",
         legend=["PIB (nominal)", "bénéfices des entreprises"],
-        note="Les bénéfices amplifient les cycles de l'activité, mais en épousent la pente. Bandes : récessions\\n"
+        note="Les bénéfices montent avec le PIB, mais plus vite et avec plus d'à-coups. Bandes : récessions\\n"
              "NBER. Source : BEA et NBER via FRED (GDP, CP, USREC)."),
     "en": dict(
         title="Growth feeds profits",
         sub="United States, 1990-2025: GDP and corporate profits, indexed to 100 in 1990",
         ylab="index, 100 = 1990",
         legend=["GDP (nominal)", "corporate profits"],
-        note="Profits amplify the cycles of activity but follow its slope. Bands: NBER recessions.\\n"
+        note="Profits rise with GDP, only faster and more unevenly. Bands: NBER recessions.\\n"
              "Source: BEA and NBER via FRED (GDP, CP, USREC)."),
 }
 
@@ -739,12 +739,12 @@ FIG_10 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(title="Ce qui fait bouger les prix : l'écart au consensus, pas le niveau",
                sub="Deux rapports sur l'emploi imaginaires \\u2014 créations d'emplois mensuelles, en milliers",
-               note="Le niveau finit par compter \\u2014 il façonne les bénéfices sur la durée ; mais la réaction du jour\\n"
-                    "se joue sur la surprise, car ce qui était attendu est déjà dans les prix."),
+               note="Ici, un marché qui redoute la récession. S'il redoute l'inflation, le sens s'inverse. Dans les deux cas,\\n"
+                    "la réaction du jour se joue sur la surprise : ce qui était attendu est déjà dans les prix."),
     "en": dict(title="What moves prices: the gap to consensus, not the level",
                sub="Two imaginary jobs reports \\u2014 monthly job creation, in thousands",
-               note="The level ends up mattering \\u2014 it shapes profits over time; but the day's reaction turns on\\n"
-                    "the surprise, for what was expected is already in the price."),
+               note="Here, a market that fears recession. If it fears inflation, the direction flips. Either way,\\n"
+                    "the day's reaction turns on the surprise: what was expected is already in prices."),
 }
 
 def build_figure(panels: list[dict], lang: str) -> Figure:
