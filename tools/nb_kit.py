@@ -43,14 +43,14 @@ def intro_md(meta, fig_fr, fig_en, live=True, source=None):
         run_fr = "la figure se régénère avec les **données FRED du jour**"
         run_en = "rebuild the figure with **today's FRED data**"
     else:
-        run_fr = "la figure est régénérée par le code — un **schéma éditable** : changez les libellés à votre guise"
-        run_en = "rebuild the figure from code — an **editable diagram**: change the labels as you like"
+        run_fr = "la figure est régénérée par le code. C'est un **schéma éditable** : changez les libellés à votre guise"
+        run_en = "rebuild the figure from code. It is an **editable diagram**: change the labels as you like"
     return f"""# {fig_fr} · *{fig_en}*
 
-Notebook compagnon de l'article **{meta['title_fr']}** — [lire l'article]({art_fr}).
-Companion notebook to the article **{meta['title_en']}** — [read the article]({art_en}).
+Notebook compagnon de l'article **{meta['title_fr']}** : [lire l'article]({art_fr}).
+Companion notebook to the article **{meta['title_en']}**: [read the article]({art_en}).
 
-**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. — Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
+**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 
 Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
 

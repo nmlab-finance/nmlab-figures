@@ -54,7 +54,7 @@ LABELS = {
         us_peak="É.-U. : pic à 9,1 % (juin 2022)",
         eu_peak="zone euro : 10,6 %\\n(oct. 2022)",
         end_us="3,7 %", end_eu="3,6 %",
-        note="Sources : BLS (IPC) et Eurostat (IPCH, 19 pays ; 3,7 % pour les 21), via FRED. Sur un an, janv. 2019 – nov. 2026.\\n"
+        note="Sources : BLS (IPC) et Eurostat (IPCH, 19 pays ; 3,7 % pour les 21), via FRED. Sur un an, janv. 2019 à nov. 2026.\\n"
              "Sept bandes, sept étapes. Pas d'IPC américain en octobre 2025 : d'où deux trous, en octobre 2025 et en octobre 2026."),
     "en": dict(
         title="The example in two curves: inflation, 2019-2026",
@@ -65,7 +65,7 @@ LABELS = {
         us_peak="U.S.: peak at 9.1% (June 2022)",
         eu_peak="euro area: 10.6%\\n(Oct. 2022)",
         end_us="3.7%", end_eu="3.6%",
-        note="Sources: BLS (CPI) and Eurostat (HICP, 19 countries; 3.7% for all 21), via FRED. Year over year, Jan. 2019 – Nov. 2026.\\n"
+        note="Sources: BLS (CPI) and Eurostat (HICP, 19 countries; 3.7% for all 21), via FRED. Year over year, Jan. 2019 to Nov. 2026.\\n"
              "Seven bands, seven steps. No U.S. CPI for October 2025: hence two gaps, in October 2025 and October 2026."),
 }
 
@@ -154,13 +154,13 @@ LABELS = {
         pre="~60 $ avant la pandémie",
         neg="20 avr. 2020 : −37 $",
         note="Source : EIA via FRED (DCOILWTICO), pétrole brut WTI spot (Cushing), quotidien, 2019-2020.\\n"
-             "20 avril 2020 : spot −36,98 $, contrat de mai réglé −37,63 $ — premier prix négatif de l'histoire du contrat."),
+             "20 avril 2020 : spot −36,98 $, contrat de mai réglé −37,63 $, premier prix négatif de l'histoire du contrat."),
     "en": dict(
         title="The unthinkable: negative oil prices (April 2020)",
         pre="~$60 before the pandemic",
         neg="Apr. 20, 2020: −$37",
         note="Source: EIA via FRED (DCOILWTICO), WTI spot crude (Cushing), daily, 2019-2020.\\n"
-             "April 20, 2020: spot −$36.98, May contract settled at −$37.63 — the first negative price in the contract's history."),
+             "April 20, 2020: spot −$36.98, May contract settled at −$37.63, the first negative price in the contract's history."),
 }
 
 def build_figure(oil: Series, lang: str) -> Figure:
@@ -233,8 +233,8 @@ LABELS = {
         us_low="É.-U. : −9 % (mi-2020)",
         eu_low="zone euro : −14 %",
         end_us="É.-U. : +17,5 %", end_eu="zone euro : +8 %",
-        note="Sources : BEA et Eurostat (PIB en volume, zone euro à 19), via FRED. Trimestriel, T1 2019 – T3 2026.\\n"
-             "Base 100 = T4 2019, données de décembre 2026 — les premières estimations de 2020 étaient plus sombres encore."),
+        note="Sources : BEA et Eurostat (PIB en volume, zone euro à 19), via FRED. Trimestriel, T1 2019 à T3 2026.\\n"
+             "Base 100 = T4 2019, données de décembre 2026. Les premières estimations de 2020 étaient encore plus basses."),
     "en": dict(
         title="The shock, the V, the divergence: real GDP, 100 = end-2019",
         legend=["United States", "Euro area"],
@@ -244,8 +244,8 @@ LABELS = {
         us_low="U.S.: −9% (mid-2020)",
         eu_low="euro area: −14%",
         end_us="U.S.: +17.5%", end_eu="euro area: +8%",
-        note="Sources: BEA and Eurostat (real GDP, euro area 19), via FRED. Quarterly, Q1 2019 – Q3 2026.\\n"
-             "100 = Q4 2019, December 2026 data — the first 2020 estimates were darker still."),
+        note="Sources: BEA and Eurostat (real GDP, euro area 19), via FRED. Quarterly, Q1 2019 to Q3 2026.\\n"
+             "100 = Q4 2019, December 2026 data. The first 2020 estimates were lower still."),
 }
 
 def build_figure(us: Series, eu: Series, lang: str) -> Figure:
@@ -327,7 +327,7 @@ LABELS = {
         peak="mars 2022 : 2 postes vacants\\npar chômeur",
         trough="avr. 2020 : 0,2",
         end="oct. 2026 : 1,1",
-        note="Source : BLS via FRED — offres d'emploi (JTSJOL) par chômeur (UNEMPLOY), données mensuelles, 2019-2026.\\n"
+        note="Source : BLS via FRED. Offres d'emploi (JTSJOL) par chômeur (UNEMPLOY), données mensuelles, 2019-2026.\\n"
              "Pic de mars 2022 : 2,0. La détente de 2022 à 2025 est passée par les offres, pas par les licenciements."),
     "en": dict(
         title="Overheating in one number: job openings per unemployed person",
@@ -335,7 +335,7 @@ LABELS = {
         peak="Mar. 2022: 2 job openings\\nper unemployed person",
         trough="Apr. 2020: 0.2",
         end="Oct. 2026: 1.1",
-        note="Source: BLS via FRED — job openings (JTSJOL) per unemployed worker (UNEMPLOY), monthly, 2019-2026.\\n"
+        note="Source: BLS via FRED. Job openings (JTSJOL) per unemployed worker (UNEMPLOY), monthly, 2019-2026.\\n"
              "March 2022 peak: 2.0. The 2022-2025 easing came through openings, not layoffs."),
 }
 
@@ -397,7 +397,7 @@ from matplotlib.ticker import FuncFormatter
 LABELS = {
     "fr": dict(
         title="Les taux : montée éclair, descente, puis nouvelle hausse",
-        legend=["Fed — borne haute de la fourchette", "BCE — taux de la facilité de dépôt"],
+        legend=["Fed : borne haute de la fourchette", "BCE : taux de la facilité de dépôt"],
         fed_zero="mars 2020 : 0-0,25 %\\nen deux réunions d'urgence",
         ecb_exit="juil. 2022 : la BCE sort\\nde huit ans de taux négatifs",
         fed_peak="juil. 2023 : 5,25-5,50 %",
@@ -409,7 +409,7 @@ LABELS = {
              "Fed : +525 pb en 16 mois, BCE : +450 pb en 14 mois. Les dates sont les prises d'effet des décisions."),
     "en": dict(
         title="Rates: lightning climb, descent, then a new rise",
-        legend=["Fed — top of the target range", "ECB — deposit facility rate"],
+        legend=["Fed: top of the target range", "ECB: deposit facility rate"],
         fed_zero="Mar. 2020: 0-0.25%\\nin two emergency meetings",
         ecb_exit="Jul. 2022: the ECB exits\\neight years of negative rates",
         fed_peak="Jul. 2023: 5.25-5.50%",
@@ -568,21 +568,21 @@ from matplotlib.ticker import FuncFormatter
 LABELS = {
     "fr": dict(
         title="Le chômage américain : une flambée en 2020, puis le calme",
-        peak="avr. 2020 : 14,8 % — record\\nde la série d'après-guerre",
+        peak="avr. 2020 : 14,8 %, record\\nde la série d'après-guerre",
         start="févr. 2020 :\\n3,5 %",
         low="avr. 2023 : 3,4 %,\\nplus bas depuis 1969",
-        sahm="été 2024 : la règle de Sahm\\ns'allume — fausse alerte",
+        sahm="été 2024 : la règle de Sahm\\ndonne une fausse alerte",
         end="nov. 2026 : 4,0 %",
-        note="Source : BLS via FRED (UNRATE). Mensuel, janv. 2019 – nov. 2026 — pas d'enquête ménages en oct. 2025.\\n"
+        note="Source : BLS via FRED (UNRATE). Mensuel, janv. 2019 à nov. 2026. Pas d'enquête ménages en oct. 2025.\\n"
              "Bande rouge : récession NBER (févr.-avr. 2020), la plus courte jamais datée ; aucune autre à ce jour."),
     "en": dict(
         title="U.S. unemployment: a spike in 2020, then calm",
-        peak="Apr. 2020: 14.8% — record\\nof the postwar series",
+        peak="Apr. 2020: 14.8%, record\\nof the postwar series",
         start="Feb. 2020:\\n3.5%",
         low="Apr. 2023: 3.4%,\\nlowest since 1969",
-        sahm="Summer 2024: the Sahm rule\\ntriggers — false alarm",
+        sahm="Summer 2024: the Sahm rule\\ngives a false alarm",
         end="Nov. 2026: 4.0%",
-        note="Source: BLS via FRED (UNRATE). Monthly, Jan. 2019 – Nov. 2026 — no household survey in Oct. 2025.\\n"
+        note="Source: BLS via FRED (UNRATE). Monthly, Jan. 2019 to Nov. 2026. No household survey in Oct. 2025.\\n"
              "Red band: NBER recession (Feb.-Apr. 2020), the shortest ever dated; none other so far."),
 }
 

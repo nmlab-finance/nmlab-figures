@@ -41,7 +41,7 @@ LABELS = {
         sub="Part du revenu disponible mise de côté chaque mois",
         ylab="taux d'épargne des ménages, % du revenu",
         mean="moyenne longue : 8,4 %",
-        covid="31,8 % — avril 2020",
+        covid="31,8 % en avril 2020",
         today="{when} : {v} %",
         months=["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
                 "août", "septembre", "octobre", "novembre", "décembre"],
@@ -52,7 +52,7 @@ LABELS = {
         sub="Share of disposable income set aside each month",
         ylab="household saving rate, % of income",
         mean="long-run average: 8.4%",
-        covid="31.8% — April 2020",
+        covid="31.8% in April 2020",
         today="{when}: {v}%",
         months=["January", "February", "March", "April", "May", "June", "July",
                 "August", "September", "October", "November", "December"],
@@ -118,7 +118,7 @@ LABELS = {
         cats=["Top 1 %", "Les 9 %\\nsuivants", "51e-90e\\npercentile", "Les 50 %\\ndu bas"],
         value_labels=[">40 %", "20 %", "12 %", "≈ 0 %"],
         note="Le 1 % le plus riche épargne plus de 40 % de son revenu ; la moitié du bas, rien. Ce « glut des riches »,\\n"
-             "aussi grand que le glut mondial, a financé la dette du milieu — pas l'investissement. Source : Mian, Straub & Sufi (2025)."),
+             "aussi grand que le glut mondial, a financé la dette du milieu, pas l'investissement. Source : Mian, Straub & Sufi (2025)."),
     "en": dict(
         title="Saving is a phenomenon of the rich",
         sub="Saving rate by wealth bracket, United States, 1983-2019",
@@ -126,7 +126,7 @@ LABELS = {
         cats=["Top 1%", "Next 9%", "51st-90th\\npercentile", "Bottom 50%"],
         value_labels=[">40%", "20%", "12%", "≈ 0%"],
         note="The richest 1% save more than 40% of their income; the bottom half, nothing. This “glut of the rich”,\\n"
-             "as large as the global glut, financed the middle's debt — not investment. Source: Mian, Straub & Sufi (2025)."),
+             "as large as the global glut, financed the middle's debt, not investment. Source: Mian, Straub & Sufi (2025)."),
 }
 
 def build_figure(rates: list[float], lang: str) -> Figure:
@@ -229,23 +229,23 @@ from matplotlib.patches import Patch
 
 LABELS = {
     "fr": dict(
-        title="L'Europe investit autant — mais pas la même chose",
+        title="L'Europe investit autant, mais pas la même chose",
         sub="Deux postes où l'UE et les États-Unis divergent, 2025",
         ylab="investissement, % du PIB (2025)",
         cats=["Logement", "Immatériel (brevets,\\nlogiciels, R&D)"],
         eu_labels=["5,0 %", "4,4 %"], us_labels=["3,9 %", "6,8 %"],
-        legend_eu="Union européenne — total 21,4 %",
-        legend_us="États-Unis — total 21,3 %",
+        legend_eu="Union européenne : total 21,4 %",
+        legend_us="États-Unis : total 21,3 %",
         note="Le taux d'investissement TOTAL est quasi identique (21,4 % vs 21,3 %). L'écart n'est pas un niveau, c'est\\n"
              "une composition : l'Europe met plus dans la pierre, l'Amérique bien plus dans l'immatériel. Sources : Eurostat, BEA."),
     "en": dict(
-        title="Europe invests as much — but not in the same thing",
+        title="Europe invests as much, but not in the same thing",
         sub="Two items where the EU and the United States diverge, 2025",
         ylab="investment, % of GDP (2025)",
         cats=["Housing", "Intangibles (patents,\\nsoftware, R&D)"],
         eu_labels=["5.0%", "4.4%"], us_labels=["3.9%", "6.8%"],
-        legend_eu="European Union — total 21.4%",
-        legend_us="United States — total 21.3%",
+        legend_eu="European Union: total 21.4%",
+        legend_us="United States: total 21.3%",
         note="The TOTAL investment rate is near identical (21.4% vs 21.3%). The gap is not a level, it is a\\n"
              "composition: Europe puts more into bricks, America far more into intangibles. Sources: Eurostat, BEA."),
 }
@@ -310,7 +310,7 @@ LABELS = {
         cats=["Draghi\\nsept. 2024", "BCE\\njuillet 2025"],
         value_labels=["750-800 Md€", "~1 200 Md€"],
         note="Du rapport Draghi (sept. 2024) au chiffrage de la BCE (juillet 2025), le besoin passe de 750-800 à près de\\n"
-             "1 200 milliards par an. L'épargne européenne existe — c'est sa transformation qui manque. Sources : Draghi, BCE."),
+             "1 200 milliards par an. L'épargne européenne existe ; c'est sa transformation qui manque. Sources : Draghi, BCE."),
     "en": dict(
         title="Europe's investment need, revised upward",
         sub="The additional annual investment judged necessary for the EU",
@@ -318,7 +318,7 @@ LABELS = {
         cats=["Draghi\\nSep. 2024", "ECB\\nJuly 2025"],
         value_labels=["€750-800bn", "~€1,200bn"],
         note="From the Draghi report (Sep. 2024) to the ECB's estimate (July 2025), the need rises from 750-800 to nearly\\n"
-             "1,200 billion a year. European saving exists — what is missing is its transformation. Sources: Draghi, ECB."),
+             "1,200 billion a year. European saving exists; what is missing is its transformation. Sources: Draghi, ECB."),
 }
 
 def build_figure(need: list[float], lang: str) -> Figure:
@@ -360,8 +360,8 @@ FIGURES = [
          fig_en="The price of time collapsed",
          live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-investissement-ue-us",
-         fig_fr="L'Europe investit autant — mais pas la même chose",
-         fig_en="Europe invests as much — but not in the same thing",
+         fig_fr="L'Europe investit autant, mais pas la même chose",
+         fig_en="Europe invests as much, but not in the same thing",
          live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-besoin-invest-europe",
          fig_fr="Le besoin d'investissement de l'Europe, revu à la hausse",

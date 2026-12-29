@@ -41,14 +41,14 @@ quote, words = jargon(LANG)'''
 FIG_1 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Trois lignes, sept mots de passe",
+    "fr": dict(title="Trois lignes, sept termes techniques",
                sub="La dépêche d'un soir de réunion de la Fed",
-               note="Chaque mot semble français, et la phrase glisse sans laisser prise. À la fin du chapitre,\\n"
-                    "elle sera transparente — il n'y a pas de mur, seulement des mécanismes pliés dans des mots."),
-    "en": dict(title="Three lines, seven passwords",
+               note="Chaque mot semble français, mais le sens de la phrase échappe. À la fin du chapitre,\\n"
+                    "elle sera claire : chaque terme y résume un mécanisme simple."),
+    "en": dict(title="Three lines, seven technical terms",
                sub="The dispatch of a Fed-meeting evening",
-               note="Every word looks like English, and the sentence slips by without a grip. By the end of the chapter\\n"
-                    "it will be transparent — there is no wall, only mechanisms folded into words."),
+               note="Every word looks like English, yet the meaning of the sentence is lost. By the end of the chapter\\n"
+                    "it will be clear: each term in it sums up a simple mechanism."),
 }
 
 def draw_row(ax, words_row, cy, h):
@@ -104,16 +104,16 @@ word, syllables, head, steps = mechanism(LANG)'''
 FIG_2 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Un mot = un mécanisme plié",
+    "fr": dict(title="Un mot = tout un mécanisme",
                sub="Le savoir n'est pas dans le vocabulaire, il est dans le mécanisme",
-               unfold="déplier",
-               note="Ne demandez pas ce que le mot veut dire — demandez ce qu'il compresse : qui achète,\\n"
-                    "qui vend, ce qui monte, ce qui baisse, quel étage de la fraction bouge."),
-    "en": dict(title="One word = one folded mechanism",
+               unfold="expliquer",
+               note="Ne demandez pas ce que le mot veut dire, demandez ce qu'il résume : qui achète,\\n"
+                    "qui vend, ce qui monte, ce qui baisse, quelle partie de la fraction bouge."),
+    "en": dict(title="One word = a whole mechanism",
                sub="The knowledge is not in the vocabulary, it is in the mechanism",
-               unfold="unfold",
-               note="Don't ask what the word means — ask what it compresses: who buys,\\n"
-                    "who sells, what rises, what falls, which floor of the fraction moves."),
+               unfold="explain",
+               note="Don't ask what the word means, ask what it sums up: who buys,\\n"
+                    "who sells, what rises, what falls, which part of the fraction moves."),
 }
 
 def build_figure(word: str, syllables: str, head: str, steps: list[str], lang: str) -> Figure:
@@ -167,19 +167,19 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="« L'inflation ralentit » ne veut pas dire « les prix baissent »",
-        sub="États-Unis, 2018-2025 — le même indice des prix, lu de deux façons",
+        sub="États-Unis, 2018-2025 : le même indice des prix, lu de deux façons",
         lvl="Le niveau : l'indice des prix (IPC)", chg="La variation : l'inflation sur un an",
         lvl_ann="les prix continuent\\nde monter…", chg_ann="…pendant que\\nl'inflation retombe :\\nla désinflation",
         peak="pic : ≈ 9 %", target="cible : 2 %",
-        note="Source : Bureau of Labor Statistics, via FRED (série CPIAUCSL). Zone grisée : la désinflation de 2022-2025 —\\n"
+        note="Source : Bureau of Labor Statistics, via FRED (série CPIAUCSL). En gris, la désinflation de 2022-2025 :\\n"
              "la courbe de droite descend, celle de gauche ne revient pas en arrière."),
     "en": dict(
         title="“Inflation is slowing” does not mean “prices are falling”",
-        sub="United States, 2018-2025 — the same price index, read two ways",
+        sub="United States, 2018-2025: the same price index, read two ways",
         lvl="The level: the price index (CPI)", chg="The change: inflation year over year",
         lvl_ann="prices keep\\nrising…", chg_ann="…while inflation\\nfalls back:\\ndisinflation",
         peak="peak: ≈ 9%", target="target: 2%",
-        note="Source: Bureau of Labor Statistics, via FRED (CPIAUCSL series). Shaded zone: the 2022-2025 disinflation —\\n"
+        note="Source: Bureau of Labor Statistics, via FRED (CPIAUCSL series). Shaded, the 2022-2025 disinflation:\\n"
              "the right curve falls, the left one does not come back down."),
 }
 
@@ -248,7 +248,7 @@ FIG_4 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Le nominal affiche, le réel décide",
-        sub="10 000 € placés à 3 % par an pendant 25 ans — valeur affichée et pouvoir d'achat",
+        sub="10 000 € placés à 3 % par an pendant 25 ans : valeur affichée et pouvoir d'achat",
         nominal="≈ 20 900 €\\nvaleur nominale\\n(le relevé bancaire)",
         real2="≈ 12 800 €\\npouvoir d'achat\\nsi inflation à 2 %",
         real5="≈ 6 200 €\\npouvoir d'achat\\nsi inflation à 5 %",
@@ -256,10 +256,10 @@ LABELS = {
         xticklabels=["0", "5", "10", "15", "20", "25 ans"],
         yticklabels=["5 000 €", "10 000 €", "15 000 €", "20 000 €"],
         note="Illustration (chiffres exacts : 20 938 €, 12 762 €, 6 183 €). Pouvoir d'achat = valeur nominale corrigée\\n"
-             "d'une inflation constante — approximation de Fisher : taux réel ≈ taux nominal − inflation."),
+             "d'une inflation constante. Approximation de Fisher : taux réel ≈ taux nominal − inflation."),
     "en": dict(
         title="The nominal shows, the real decides",
-        sub="€10,000 invested at 3% a year for 25 years — displayed value and purchasing power",
+        sub="€10,000 invested at 3% a year for 25 years: displayed value and purchasing power",
         nominal="≈ €20,900\\nnominal value\\n(the bank statement)",
         real2="≈ €12,800\\npurchasing power\\nif inflation at 2%",
         real5="≈ €6,200\\npurchasing power\\nif inflation at 5%",
@@ -267,14 +267,14 @@ LABELS = {
         xticklabels=["0", "5", "10", "15", "20", "25 yrs"],
         yticklabels=["€5,000", "€10,000", "€15,000", "€20,000"],
         note="Illustration (exact figures: €20,938, €12,762, €6,183). Purchasing power = nominal value adjusted\\n"
-             "for constant inflation — Fisher approximation: real rate ≈ nominal rate − inflation."),
+             "for constant inflation. Fisher approximation: real rate ≈ nominal rate − inflation."),
 }
 
 def build_figure(series: dict, lang: str) -> Figure:
     """Trois trajectoires : valeur nominale (bleu), pouvoir d'achat à 2 % (pointillé) et à 5 % (rose)."""
     text = LABELS[lang]
     t = series["t"]
-    fig = nm.figure(height_px=806)
+    fig = nm.figure(height_px=1000)
     ax = nm.axes(fig, left=0.075, right=0.985)
     ax.grid(axis="x", visible=False)
     ax.plot(t, series["nominal"], color=nm.COLORS["blue"], linewidth=3.4)
@@ -284,7 +284,7 @@ def build_figure(series: dict, lang: str) -> Figure:
     ax.set_xlim(0, 38)
     ax.set_xticks([0, 5, 10, 15, 20, 25])
     ax.set_xticklabels(text["xticklabels"])
-    ax.set_ylim(4500, 22500)
+    ax.set_ylim(4200, 22800)
     ax.set_yticks([5000, 10000, 15000, 20000])
     ax.set_yticklabels(text["yticklabels"])
     ax.text(25.8, series["nominal"][-1], text["nominal"], va="center", fontsize=21,
@@ -323,16 +323,16 @@ FIG_5 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Le déficit baisse, la dette monte quand même",
-        sub="Pays imaginaire — chaque déficit annuel (flux) vient s'ajouter à la dette (stock)",
-        yl="déficit annuel — le FLUX (milliards)", yr="dette accumulée — le STOCK (milliards)",
+        sub="Pays imaginaire : chaque déficit annuel (flux) vient s'ajouter à la dette (stock)",
+        yl="déficit annuel : le FLUX (milliards)", yr="dette accumulée : le STOCK (milliards)",
         xword="an", ann_stock="le stock monte toujours :\\n1 000 → 1 910",
         ann_flow="le flux se tarit :\\ndéficit divisé par 3",
         note="Chiffres fictifs. Tant que le flux est un déficit, le stock grossit : la dette ne se stabilise qu'au retour à\\n"
              "l'équilibre, et ne recule qu'en excédent."),
     "en": dict(
         title="The deficit falls, the debt rises anyway",
-        sub="Imaginary country — each annual deficit (flow) adds to the debt (stock)",
-        yl="annual deficit — the FLOW (billions)", yr="accumulated debt — the STOCK (billions)",
+        sub="Imaginary country: each annual deficit (flow) adds to the debt (stock)",
+        yl="annual deficit: the FLOW (billions)", yr="accumulated debt: the STOCK (billions)",
         xword="yr", ann_stock="the stock keeps rising:\\n1,000 → 1,910",
         ann_flow="the flow dries up:\\ndeficit divided by 3",
         note="Fictional figures. As long as the flow is a deficit, the stock grows: the debt stabilizes only when the budget\\n"
@@ -344,7 +344,7 @@ def build_figure(country: dict, lang: str) -> Figure:
     text = LABELS[lang]
     years, deficit, debt = country["years"], country["deficit"], country["debt"]
     fig = nm.figure(height_px=896)
-    ax = nm.axes(fig, left=0.09, right=0.91, bottom=0.185)
+    ax = nm.axes(fig, left=0.09, right=0.885, bottom=0.185)
     ax.grid(axis="x", visible=False)
     ax.bar(years, deficit, width=0.62, color=nm.COLORS["rose"], zorder=3)
     ax.set_ylim(0, 150)
@@ -400,20 +400,20 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Les mots du cycle",
-        sub="Expansion, pic, contraction, creux — et les deux atterrissages",
+        sub="Expansion, pic, contraction, creux, et les deux atterrissages",
         expansion="expansion", pic="pic", contraction="contraction", creux="creux",
         reprise="reprise", surchauffe="surchauffe", recession="récession",
         soft="atterrissage en douceur", hard="atterrissage brutal", ylab="activité",
         note="Récession « technique » : deux trimestres consécutifs de recul ; le NBER exige un recul significatif,\\n"
-             "diffusé, durable — en 2022, les deux verdicts ont divergé. Stagflation : stagnation + inflation."),
+             "diffusé, durable. En 2022, les deux critères ont divergé. Stagflation : stagnation + inflation."),
     "en": dict(
         title="The words of the cycle",
-        sub="Expansion, peak, contraction, trough — and the two landings",
+        sub="Expansion, peak, contraction, trough, and the two landings",
         expansion="expansion", pic="peak", contraction="contraction", creux="trough",
         reprise="recovery", surchauffe="overheating", recession="recession",
         soft="soft landing", hard="hard landing", ylab="activity",
         note="“Technical” recession: two consecutive quarters of decline; the NBER requires a significant, diffuse,\\n"
-             "lasting decline — in 2022 the two verdicts diverged. Stagflation: stagnation + inflation."),
+             "lasting decline. In 2022 the two criteria diverged. Stagflation: stagnation + inflation."),
 }
 
 def smooth(xa: list, ya: list, n: int = 400) -> tuple:
@@ -488,16 +488,16 @@ zones = price_scale(LANG)'''
 FIG_7 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Le thermomètre des prix",
-               sub="Où placer chaque mot de la famille — échelle indicative",
-               zero="0 %", arrow="la désinflation redescend l'échelle — sans passer sous zéro",
+    "fr": dict(title="L'échelle des prix",
+               sub="Où placer chaque mot de la famille (échelle indicative)",
+               zero="0 %", arrow="la désinflation redescend l'échelle sans passer sous zéro",
                note="L'inflation sous-jacente retire énergie et alimentation pour lire la tendance de fond ;\\n"
-                    "les anticipations, elles, décident si un choc reste un épisode — ou devient une spirale."),
-    "en": dict(title="The price thermometer",
-               sub="Where to place each word of the family — indicative scale",
-               zero="0%", arrow="disinflation climbs back down the scale — without going below zero",
+                    "les anticipations, elles, décident si un choc reste un épisode ou devient une spirale."),
+    "en": dict(title="The price scale",
+               sub="Where to place each word of the family (indicative scale)",
+               zero="0%", arrow="disinflation climbs back down the scale without going below zero",
                note="Core inflation strips out energy and food to read the underlying trend;\\n"
-                    "expectations, in turn, decide whether a shock stays an episode — or becomes a spiral."),
+                    "expectations, in turn, decide whether a shock stays an episode or becomes a spiral."),
 }
 
 def build_figure(zones: list[tuple[str, str, str]], lang: str) -> Figure:
@@ -563,13 +563,13 @@ hawk, dove, tools = aviary(LANG)'''
 FIG_8 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="La volière de la banque centrale",
-               sub="Faucons, colombes — et une boîte à trois outils",
-               note="Un communiqué est « hawkish » ou « dovish » selon le côté vers lequel il fait pencher les anticipations —\\n"
+    "fr": dict(title="Les mots de la banque centrale",
+               sub="Faucons, colombes et une boîte à trois outils",
+               note="Un communiqué est « hawkish » ou « dovish » selon le côté vers lequel il fait pencher les anticipations :\\n"
                     "c'est ainsi qu'un adjectif déplace des milliers de milliards. Le pivot : le cap qui s'inverse."),
-    "en": dict(title="The central bank's aviary",
-               sub="Hawks, doves — and a three-tool box",
-               note="A statement is “hawkish” or “dovish” depending on the side it tilts expectations toward —\\n"
+    "en": dict(title="The central bank's words",
+               sub="Hawks, doves and a three-tool box",
+               note="A statement is “hawkish” or “dovish” depending on the side it tilts expectations toward:\\n"
                     "that is how one adjective moves trillions. The pivot: the course reversing."),
 }
 
@@ -627,23 +627,23 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="La courbe des taux : la pente qui parle",
-        sub="Rendement selon l'échéance du prêt — deux photographies stylisées d'un même marché",
+        title="La courbe des taux : normale ou inversée",
+        sub="Rendement selon l'échéance du prêt : deux situations stylisées d'un même marché",
         xlabels=["1 an", "5 ans", "10 ans", "20 ans", "30 ans"],
-        short="à gauche, les taux courts — pilotés par la banque centrale",
-        normal="courbe NORMALE — pentue :\\nl'attente est rémunérée, les taux longs\\nau-dessus des taux courts",
-        long="à droite, les taux longs — fixés par le marché obligataire",
-        inverted="courbe INVERSÉE — les taux courts dominent :\\nle marché anticipe des baisses de taux,\\nsouvent par crainte d'un ralentissement",
+        short="à gauche, les taux courts, guidés par la banque centrale",
+        normal="courbe NORMALE (pentue) :\\nl'attente est rémunérée, les taux longs\\nau-dessus des taux courts",
+        long="à droite, les taux longs, fixés par le marché obligataire",
+        inverted="courbe INVERSÉE (taux courts au-dessus) :\\nle marché anticipe des baisses de taux,\\nsouvent par crainte d'un ralentissement",
         note="Courbes stylisées, non issues de données réelles. Pentification : la courbe se redresse ; aplatissement : elle\\n"
              "s'écrase ; inversion : elle bascule, les taux courts passant au-dessus des taux longs."),
     "en": dict(
-        title="The yield curve: the slope that speaks",
-        sub="Yield by loan maturity — two stylized snapshots of one market",
+        title="The yield curve: normal or inverted",
+        sub="Yield by loan maturity: two stylized situations of one market",
         xlabels=["1 yr", "5 yrs", "10 yrs", "20 yrs", "30 yrs"],
-        short="on the left, short rates — steered by the central bank",
-        normal="NORMAL curve — upward:\\nwaiting is rewarded, long rates\\nabove short rates",
-        long="on the right, long rates — set by the bond market",
-        inverted="INVERTED curve — short rates dominate:\\nthe market expects rate cuts,\\noften fearing a slowdown",
+        short="on the left, short rates, guided by the central bank",
+        normal="NORMAL curve (upward):\\nwaiting is rewarded, long rates\\nabove short rates",
+        long="on the right, long rates, set by the bond market",
+        inverted="INVERTED curve (short rates on top):\\nthe market expects rate cuts,\\noften fearing a slowdown",
         note="Stylized curves, not from real data. Steepening: the curve straightens; flattening: it squashes; inversion:\\n"
              "it flips, short rates rising above long rates."),
 }
@@ -652,7 +652,7 @@ def build_figure(curves: dict, lang: str) -> Figure:
     """Courbe normale (bleu, pentue) et courbe inversée (rose, descendante) selon l'échéance (log)."""
     text = LABELS[lang]
     unit = " %" if lang == "fr" else "%"
-    fig = nm.figure(height_px=834)
+    fig = nm.figure(height_px=980)
     ax = nm.axes(fig, left=0.06, right=0.95, bottom=0.205)
     m = curves["m"]
     ax.plot(m, curves["normal"], color=nm.COLORS["blue"], linewidth=4.2)
@@ -662,15 +662,15 @@ def build_figure(curves: dict, lang: str) -> Figure:
     ax.xaxis.set_major_formatter(FixedFormatter(text["xlabels"]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xlim(1, 30)
-    ax.set_ylim(0, 6.5)
+    ax.set_ylim(0, 7.6)
     ax.set_yticks(range(0, 7))
     ax.set_yticklabels([f"{v}{unit}" for v in range(0, 7)])
 
     ax.text(0.015, 0.99, text["short"], transform=ax.transAxes, va="top", fontsize=18, color=nm.COLORS["muted"])
     ax.text(0.30, 0.90, text["normal"], transform=ax.transAxes, va="top", fontsize=18,
             fontweight="bold", color=nm.COLORS["blue"], linespacing=1.15)
-    ax.text(0.56, 0.662, text["long"], transform=ax.transAxes, va="center", fontsize=17, color=nm.COLORS["muted"])
-    ax.text(0.295, 0.54, text["inverted"], transform=ax.transAxes, va="top", fontsize=18,
+    ax.text(0.56, 0.695, text["long"], transform=ax.transAxes, va="center", fontsize=17, color=nm.COLORS["muted"])
+    ax.text(0.42, 0.40, text["inverted"], transform=ax.transAxes, va="top", fontsize=18,
             fontweight="bold", color=nm.COLORS["rose"], linespacing=1.15)
 
     nm.header(fig, text["title"], text["sub"])
@@ -698,15 +698,15 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="L'échelle des baisses",
-        sub="Correction, marché baissier, krach, rebond — les conventions du gros titre",
+        sub="Correction, marché baissier, krach, rebond : les conventions de la presse",
         ylab="indice (sommet = 150)", sommet="sommet = 150", bull="marché haussier (bull)",
         krach="krach : la chute brutale", rally="rebond (rally)",
         correction="correction : −10 %", bear="marché baissier\\n(bear) : −20 %",
         note="Conventions journalistiques : la correction vers −10 %, le marché baissier à −20 % du sommet ;\\n"
-             "le krach se joue en séances, la bulle ne s'identifie qu'après coup. VIX : le thermomètre de la peur."),
+             "le krach se joue en séances, la bulle ne s'identifie qu'après coup. VIX : l'indice de la peur."),
     "en": dict(
         title="The ladder of declines",
-        sub="Correction, bear market, crash, rally — the headline conventions",
+        sub="Correction, bear market, crash, rally: the press conventions",
         ylab="index (peak = 150)", sommet="peak = 150", bull="bull market",
         krach="crash: the brutal drop", rally="rally",
         correction="correction: −10%", bear="bear market:\\n−20%",
@@ -745,11 +745,11 @@ def build_figure(path: dict, lang: str) -> Figure:
     ax.axhline(120, color=nm.COLORS["rose"], linestyle=(0, (7, 5)), linewidth=2.2, alpha=0.9)
 
     ax.text(0.05, 153, text["sommet"], va="bottom", fontsize=22, color=nm.COLORS["muted"])
-    ax.annotate(text["bull"], xy=(1.9, 127), xytext=(1.35, 143), ha="left", fontsize=24,
+    ax.annotate(text["bull"], xy=(1.9, 127), xytext=(-0.2, 143), ha="left", fontsize=24,
                 color=nm.COLORS["text"], arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
     ax.annotate(text["krach"], xy=(6.78, 109), xytext=(3.5, 104), ha="left", va="center", fontsize=24,
                 color=nm.COLORS["rose"], arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
-    ax.text(7.5, 107, text["rally"], ha="left", va="center", fontsize=24, color=nm.COLORS["text"])
+    ax.text(8.0, 104, text["rally"], ha="left", va="center", fontsize=24, color=nm.COLORS["text"])
     ax.text(10.4, 136, text["correction"], ha="right", va="bottom", fontsize=22, color=nm.COLORS["muted"])
     ax.text(10.45, 119, text["bear"], ha="right", va="top", fontsize=22, color=nm.COLORS["rose"], linespacing=1.35)
 
@@ -769,7 +769,7 @@ DATA_11 = '''def state_world(lang: str) -> tuple[dict, dict]:
     Two cards: fiscal policy (blue) and currency & balances (rose), bullets on two lines, localized."""
     if lang == "fr":
         left = dict(title="La politique budgétaire", color=nm.COLORS["blue"],
-                    bullets=[["· relance : dépenser plus, taxer", "  moins — soutenir la demande"],
+                    bullets=[["· relance : dépenser plus, taxer", "  moins pour soutenir la demande"],
                              ["· austérité / consolidation : l'inverse"],
                              ["· stabilisateurs automatiques : le", "  déficit se creuse seul en récession"]])
         right = dict(title="Le change et les balances", color=nm.COLORS["rose"],
@@ -778,7 +778,7 @@ DATA_11 = '''def state_world(lang: str) -> tuple[dict, dict]:
                               ["· balance commerciale : les biens ;", "  courante : + services et revenus"]])
         return left, right
     left = dict(title="Fiscal policy", color=nm.COLORS["blue"],
-                bullets=[["· stimulus: spend more, tax", "  less — support demand"],
+                bullets=[["· stimulus: spend more, tax", "  less to support demand"],
                          ["· austerity / consolidation: the reverse"],
                          ["· automatic stabilizers: the", "  deficit widens on its own in a recession"]])
     right = dict(title="Currency and balances", color=nm.COLORS["rose"],
@@ -793,13 +793,13 @@ FIG_11 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(title="L'État et le monde",
-               sub="Le deuxième pilote de l'économie — et les mots précis du dehors",
+               sub="Le levier budgétaire, et les mots précis du change",
                note="Dire que « l'euro a été dévalué » parce qu'il glisse face au dollar est un abus de langage :\\n"
-                    "l'euro flotte, il se déprécie. La nuance dit qui agit — le marché ou un gouvernement."),
+                    "l'euro flotte, il se déprécie. La nuance dit qui agit : le marché ou un gouvernement."),
     "en": dict(title="The State and the world",
-               sub="The economy's second pilot — and the precise words of the outside",
+               sub="The fiscal lever, and the precise words of currencies",
                note="Saying “the euro was devalued” because it slips against the dollar is a misuse:\\n"
-                    "the euro floats, it depreciates. The nuance says who acts — the market or a government."),
+                    "the euro floats, it depreciates. The nuance says who acts: the market or a government."),
 }
 
 def draw_card(ax, x, w, top, bottom, side):
@@ -860,11 +860,11 @@ rows = dispatch_rows(LANG)'''
 FIG_12 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="La même dépêche, dépliée", sub="Il n'y a jamais eu de mur",
-               note="Quatre mécanismes pliés dans quatre mots de passe : qui bouge, ce qui monte, ce qui baisse.\\n"
+    "fr": dict(title="La même dépêche, expliquée", sub="Un mécanisme derrière chaque terme",
+               note="Quatre expressions, quatre mécanismes : qui bouge, ce qui monte, ce qui baisse.\\n"
                     "La méthode vaut pour tout mot qu'on inventera demain."),
-    "en": dict(title="The same dispatch, unfolded", sub="There was never a wall",
-               note="Four mechanisms folded into four passwords: what moves, what rises, what falls.\\n"
+    "en": dict(title="The same dispatch, explained", sub="One mechanism behind each term",
+               note="Four phrases, four mechanisms: what moves, what rises, what falls.\\n"
                     "The method holds for any word coined tomorrow."),
 }
 
@@ -908,10 +908,10 @@ DIR = "macro/05-vocabulaire-essentiel"
 
 FIGURES = [
     dict(name="fig01-mur-de-jargon",
-         fig_fr="Trois lignes, sept mots de passe", fig_en="Three lines, seven passwords",
+         fig_fr="Trois lignes, sept termes techniques", fig_en="Three lines, seven technical terms",
          live=False, data=DATA_1, fig=FIG_1),
     dict(name="fig02-mot-mecanisme-plie",
-         fig_fr="Un mot = un mécanisme plié", fig_en="One word = one folded mechanism",
+         fig_fr="Un mot = tout un mécanisme", fig_en="One word = a whole mechanism",
          live=False, data=DATA_2, fig=FIG_2),
     dict(name="fig03-niveau-vs-variation",
          fig_fr="« L'inflation ralentit » ne veut pas dire « les prix baissent »",
@@ -928,13 +928,13 @@ FIGURES = [
          fig_fr="Les mots du cycle", fig_en="The words of the cycle",
          live=False, data=DATA_6, fig=FIG_6),
     dict(name="fig07-thermometre-des-prix",
-         fig_fr="Le thermomètre des prix", fig_en="The price thermometer",
+         fig_fr="L'échelle des prix", fig_en="The price scale",
          live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-faucons-et-colombes",
-         fig_fr="La volière de la banque centrale", fig_en="The central bank's aviary",
+         fig_fr="Les mots de la banque centrale", fig_en="The central bank's words",
          live=False, data=DATA_8, fig=FIG_8),
     dict(name="fig09-courbe-des-taux",
-         fig_fr="La courbe des taux : la pente qui parle", fig_en="The yield curve: the slope that speaks",
+         fig_fr="La courbe des taux : normale ou inversée", fig_en="The yield curve: normal or inverted",
          live=False, data=DATA_9, fig=FIG_9),
     dict(name="fig10-echelle-des-baisses",
          fig_fr="L'échelle des baisses", fig_en="The ladder of declines",
@@ -943,7 +943,7 @@ FIGURES = [
          fig_fr="L'État et le monde", fig_en="The State and the world",
          live=False, data=DATA_11, fig=FIG_11),
     dict(name="fig12-depeche-decodee",
-         fig_fr="La même dépêche, dépliée", fig_en="The same dispatch, unfolded",
+         fig_fr="La même dépêche, expliquée", fig_en="The same dispatch, explained",
          live=False, data=DATA_12, fig=FIG_12),
 ]
 

@@ -40,21 +40,21 @@ from matplotlib.ticker import FuncFormatter
 
 LABELS = {
     "fr": dict(
-        title="L'économie et sa vitesse de croisière",
+        title="L'économie et son rythme soutenable",
         sub="PIB réel et PIB potentiel des États-Unis, 1949-2026",
         ylab="milliards de dollars de 2017 (échelle log)",
         real="PIB réel", potential="PIB potentiel (CBO)",
         gfc="2009", covid="COVID\\n2020",
         note="Le PIB potentiel (la « ligne » soutenable) ne se mesure pas : il s'estime, et se révise. Le PIB réel oscille\\n"
-             "autour de lui — en dessous dans les récessions. Source : BEA et CBO via FRED (GDPC1, GDPPOT)."),
+             "autour de lui, en dessous dans les récessions. Source : BEA et CBO via FRED (GDPC1, GDPPOT)."),
     "en": dict(
-        title="The economy and its cruising speed",
+        title="The economy and its sustainable pace",
         sub="U.S. real GDP and potential GDP, 1949-2026",
         ylab="billions of 2017 dollars (log scale)",
         real="real GDP", potential="potential GDP (CBO)",
         gfc="2009", covid="COVID\\n2020",
         note="Potential GDP (the sustainable “line”) is not measured: it is estimated, and revised. Real GDP oscillates\\n"
-             "around it — below it in recessions. Source: BEA and CBO via FRED (GDPC1, GDPPOT)."),
+             "around it, below it in recessions. Source: BEA and CBO via FRED (GDPC1, GDPPOT)."),
 }
 
 _SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
@@ -124,7 +124,7 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Au-dessus, en dessous : le pouls du cycle",
+        title="Au-dessus ou en dessous du potentiel",
         sub="Écart de production américain (PIB réel − potentiel), 1949-2026",
         ylab="écart de production, % du potentiel",
         today="aujourd'hui\\n+1,0 %",
@@ -133,7 +133,7 @@ LABELS = {
         note="Positif (vert) = surchauffe ; négatif (rouge) = sous-emploi. ⚠ Ces valeurs dépendent du millésime CBO de\\n"
              "février 2026 et seront révisées. Source : BEA et CBO via FRED."),
     "en": dict(
-        title="Above and below: the pulse of the cycle",
+        title="Above or below potential",
         sub="U.S. output gap (real GDP − potential), 1949-2026",
         ylab="output gap, % of potential",
         today="today\\n+1.0%",
@@ -169,7 +169,7 @@ def build_figure(gap: Series, lang: str) -> Figure:
                 fontsize=21, fontweight="bold", color=nm.COLORS["rose"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8))
     ax.annotate(text["covid"], xy=(pd.Timestamp("2020-04-01"), -8.6),
-                xytext=(pd.Timestamp("2015-06-01"), -7.9), ha="center", va="center",
+                xytext=(pd.Timestamp("2012-06-01"), -9.1), ha="center", va="center",
                 fontsize=21, fontweight="bold", color=nm.COLORS["rose"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8))
     nm.header(fig, text["title"], text["sub"])
@@ -203,7 +203,7 @@ LABELS = {
         xlab="variation du taux de chômage sur l'année, points",
         ylab="croissance du PIB réel, %",
         slope="pente ≈ −1,5", l1="1 point de chômage", l2="≈ 1,5 point de PIB",
-        note="Quand le chômage monte, la croissance faiblit — d'environ 1,5 point de PIB par point de chômage. Une\\n"
+        note="Quand le chômage monte, la croissance faiblit d'environ 1,5 point de PIB par point de chômage. Une\\n"
              "régularité robuste, mais pas une « loi » : le coefficient varie. Source : BEA et BLS via FRED (GDPC1, UNRATE)."),
     "en": dict(
         title="Okun's law: unemployment and growth",
@@ -211,7 +211,7 @@ LABELS = {
         xlab="change in the unemployment rate over the year, points",
         ylab="real GDP growth, %",
         slope="slope ≈ −1.5", l1="1 point of unemployment", l2="≈ 1.5 point of GDP",
-        note="When unemployment rises, growth weakens — by about 1.5 points of GDP per point of unemployment. A robust\\n"
+        note="When unemployment rises, growth weakens by about 1.5 points of GDP per point of unemployment. A robust\\n"
              "regularity, but not a “law”: the coefficient varies. Source: BEA and BLS via FRED (GDPC1, UNRATE)."),
 }
 
@@ -272,7 +272,7 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Une même année, trois verdicts",
+        title="Une année, trois estimations",
         sub="Écart de production américain de 2003 à 2007, estimé à trois dates",
         ylab="écart au PIB potentiel, en %",
         seen=["vu de mars 2007", "vu de mars 2014", "vu de juillet 2026"],
@@ -280,7 +280,7 @@ LABELS = {
         note="En 2007, l'économie de 2005 semblait sous son potentiel ; vue de 2026, elle le dépassait.\\n"
              "Source : BEA et CBO, archives ALFRED de la Fed de Saint-Louis (GDPC1, GDPPOT) ; calculs NMLab."),
     "en": dict(
-        title="One year, three verdicts",
+        title="One year, three estimates",
         sub="U.S. output gap from 2003 to 2007, estimated on three dates",
         ylab="gap to potential GDP, %",
         seen=["seen from March 2007", "seen from March 2014", "seen from July 2026"],
@@ -338,29 +338,29 @@ DATA_5 = '''def stars(lang: str) -> list[tuple[str, list[str]]]:
     The three « starred » quantities: (title, two-line description), localized."""
     if lang == "fr":
         return [
-            ("y*  —  potentiel", ["le niveau de production", "soutenable"]),
-            ("u*  —  NAIRU", ["le chômage sans", "tension inflationniste"]),
-            ("r*  —  taux naturel", ["le taux réel", "d'équilibre"]),
+            ("y* : potentiel", ["le niveau de production", "soutenable"]),
+            ("u* : NAIRU", ["le chômage sans", "tension inflationniste"]),
+            ("r* : taux naturel", ["le taux réel", "d'équilibre"]),
         ]
     return [
-        ("y*  —  potential", ["the level of output", "that is sustainable"]),
-        ("u*  —  NAIRU", ["unemployment with no", "inflationary pressure"]),
-        ("r*  —  natural rate", ["the equilibrium", "real rate"]),
+        ("y*: potential", ["the level of output", "that is sustainable"]),
+        ("u*: NAIRU", ["unemployment with no", "inflationary pressure"]),
+        ("r*: natural rate", ["the equilibrium", "real rate"]),
     ]'''
 
 FIG_5 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Trois étoiles, une même brume",
+        title="Trois étoiles, une même incertitude",
         sub="Les grandeurs « avec étoile » que la Fed doit estimer sans jamais les voir",
         bold="Estimées ensemble, dans les mêmes modèles.",
-        muted="Réviser l'une force à réviser les autres : un même brouillard les enveloppe."),
+        muted="Réviser l'une force à réviser les autres : aucune n\'est connue directement."),
     "en": dict(
-        title="Three stars, one same fog",
+        title="Three stars, one uncertainty",
         sub="The “starred” quantities the Fed must estimate without ever seeing them",
         bold="Estimated together, in the same models.",
-        muted="Revising one forces revising the others: one same fog envelops them."),
+        muted="Revising one forces revising the others: none is known directly."),
 }
 
 def build_figure(cards: list[tuple[str, list[str]]], lang: str) -> Figure:
@@ -409,16 +409,16 @@ build_figure(stars(LANG), LANG)'''
 
 
 FIGURES = [
-    dict(name="fig01-pib-potentiel", fig_fr="L'économie et sa vitesse de croisière",
-         fig_en="The economy and its cruising speed", live=True, data=DATA_1, fig=FIG_1),
-    dict(name="fig02-output-gap", fig_fr="Au-dessus, en dessous : le pouls du cycle",
-         fig_en="Above and below: the pulse of the cycle", live=True, data=DATA_2, fig=FIG_2),
+    dict(name="fig01-pib-potentiel", fig_fr="L'économie et son rythme soutenable",
+         fig_en="The economy and its sustainable pace", live=True, data=DATA_1, fig=FIG_1),
+    dict(name="fig02-output-gap", fig_fr="Au-dessus ou en dessous du potentiel",
+         fig_en="Above or below potential", live=True, data=DATA_2, fig=FIG_2),
     dict(name="fig03-loi-okun", fig_fr="La loi d'Okun : chômage et croissance",
          fig_en="Okun's law: unemployment and growth", live=True, data=DATA_3, fig=FIG_3),
-    dict(name="fig04-revision-potentiel", fig_fr="Une même année, trois verdicts",
-         fig_en="One year, three verdicts", live=True, data=DATA_4, fig=FIG_4),
-    dict(name="fig05-trois-etoiles", fig_fr="Trois étoiles, une même brume",
-         fig_en="Three stars, one same fog", live=False, data=DATA_5, fig=FIG_5),
+    dict(name="fig04-revision-potentiel", fig_fr="Une année, trois estimations",
+         fig_en="One year, three estimates", live=True, data=DATA_4, fig=FIG_4),
+    dict(name="fig05-trois-etoiles", fig_fr="Trois étoiles, une même incertitude",
+         fig_en="Three stars, one uncertainty", live=False, data=DATA_5, fig=FIG_5),
 ]
 
 

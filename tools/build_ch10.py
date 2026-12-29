@@ -43,22 +43,22 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="1974 : la récession que le nominal ne voyait pas",
-        sub="Croissance du PIB américain — en dollars courants et en volumes",
+        sub="Croissance du PIB américain, en dollars courants et en volumes",
         ylab="croissance annuelle, %",
         legend_nom="PIB nominal (dollars courants)",
         legend_real="PIB réel (volumes)",
         recession="1974-1975 : récession",
         note="En 1974 et 1975, le PIB nominal progresse de 8 à 9 % l'an pendant que les volumes reculent :\\n"
-             "toute la hausse — et davantage — n'était que des prix. Source : BEA via FRED (GDPA, GDPCA)."),
+             "toute la hausse, et davantage, n'était que des prix. Source : BEA via FRED (GDPA, GDPCA)."),
     "en": dict(
         title="1974: the recession the nominal did not see",
-        sub="U.S. GDP growth — in current dollars and in volumes",
+        sub="U.S. GDP growth, in current dollars and in volumes",
         ylab="annual growth, %",
         legend_nom="nominal GDP (current dollars)",
         legend_real="real GDP (volumes)",
         recession="1974-1975: recession",
         note="In 1974 and 1975 nominal GDP rises 8 to 9% a year while volumes shrink:\\n"
-             "all the increase — and more — was nothing but prices. Source: BEA via FRED (GDPA, GDPCA)."),
+             "all the increase, and more, was nothing but prices. Source: BEA via FRED (GDPA, GDPCA)."),
 }
 
 def _pct(value: float, lang: str) -> str:
@@ -209,7 +209,7 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Un siècle de PIB américain : deux courbes, deux histoires",
-        sub="Avant l'année de base, le réel est au-dessus ; après, en dessous — l'écart, ce sont les prix",
+        sub="Avant l'année de base, le réel est au-dessus ; après, en dessous. L'écart, ce sont les prix",
         ylab="milliards de dollars, échelle log",
         legend_nom="PIB nominal (dollars courants)",
         legend_real="PIB réel (dollars chaînés de 2017)",
@@ -220,7 +220,7 @@ LABELS = {
              "La pente bleue mélange volumes et prix ; la rouge ne garde que les volumes. Source : BEA via FRED."),
     "en": dict(
         title="A century of U.S. GDP: two curves, two stories",
-        sub="Before the base year, real sits above; after, below — the gap is prices",
+        sub="Before the base year, real sits above; after, below. The gap is prices",
         ylab="billions of dollars, log scale",
         legend_nom="nominal GDP (current dollars)",
         legend_real="real GDP (chained 2017 dollars)",
@@ -313,12 +313,12 @@ FIG_4 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="« En volume », oui — mais aux prix de quelle année ?",
+        title="« En volume », oui, mais aux prix de quelle année ?",
         sub="Économie-jouet à deux produits : la réponse dépend de l'année des prix figés",
         note="Deux bases, deux réponses : l'indice chaîné tranche en re-basant chaque année, puis en\\n"
              "enchaînant les maillons. Les États-Unis chaînent depuis 1996, l'Europe depuis les années 2000."),
     "en": dict(
-        title="“In volume”, yes — but at which year's prices?",
+        title="“In volume”, yes, but at which year's prices?",
         sub="Two-good toy economy: the answer depends on which year's prices you freeze",
         note="Two bases, two answers: the chained index settles it by re-basing every year, then\\n"
              "linking the segments. The U.S. has chained since 1996, Europe since the 2000s."),
@@ -472,7 +472,7 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La dette de guerre : pas remboursée, mais érodée",
-        sub="Dette fédérale américaine en % du PIB — un ratio nominal sur un PIB nominal",
+        sub="Dette fédérale américaine en % du PIB : un ratio nominal sur un PIB nominal",
         ylab="dette fédérale brute, % du PIB",
         ann_1946="1946 : 119 %", ann_1974="1974 : 31 %", ann_2025="2025 : 121 %",
         mid="divisée par près de quatre en trente\\nans : excédents avant intérêts,\\ntaux plafonnés, inflation",
@@ -480,7 +480,7 @@ LABELS = {
              "La croissance seule n'aurait pas suffi (Acalin et Ball, 2026). Source : OMB via FRED."),
     "en": dict(
         title="The war debt: not repaid, but eroded",
-        sub="U.S. federal debt as % of GDP — a nominal ratio over a nominal GDP",
+        sub="U.S. federal debt as % of GDP: a nominal ratio over a nominal GDP",
         ylab="gross federal debt, % of GDP",
         ann_1946="1946: 119%", ann_1974="1974: 31%", ann_2025="2025: 121%",
         mid="cut nearly fourfold in thirty years:\\nprimary surpluses, capped\\nrates, inflation",
@@ -624,11 +624,11 @@ DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
             ("Les gros titres de croissance sont réels",
              "les niveaux (« 30 762 milliards ») et les ratios (dette/PIB), eux, sont nominaux", nm.COLORS["blue"]),
             ("Sous forte inflation, le nominal ne dit plus rien",
-             "Turquie 2022 : +106 % en nominal, +5,4 % en volume — tout le reste est prix", nm.COLORS["rose"]),
+             "Turquie 2022 : +106 % en nominal, +5,4 % en volume. Le reste vient des prix", nm.COLORS["rose"]),
             ("Comparer deux dates, c'est comparer en réel",
              "ou déflater soi-même : valeur nominale divisée par un indice de prix", nm.COLORS["blue"]),
             ("Vos rendements aussi sont nominaux",
-             "soustrayez l'inflation avant de vous réjouir — 6 % sous 8 % d'inflation appauvrit", nm.COLORS["rose"]),
+             "soustrayez l'inflation avant de vous réjouir : 6 % sous 8 % d'inflation appauvrit", nm.COLORS["rose"]),
             ("Un « réel » dépend de son déflateur",
              "PIB, IPC, PCE : paniers différents, réponses différentes", nm.COLORS["blue"]),
         ]
@@ -636,11 +636,11 @@ DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
         ("Headline growth numbers are real",
          "levels (“30,762 billion”) and ratios (debt/GDP), though, are nominal", nm.COLORS["blue"]),
         ("Under high inflation, the nominal says nothing",
-         "Turkey 2022: +106% nominal, +5.4% in volume — all the rest is prices", nm.COLORS["rose"]),
+         "Turkey 2022: +106% nominal, +5.4% in volume. The rest is prices", nm.COLORS["rose"]),
         ("Comparing two dates means comparing in real terms",
          "or deflate yourself: nominal value divided by a price index", nm.COLORS["blue"]),
         ("Your returns are nominal too",
-         "subtract inflation before celebrating — 6% under 8% inflation impoverishes", nm.COLORS["rose"]),
+         "subtract inflation before celebrating: 6% under 8% inflation impoverishes", nm.COLORS["rose"]),
         ("A “real” depends on its deflator",
          "GDP, CPI, PCE: different baskets, different answers", nm.COLORS["blue"]),
     ]
@@ -696,8 +696,8 @@ FIGURES = [
          fig_fr="Un siècle de PIB américain : deux courbes, deux histoires",
          fig_en="A century of U.S. GDP: two curves, two stories"),
     dict(name="fig04-fabrique-pib-reel", live=False, data=DATA_4, fig=FIG_4,
-         fig_fr="« En volume », oui — mais aux prix de quelle année ?",
-         fig_en="« In volume », yes — but at which year's prices?"),
+         fig_fr="« En volume », oui, mais aux prix de quelle année ?",
+         fig_en="“In volume”, yes, but at which year's prices?"),
     dict(name="fig05-japon-nominal-reel", live=True, data=DATA_5, fig=FIG_5,
          fig_fr="Japon : vingt ans de nominal plat, des volumes en hausse",
          fig_en="Japan: twenty years of flat nominal, rising volumes"),

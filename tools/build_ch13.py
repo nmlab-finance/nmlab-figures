@@ -327,18 +327,18 @@ DATA_05 = '''def studies(lang: str) -> list[tuple[str, str, str]]:
     effet agrégé. The six works: (name, dot color, one-line finding), localized."""
     if lang == "fr":
         return [
-            ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19 % face aux métiers peu exposés — un indice, pas une cause"),
-            ("Yale Budget Lab", nm.COLORS["blue"], "aucun impact visible — mais « trop peu puissant »"),
+            ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19 % face aux métiers peu exposés : un indice, pas une cause"),
+            ("Yale Budget Lab", nm.COLORS["blue"], "aucun impact visible, mais « trop peu puissant »"),
             ("Réserve fédérale", nm.COLORS["blue"], "aucune baisse des offres là où l'IA est adoptée"),
-            ("NBER (≈750 dirigeants)", nm.COLORS["blue"], "peu de preuves d'un déclin agrégé — réallocation"),
+            ("NBER (≈750 dirigeants)", nm.COLORS["blue"], "peu de preuves d'un déclin agrégé, réallocation"),
             ("Anthropic", nm.COLORS["blue"], "aucune hausse du chômage des exposés"),
             ("Google / EIG", nm.COLORS["rose"], "les offres reculent avant ChatGPT"),
         ]
     return [
-        ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19% against less-exposed jobs — a clue, not a cause"),
-        ("Yale Budget Lab", nm.COLORS["blue"], "no visible impact — but “underpowered”"),
+        ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19% against less-exposed jobs: a clue, not a cause"),
+        ("Yale Budget Lab", nm.COLORS["blue"], "no visible impact, but “underpowered”"),
         ("Federal Reserve", nm.COLORS["blue"], "no drop in postings where AI is adopted"),
-        ("NBER (≈750 executives)", nm.COLORS["blue"], "little evidence of an aggregate decline — reallocation"),
+        ("NBER (≈750 executives)", nm.COLORS["blue"], "little evidence of an aggregate decline, reallocation"),
         ("Anthropic", nm.COLORS["blue"], "no rise in unemployment among the exposed"),
         ("Google / EIG", nm.COLORS["rose"], "job postings fall before ChatGPT"),
     ]'''
@@ -408,7 +408,7 @@ PALE = "{PALE}"
 
 LABELS = {{
     "fr": dict(
-        title="Le crédit privé se rue sur l'IA — au même prix que tout le reste",
+        title="Le crédit privé à l'IA augmente vite, au même prix que le reste",
         sub="Encours des prêts privés aux entreprises de l'IA, et marge de risque exigée",
         ylab_left="prêts privés aux entreprises de l'IA",
         ylab_right="marge exigée, points",
@@ -421,7 +421,7 @@ LABELS = {{
         note="De presque rien à plus de 200 milliards en onze ans, à des marges quasi identiques au reste : pour la BRI,\\n"
              "les prêteurs sous-estiment peut-être le risque, ou les Bourses surestiment les profits à venir. Source : BRI (janv. 2026)."),
     "en": dict(
-        title="Private credit rushes into AI — at the same price as everything else",
+        title="Private credit to AI grows fast, at the same price as the rest",
         sub="Outstanding private loans to AI firms, and the risk spread demanded",
         ylab_left="private loans to AI firms",
         ylab_right="spread demanded, points",
@@ -501,8 +501,8 @@ FIGURES = [
          fig_fr="Six études, une même prudence", fig_en="Six studies, one shared caution",
          live=False, data=DATA_05, fig=FIG_05),
     dict(name="fig06-credit-prive",
-         fig_fr="Le crédit privé se rue sur l'IA — au même prix que tout le reste",
-         fig_en="Private credit rushes into AI — at the same price as everything else",
+         fig_fr="Le crédit privé à l'IA augmente vite, au même prix que le reste",
+         fig_en="Private credit to AI grows fast, at the same price as the rest",
          live=False, data=DATA_06, fig=FIG_06),
 ]
 

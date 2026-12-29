@@ -294,23 +294,23 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Le même cadeau, deux destins",
+        title="Même potentiel, deux résultats",
         sub="Coup de pouce démographique et croissance effectivement obtenue",
         ylab="points de croissance annuelle",
         cats=["Asie de l'Est", "Amérique latine"],
         boost="coup de pouce démographique", growth="croissance du PIB par habitant",
         boost_labels=["1,6 pt", "1,1 pt"], growth_labels=["6,8 %", "0,7 %"],
-        note="L'Amérique latine a reçu un coup de pouce démographique proche de celui de l'Asie — et a crû près de dix\\n"
+        note="L'Amérique latine a reçu un coup de pouce démographique proche de celui de l'Asie, et a crû près de dix\\n"
              "fois moins vite. Coup de pouce : 1965-1990 (Amérique du Sud pour la seconde barre) ; croissance : 1975-1995.\\n"
              "Sources : Bloom & Williamson (1998) ; Bloom, Canning & Sevilla (2003)."),
     "en": dict(
-        title="The same gift, two destinies",
+        title="Same boost, two outcomes",
         sub="The demographic boost and the growth actually obtained",
         ylab="points of annual growth",
         cats=["East Asia", "Latin America"],
         boost="demographic boost", growth="GDP-per-capita growth",
         boost_labels=["1.6 pt", "1.1 pt"], growth_labels=["6.8%", "0.7%"],
-        note="Latin America got a demographic boost close to Asia's — and grew nearly ten times more slowly.\\n"
+        note="Latin America got a demographic boost close to Asia's, but grew nearly ten times more slowly.\\n"
              "Boost: 1965-1990 (South America for the second bar); growth: 1975-1995.\\n"
              "Sources: Bloom & Williamson (1998); Bloom, Canning & Sevilla (2003)."),
 }
@@ -365,7 +365,7 @@ GREY_BLUE = "#96a5c3"
 
 LABELS = {
     "fr": dict(
-        title="Le principal moteur démographique du siècle",
+        title="D'où vient la croissance de la population",
         sub="Population de l'Afrique subsaharienne et du monde, 2024 et 2100",
         ylab="population, milliards",
         cats=["Afrique\\nsubsaharienne", "Monde\\n(total)"],
@@ -374,7 +374,7 @@ LABELS = {
         note="L'Afrique subsaharienne apporte PLUS DE 100 % de la croissance nette de la population mondiale d'ici\\n"
              "2100 : elle croît davantage que le monde entier, parce que le reste se contracte. Source : ONU, WPP 2024."),
     "en": dict(
-        title="The century's main demographic engine",
+        title="Where population growth comes from",
         sub="Population of sub-Saharan Africa and of the world, 2024 and 2100",
         ylab="population, billions",
         cats=["Sub-Saharan\\nAfrica", "World\\n(total)"],
@@ -442,12 +442,12 @@ FIGURES = [
          fig_en="It all depends on the denominator",
          live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-dividende-non-automatique",
-         fig_fr="Le même cadeau, deux destins",
-         fig_en="The same gift, two destinies",
+         fig_fr="Même potentiel, deux résultats",
+         fig_en="Same boost, two outcomes",
          live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-ou-souffle-le-vent",
-         fig_fr="Le principal moteur démographique du siècle",
-         fig_en="The century's main demographic engine",
+         fig_fr="D'où vient la croissance de la population",
+         fig_en="Where population growth comes from",
          live=False, data=DATA_5, fig=FIG_5),
 ]
 

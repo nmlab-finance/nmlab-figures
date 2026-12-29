@@ -39,17 +39,17 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Un siècle dans une courbe",
-        sub="PIB nominal des États-Unis, {a}-{b} — échelle logarithmique",
+        sub="PIB nominal des États-Unis, {a}-{b}, échelle logarithmique",
         ylab="milliards de dollars courants (échelle log)",
-        kuznets="1934 — le Sénat reçoit\\nle rapport Kuznets",
-        note="Source : BEA via FRED, série GDPA (dollars courants) — millésime du 15 juillet 2026.\\n"
+        kuznets="1934 : le Sénat reçoit\\nle rapport Kuznets",
+        note="Source : BEA via FRED, série GDPA (dollars courants), millésime du 15 juillet 2026.\\n"
              "Dollars courants : l'inflation explique une large part de la pente."),
     "en": dict(
         title="A century in one curve",
-        sub="U.S. nominal GDP, {a}-{b} — log scale",
+        sub="U.S. nominal GDP, {a}-{b}, log scale",
         ylab="billions of current dollars (log scale)",
-        kuznets="1934 — the Senate receives\\nthe Kuznets report",
-        note="Source: BEA via FRED, GDPA series (current dollars) — vintage of July 15, 2026.\\n"
+        kuznets="1934: the Senate receives\\nthe Kuznets report",
+        note="Source: BEA via FRED, GDPA series (current dollars), vintage of July 15, 2026.\\n"
              "Current dollars: inflation accounts for much of the slope."),
 }
 
@@ -74,7 +74,7 @@ def build_figure(gdp: Series, lang: str) -> Figure:
     ax = nm.axes(fig, left=0.092)
     ax.plot(gdp.index, gdp, color=nm.COLORS["blue"], linewidth=3.2)
     ax.set_yscale("log")
-    ax.set_ylim(50, 45000)
+    ax.set_ylim(38, 45000)
     ax.set_yticks([100, 1000, 10000])
     ax.yaxis.set_major_formatter(nm.thousands(lang))
     ax.yaxis.set_minor_locator(mticker.NullLocator())
@@ -93,8 +93,8 @@ def build_figure(gdp: Series, lang: str) -> Figure:
                 textcoords="offset points", ha="left", va="center", fontsize=22,
                 color=nm.COLORS["text"],
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
-    ax.annotate(last_lbl, xy=(last_date, last_val), xytext=(-548, -120),
-                textcoords="offset points", ha="left", va="center", fontsize=22,
+    ax.annotate(last_lbl, xy=(last_date, last_val), xytext=(-40, -190),
+                textcoords="offset points", ha="right", va="center", fontsize=22,
                 color=nm.COLORS["text"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
     nm.header(fig, text["title"], text["sub"].format(a=first_date.year, b=last_date.year))
@@ -115,14 +115,14 @@ DATA_2 = '''def value_chain(lang: str) -> dict:
                     "Le meunier\\nvend la farine\\n0,60 €",
                     "Le boulanger\\nvend la baguette\\n1,50 €"],
             va=["valeur ajoutée : 0,20 €", "valeur ajoutée : 0,40 €", "valeur ajoutée : 0,90 €"],
-            sum_line="PIB = 0,20 + 0,40 + 0,90 = 1,50 €   —   exactement le prix du produit final",
+            sum_line="PIB = 0,20 + 0,40 + 0,90 = 1,50 € : exactement le prix du produit final",
             trap="Additionner les ventes (0,20 + 0,60 + 1,50 = 2,30 €) compterait le blé trois fois : double compte")
     return dict(
         stages=["The farmer\\nsells the wheat\\n€0.20",
                 "The miller\\nsells the flour\\n€0.60",
                 "The baker\\nsells the baguette\\n€1.50"],
         va=["value added: €0.20", "value added: €0.40", "value added: €0.90"],
-        sum_line="GDP = 0.20 + 0.40 + 0.90 = €1.50   —   exactly the price of the final product",
+        sum_line="GDP = 0.20 + 0.40 + 0.90 = €1.50: exactly the price of the final product",
         trap="Adding up all sales (0.20 + 0.60 + 1.50 = €2.30) would count the wheat three times: double counting")
 
 chain = value_chain(LANG)'''
@@ -130,11 +130,11 @@ chain = value_chain(LANG)'''
 FIG_2 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="La valeur ajoutée, étage par étage",
-               sub="du blé à la baguette : ce que chaque étage ajoute — et rien d'autre",
+    "fr": dict(title="La valeur ajoutée, étape par étape",
+               sub="du blé à la baguette : ce que chaque étape ajoute, et rien d'autre",
                note="Exemple stylisé (sans consommations intermédiaires pour l'agriculteur)."),
     "en": dict(title="Value added, stage by stage",
-               sub="from wheat to baguette: what each stage adds — and nothing else",
+               sub="from wheat to baguette: what each stage adds, and nothing else",
                note="Stylized example (no intermediate inputs for the farmer)."),
 }
 
@@ -225,13 +225,13 @@ columns = approaches(LANG)'''
 FIG_3 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Trois routes, un même sommet",
+    "fr": dict(title="Trois façons de calculer le même total",
                sub="ce qui est produit = ce qui est dépensé = ce qui est gagné",
-               banner="trois découpages, un même total — à l'écart statistique près",
+               banner="trois découpages, un même total, à l'écart statistique près",
                note="Les instituts confrontent les trois approches pour caler leurs comptes."),
-    "en": dict(title="Three roads, one summit",
+    "en": dict(title="Three ways to calculate the same total",
                sub="what is produced = what is spent = what is earned",
-               banner="three ways to slice it, one and the same total — up to a statistical discrepancy",
+               banner="three ways to slice it, one and the same total, up to a statistical discrepancy",
                note="Statistical offices confront the three approaches to pin their accounts down."),
 }
 
@@ -372,14 +372,14 @@ LABELS = {
         ylab="%",
         legend=["variation t/t", "rythme annualisé", "glissement sur un an"],
         note="Le rythme annualisé ≈ la variation trimestrielle composée sur quatre trimestres (convention américaine).\\n"
-             "Source : BEA via FRED (GDPC1) — millésime du 15 juillet 2026."),
+             "Source : BEA via FRED (GDPC1), millésime du 15 juillet 2026."),
     "en": dict(
         title="One GDP, three reading speeds",
         sub="U.S. real GDP: the same reality under three display conventions",
         ylab="%",
         legend=["quarter-on-quarter", "annualized pace", "year-over-year"],
         note="The annualized pace ≈ the quarterly change compounded over four quarters (U.S. convention).\\n"
-             "Source: BEA via FRED (GDPC1) — vintage of July 15, 2026."),
+             "Source: BEA via FRED (GDPC1), vintage of July 15, 2026."),
 }
 
 def quarter_labels(index, lang: str) -> list[str]:
@@ -456,14 +456,14 @@ LABELS = {
         sub="le poids économique n'est pas le niveau de vie",
         left="PIB 2024, en milliards de dollars",
         right="PIB par habitant 2024, en dollars",
-        note="Source : FMI, base World Economic Outlook, avril 2026 — année 2024, dollars courants.\\n"
+        note="Source : FMI, base World Economic Outlook, avril 2026. Année 2024, dollars courants.\\n"
              "En parité de pouvoir d'achat (PPA), la Chine dépasse les États-Unis depuis le milieu des années 2010."),
     "en": dict(
         title="Two rankings, two stories",
         sub="economic weight is not living standards",
         left="GDP 2024, billions of dollars",
         right="GDP per person 2024, dollars",
-        note="Source: IMF, World Economic Outlook database, April 2026 — year 2024, current dollars.\\n"
+        note="Source: IMF, World Economic Outlook database, April 2026. Year 2024, current dollars.\\n"
              "In purchasing-power-parity (PPP) terms, China has been ahead of the United States since the mid-2010s."),
 }
 
@@ -545,10 +545,10 @@ columns = scope(LANG)'''
 FIG_7 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="L'œil du PIB",
+    "fr": dict(title="Ce que le PIB compte, et ce qu'il laisse dehors",
                sub="la « frontière de la production » : ce qui entre dans le compte, ce qui reste dehors",
                note="Frontière fixée par les normes internationales des comptes nationaux (SNA, SEC) pour rester comparable."),
-    "en": dict(title="GDP's field of vision",
+    "en": dict(title="What GDP counts, and what it leaves out",
                sub="the “production boundary”: what makes it into the account, what stays out",
                note="The boundary is set by international national-accounts standards (SNA, ESA) to stay comparable."),
 }
@@ -602,16 +602,16 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="La part des profits dans le gâteau",
+        title="La part des profits dans le PIB",
         sub="profits des sociétés américaines après impôt, en % du PIB",
         ylab="% du PIB",
-        note="Sources : BEA via FRED (CP, GDP) — millésime du 15 juillet 2026.\\n"
+        note="Sources : BEA via FRED (CP, GDP), millésime du 15 juillet 2026.\\n"
              "Les profits suivent le PIB nominal de loin : leur part oscille du simple au triple selon les décennies."),
     "en": dict(
-        title="Profits' slice of the pie",
+        title="Profits as a share of GDP",
         sub="U.S. after-tax corporate profits, as a share of GDP",
         ylab="% of GDP",
-        note="Sources: BEA via FRED (CP, GDP) — vintage of July 15, 2026.\\n"
+        note="Sources: BEA via FRED (CP, GDP), vintage of July 15, 2026.\\n"
              "Profits track nominal GDP only loosely: their share swings threefold across decades."),
 }
 
@@ -665,20 +665,20 @@ build_figure(share, LANG)'''
 FIGURES = [
     dict(name="fig01-pib-siecle", fig_fr="Un siècle dans une courbe",
          fig_en="A century in one curve", live=True, data=DATA_1, fig=FIG_1),
-    dict(name="fig02-valeur-ajoutee", fig_fr="La valeur ajoutée, étage par étage",
+    dict(name="fig02-valeur-ajoutee", fig_fr="La valeur ajoutée, étape par étape",
          fig_en="Value added, stage by stage", live=False, data=DATA_2, fig=FIG_2),
-    dict(name="fig03-trois-approches", fig_fr="Trois routes, un même sommet",
-         fig_en="Three roads, one summit", live=False, data=DATA_3, fig=FIG_3),
+    dict(name="fig03-trois-approches", fig_fr="Trois façons de calculer le même total",
+         fig_en="Three ways to calculate the same total", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-cent-dollars", fig_fr="Pour 100 dollars de PIB américain",
          fig_en="For every 100 dollars of U.S. GDP", live=True, data=DATA_4, fig=FIG_4),
     dict(name="fig05-trois-lectures", fig_fr="Un même PIB, trois vitesses de lecture",
          fig_en="One GDP, three reading speeds", live=True, data=DATA_5, fig=FIG_5),
     dict(name="fig06-comparer-pays", fig_fr="Deux classements, deux histoires",
          fig_en="Two rankings, two stories", live=False, data=DATA_6, fig=FIG_6),
-    dict(name="fig07-champ-hors-champ", fig_fr="L'œil du PIB",
-         fig_en="GDP's field of vision", live=False, data=DATA_7, fig=FIG_7),
-    dict(name="fig08-part-profits", fig_fr="La part des profits dans le gâteau",
-         fig_en="Profits' slice of the pie", live=True, data=DATA_8, fig=FIG_8),
+    dict(name="fig07-champ-hors-champ", fig_fr="Ce que le PIB compte, et ce qu'il laisse dehors",
+         fig_en="What GDP counts, and what it leaves out", live=False, data=DATA_7, fig=FIG_7),
+    dict(name="fig08-part-profits", fig_fr="La part des profits dans le PIB",
+         fig_en="Profits as a share of GDP", live=True, data=DATA_8, fig=FIG_8),
 ]
 
 if __name__ == "__main__":

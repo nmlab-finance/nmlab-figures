@@ -29,14 +29,14 @@ DATA_1 = '''def factory_town(lang: str) -> list[tuple[str, str, str]]:
     blue, rose = nm.COLORS["blue"], nm.COLORS["rose"]
     if lang == "fr":
         return [
-            (blue, "La rumeur d'un plan social court", "chaque ménage voit l'orage venir"),
+            (blue, "La rumeur d'un plan social court", "chaque ménage craint le chômage"),
             (blue, "Chacun fait le geste juste", "moins de dépenses, plus d'épargne"),
             (rose, "Ma dépense est votre revenu", "les ventes reculent partout"),
             (rose, "Les entreprises réduisent la voilure", "licenciements"),
             (rose, "La récession redoutée arrive", "l'ouvrier prévoyant perd son emploi"),
         ]
     return [
-        (blue, "Word of layoffs spreads", "each household sees the storm coming"),
+        (blue, "Word of layoffs spreads", "each household fears losing its job"),
         (blue, "Everyone does the sensible thing", "spend less, save more"),
         (rose, "My spending is your income", "sales fall everywhere"),
         (rose, "Firms cut back", "layoffs"),
@@ -48,14 +48,14 @@ FIG_1 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La ville d'usine",
-        sub="La prudence de chacun, l'hiver de tous — la scène qui ouvre le chapitre",
+        sub="La prudence de chacun aggrave la récession de tous",
         note="Personne n'a été irrationnel : chacun a fait le geste juste. C'est leur somme qui a\\n"
-             "mal tourné — le paradoxe qui ouvre la frontière entre micro et macro."),
+             "mal tourné. Ce paradoxe montre ce qui sépare la micro de la macro."),
     "en": dict(
         title="The factory town",
-        sub="Everyone's prudence, everyone's winter — the chapter's opening scene",
+        sub="Everyone's prudence deepens everyone's recession",
         note="No one was irrational: everyone did the right thing. It is the sum that went\\n"
-             "wrong — the paradox that opens the border between micro and macro."),
+             "wrong. This paradox shows what separates micro from macro."),
 }
 
 def build_figure(steps: list[tuple[str, str, str]], lang: str) -> Figure:
@@ -100,7 +100,7 @@ DATA_2 = '''def two_lenses(lang: str) -> tuple[tuple, tuple, str]:
                  ["· l'économie prise comme un tout",
                   "· agrégats : PIB, inflation, emploi, taux",
                   "· questions globales : pourquoi tout\\n   accélère-t-il, puis ralentit ?"])
-        banner = "pas une différence de taille — une différence de nature :\\nen additionnant les individus, les interactions surgissent"
+        banner = "pas une différence de taille, mais de nature :\\nen additionnant les individus, les interactions surgissent"
         return micro, macro, banner
     micro = ("Microeconomics", nm.COLORS["blue"],
              ["· one household, one firm, ONE market",
@@ -110,7 +110,7 @@ DATA_2 = '''def two_lenses(lang: str) -> tuple[tuple, tuple, str]:
              ["· the economy taken as a whole",
               "· aggregates: GDP, inflation, jobs, rates",
               "· global questions: why does\\n   everything speed up, then slow?"])
-    banner = "not a difference of size — a difference of nature:\\nadding individuals up makes the interactions emerge"
+    banner = "not a difference of size, but of nature:\\nadding individuals up makes the interactions emerge"
     return micro, macro, banner'''
 
 FIG_2 = '''from matplotlib.figure import Figure
@@ -118,12 +118,12 @@ FIG_2 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Deux regards, pas deux tailles",
-        sub="L'arbre et la forêt — et une forêt n'est pas un grand arbre",
+        sub="Une foule n'est pas un grand individu",
         note="Mon voisin et moi pouvons chacun vendre au prix affiché ; si tout le quartier vend\\n"
              "le même jour, ce prix n'existe plus. La foule fait émerger ce que nul ne contenait."),
     "en": dict(
         title="Two lenses, not two sizes",
-        sub="The tree and the forest — and a forest is not a big tree",
+        sub="A crowd is not a big individual",
         note="My neighbor and I can each sell at the listed price; if the whole neighborhood\\n"
              "sells the same day, that price no longer exists. The crowd creates what no member held."),
 }
@@ -196,15 +196,15 @@ LABELS = {
     "fr": dict(
         title="Vrai pour un, faux pour tous",
         sub="Le même geste, rationnel pour un individu isolé, se retourne dès que tous l'accomplissent ensemble.\\n"
-            "C'est le sophisme de composition — le péché originel du raisonnement économique.",
+            "C'est le sophisme de composition, l'erreur la plus courante en économie.",
         note="Chaque ligne oppose une vérité microéconomique (à gauche) à son sort une fois généralisée (à droite). Le passage de l'une à l'autre n'est pas\\n"
-             "affaire d'échelle mais d'interaction : en agissant, chacun déforme le décor où agissent tous les autres."),
+             "affaire d'échelle mais d'interaction : en agissant, chacun change la situation de tous les autres."),
     "en": dict(
         title="True for one, false for all",
         sub="The same act, rational for a lone individual, backfires the moment everyone does it together.\\n"
-            "This is the fallacy of composition — the original sin of economic reasoning.",
+            "This is the fallacy of composition, the most common error in economics.",
         note="Each row sets a microeconomic truth (left) against its fate once generalized (right). The shift is not one of scale but of interaction: in\\n"
-             "acting, each one warps the backdrop against which all the others act."),
+             "acting, each one changes the situation of all the others."),
 }
 
 def build_figure(content: tuple, lang: str) -> Figure:
@@ -260,7 +260,7 @@ DATA_4 = '''def thrift_paradox(lang: str) -> tuple[dict, list[str], str]:
     localisés. The micro side (two bars + card) and the macro side (five-link chain)."""
     if lang == "fr":
         left = dict(head="Un seul ménage épargne plus", cats=["avant", "après"],
-                    card="son patrimoine\\ns'accroît", caption="le reste de l'économie\\nsert de décor fixe")
+                    card="son patrimoine\\ns'accroît", caption="le reste de l'économie\\nne bouge pas")
         chain = ["Chacun dépense moins", "Or ma dépense = votre revenu", "Les revenus reculent",
                  "Ventes et emploi en baisse", "Épargne totale : inchangée,\\nvoire plus faible"]
         head_right = "Tous les ménages épargnent plus, ensemble"
@@ -279,13 +279,13 @@ LABELS = {
     "fr": dict(
         title="Le paradoxe de l'épargne",
         sub="Épargner enrichit un ménage. Mais si tous épargnent en même temps, la dépense de l'un étant le revenu de l'autre,\\n"
-            "les revenus reculent — et l'épargne totale n'augmente pas ; elle peut même diminuer.",
+            "les revenus reculent et l'épargne totale n'augmente pas ; elle peut même diminuer.",
         note="À gauche, la vérité micro : pour un ménage isolé, épargner, c'est s'enrichir. À droite, la vérité macro : quand tous se serrent la ceinture\\n"
              "ensemble, les revenus baissent et l'effort d'épargne se sabote lui-même. C'est pourquoi l'économie n'est pas un ménage."),
     "en": dict(
         title="The paradox of thrift",
         sub="Saving makes a household richer. But if all save at once, since one person's spending is another's income,\\n"
-            "incomes fall — and total saving does not rise; it may even shrink.",
+            "incomes fall and total saving does not rise; it may even shrink.",
         note="Left, the micro truth: for a lone household, to save is to grow richer. Right, the macro truth: when all tighten their belts at once, incomes\\n"
              "fall and the saving effort sabotages itself. This is why the economy is not a household."),
 }
@@ -354,17 +354,17 @@ DATA_5 = '''def equilibrium_scene(lang: str) -> dict:
     quatre secteurs (macro), localisés. Labels for the isolated market and the four-sector loop."""
     if lang == "fr":
         return dict(
-            micro_h="Regard micro — équilibre partiel", micro_s="un seul marché, tout le reste figé",
+            micro_h="Regard micro : équilibre partiel", micro_s="un seul marché, tout le reste figé",
             supply="offre", demand="demande", eq="équilibre", price="prix", qty="quantité",
             ceteris="« toutes choses\\négales par ailleurs »",
-            macro_h="Regard macro — équilibre général", macro_s="tous les marchés reliés, en boucle",
+            macro_h="Regard macro : équilibre général", macro_s="tous les marchés reliés, en boucle",
             nodes=["Ménages", "Entreprises", "État", "Banques\\n& marchés"],
             center="la dépense de l'un\\n= le revenu de l'autre")
     return dict(
-        micro_h="Micro lens — partial equilibrium", micro_s="one market, everything else frozen",
+        micro_h="Micro lens: partial equilibrium", micro_s="one market, everything else frozen",
         supply="supply", demand="demand", eq="equilibrium", price="price", qty="quantity",
         ceteris='"all else\\nequal"',
-        macro_h="Macro lens — general equilibrium", macro_s="all markets linked, in a loop",
+        macro_h="Macro lens: general equilibrium", macro_s="all markets linked, in a loop",
         nodes=["Households", "Firms", "Government", "Banks\\n& markets"],
         center="one's spending\\n= another's income")'''
 
@@ -373,17 +373,17 @@ from matplotlib.patches import FancyArrowPatch
 
 LABELS = {
     "fr": dict(
-        title="Un marché isolé, ou toute la toile",
+        title="Un marché isolé, ou tous ensemble",
         sub="La microéconomie étudie un marché en gelant tout le reste ; la macroéconomie ne le peut pas :\\n"
             "chaque revenu est la dépense d'un autre, et tout finit par se boucler.",
         note="À gauche, l'outil micro : isoler un marché et geler son environnement pour l'analyser proprement.\\n"
-             "À droite, ce que la macro ne peut ignorer : les marchés s'alimentent l'un l'autre — tout est relié."),
+             "À droite, ce que la macro ne peut ignorer : les marchés agissent les uns sur les autres."),
     "en": dict(
-        title="One market alone, or the whole web",
+        title="One market alone, or all together",
         sub="Microeconomics studies one market with everything else frozen; macroeconomics cannot:\\n"
             "each income is someone else's spending, and everything loops back.",
         note="Left, the micro tool: isolate one market and freeze its environment to analyze it cleanly.\\n"
-             "Right, what macro cannot ignore: markets feed one another — everything is connected."),
+             "Right, what macro cannot ignore: markets act on one another."),
 }
 
 def _arrow(ax, p0, p1, color, rad):
@@ -478,7 +478,7 @@ LABELS = {
         ylab="Taux de chômage aux États-Unis (%)",
         crash="Krach de 1929",
         peak="1933 : près d'un actif\\nsur quatre sans emploi (~25 %)",
-        keynes="1936 — Keynes, la « Théorie générale »",
+        keynes="1936 : Keynes, la « Théorie générale »",
         war="l'effort de guerre\\nrésorbe le chômage",
         note="Estimations historiques du chômage américain (entre-deux-guerres, ordres de grandeur).\\n"
              "Aucune décision individuelle rationnelle n'expliquait un tel chômage : il fallait raisonner sur l'ensemble."),
@@ -489,7 +489,7 @@ LABELS = {
         ylab="U.S. unemployment rate (%)",
         crash="The 1929 crash",
         peak="1933: nearly one worker\\nin four unemployed (~25%)",
-        keynes="1936 — Keynes's General Theory",
+        keynes="1936: Keynes's General Theory",
         war="the war effort\\nabsorbs unemployment",
         note="Historical estimates of U.S. unemployment (interwar years, orders of magnitude).\\n"
              "No sum of rational individual decisions could explain it: one had to reason about the economy as a whole."),
@@ -545,15 +545,15 @@ DATA_7 = '''def bridge_part_whole(lang: str) -> dict:
         return dict(
             whole_t="LE TOUT", whole_s="les agrégats : PIB, inflation, chômage",
             part_t="LA PARTIE", part_s="un agent : ménage, entreprise",
-            bridge_t="le pont : les microfondations",
-            bridge_s="fécond, mais l'« agent représentatif »\\nefface les interactions —\\nle pont ne supprime pas la rivière",
+            bridge_t="le lien : les microfondations",
+            bridge_s="fécond, mais l'« agent représentatif »\\nefface les interactions :\\nle lien reste incomplet",
             left_t="sophisme de\\ncomposition", left_s="généraliser au tout\\nle geste individuel",
             right_t="sophisme de\\ndivision", right_s="imputer la moyenne\\nà chacun (croissance\\n+3 % ≠ vous +3 %)")
     return dict(
         whole_t="THE WHOLE", whole_s="the aggregates: GDP, inflation, jobs",
         part_t="THE PART", part_s="one agent: a household, a firm",
-        bridge_t="the bridge: microfoundations",
-        bridge_s='fruitful, but the "representative agent"\\nerases the interactions —\\nthe bridge does not remove the river',
+        bridge_t="the link: microfoundations",
+        bridge_s='fruitful, but the "representative agent"\\nerases the interactions:\\nthe link remains incomplete',
         left_t="fallacy of\\ncomposition", left_s="generalizing the\\nindividual move",
         right_t="fallacy of\\ndivision", right_s="reading the average\\nonto each (growth\\n+3% ≠ you +3%)")'''
 
@@ -561,14 +561,14 @@ FIG_7 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Un pont étroit entre la partie et le tout",
-        sub="Deux trajets, le même terrain miné",
-        note="La micro a raison sur l'arbre, la macro sur la forêt — toute l'habileté consiste\\n"
+        title="Un lien fragile entre la partie et le tout",
+        sub="Deux sens, le même risque d\'erreur",
+        note="La micro a raison sur la partie, la macro sur le tout. Toute l'habileté consiste\\n"
              "à ne jamais appliquer à l'un les lois de l'autre."),
     "en": dict(
-        title="A narrow bridge between the part and the whole",
-        sub="Two journeys across the same minefield",
-        note="Micro is right about the tree, macro about the forest — the whole skill is\\n"
+        title="A fragile link between the part and the whole",
+        sub="Two directions, the same risk of error",
+        note="Micro is right about the part, macro about the whole. The skill is\\n"
              "never to apply to one the laws of the other."),
 }
 
@@ -622,19 +622,19 @@ DATA_8 = '''def three_guardrails(lang: str) -> list[tuple[str, str]]:
     if lang == "fr":
         return [
             ("Le marché n'est pas un grand individu",
-             "vous pouvez vendre ; tous ne le peuvent pas en même temps — la sortie est plus étroite que la salle"),
+             "vous pouvez vendre ; tous ne le peuvent pas en même temps"),
             ("L'économie n'est pas un ménage",
              "l'austérité d'une famille est prudente ; celle de tous peut approfondir la récession"),
-            ("Sachez à quel étage vous raisonnez",
-             "« bonne entreprise » (micro) n'est pas « bon placement » (macro) : le climat peut tout engloutir"),
+            ("Sachez à quelle échelle vous raisonnez",
+             "« bonne entreprise » (micro) n'est pas « bon placement » (macro) : une crise emporte aussi les bonnes"),
         ]
     return [
         ("The market is not one big individual",
-         "you can sell; everyone cannot sell at once — the exit is narrower than the room"),
+         "you can sell; everyone cannot sell at once"),
         ("The economy is not a household",
          "one family's belt-tightening is prudent; everyone's can deepen the recession"),
-        ("Know which floor you are reasoning on",
-         "a good company (micro) is not a good investment (macro): the climate can swallow the best stock"),
+        ("Know at which scale you are reasoning",
+         "a good company (micro) is not a good investment (macro): a crisis hits the best stocks too"),
     ]'''
 
 FIG_8 = '''from matplotlib.figure import Figure
@@ -691,15 +691,15 @@ FIGURES = [
          fig_fr="Le paradoxe de l'épargne", fig_en="The paradox of thrift",
          live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-equilibre-partiel-general",
-         fig_fr="Un marché isolé, ou toute la toile", fig_en="One market alone, or the whole web",
+         fig_fr="Un marché isolé, ou tous ensemble", fig_en="One market alone, or all together",
          live=False, data=DATA_5, fig=FIG_5),
     dict(name="fig06-chomage-grande-depression",
          fig_fr="Quand le regard micro a cédé : la Grande Dépression",
          fig_en="When the micro lens failed: the Great Depression",
          live=False, data=DATA_6, fig=FIG_6),
     dict(name="fig07-pont-partie-tout",
-         fig_fr="Un pont étroit entre la partie et le tout",
-         fig_en="A narrow bridge between the part and the whole",
+         fig_fr="Un lien fragile entre la partie et le tout",
+         fig_en="A fragile link between the part and the whole",
          live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-trois-garde-fous",
          fig_fr="Trois garde-fous pour l'investisseur", fig_en="Three guardrails for the investor",

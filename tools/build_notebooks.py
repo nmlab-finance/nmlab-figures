@@ -55,14 +55,14 @@ def intro_md(chapter, fig_fr, fig_en, live=True, source=None):
         run_fr = "la figure se régénère avec les **données FRED du jour**"
         run_en = "rebuild the figure with **today's FRED data**"
     else:
-        run_fr = "la figure est régénérée par le code — un **schéma éditable** : changez les libellés à votre guise"
-        run_en = "rebuild the figure from code — an **editable diagram**: change the labels as you like"
+        run_fr = "la figure est régénérée par le code. C'est un **schéma éditable** : changez les libellés à votre guise"
+        run_en = "rebuild the figure from code. It is an **editable diagram**: change the labels as you like"
     return f"""# {fig_fr} · *{fig_en}*
 
-Notebook compagnon de l'article **{c['title_fr']}** — [lire l'article]({art_fr}).
-Companion notebook to the article **{c['title_en']}** — [read the article]({art_en}).
+Notebook compagnon de l'article **{c['title_fr']}** : [lire l'article]({art_fr}).
+Companion notebook to the article **{c['title_en']}**: [read the article]({art_en}).
 
-**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. — Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
+**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 
 Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
 
@@ -101,7 +101,7 @@ LABELS = {
         ylab="nombre de séries (échelle log)",
         milestone_1991="30 séries,\\npar modem\\n(1991)",
         milestone_2026="≈ 845 000 séries,\\n121 sources (2026)",
-        note="FRED a débuté comme un serveur télématique en accès libre — 620 utilisateurs, une heure par jour. C'est\\n"
+        note="FRED a débuté comme un serveur télématique en accès libre : 620 utilisateurs, une heure par jour. C'est\\n"
              "aujourd'hui l'entrepôt de données le plus utilisé au monde. Source : Federal Reserve Bank of St. Louis."),
     "en": dict(
         title="From 30 series by modem to 845,000",
@@ -109,7 +109,7 @@ LABELS = {
         ylab="number of series (log scale)",
         milestone_1991="30 series,\\nby modem\\n(1991)",
         milestone_2026="≈ 845,000 series,\\n121 sources (2026)",
-        note="FRED began as a free dial-up bulletin board — 620 users, one hour a day. It is today the most-used data\\n"
+        note="FRED began as a free dial-up bulletin board: 620 users, one hour a day. It is today the most-used data\\n"
              "warehouse in the world. Source: Federal Reserve Bank of St. Louis."),
 }
 
@@ -161,14 +161,14 @@ from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Ce que vous saurez fabriquer en trois clics",
-        sub="Taux de chômage américain, avec les récessions du NBER — un graphique FRED type",
+        sub="Taux de chômage américain, avec les récessions du NBER : un graphique FRED type",
         ylab="taux de chômage, %",
         bands="bandes grises =\\nrécessions (NBER)",
         note="Une série, une case « bandes de récession » à cocher, et l'histoire du cycle apparaît. Chaque récession\\n"
              "fait monter le chômage, dont le pic vient souvent après la bande. Source : BLS et NBER via FRED (UNRATE, USREC)."),
     "en": dict(
         title="What you'll be able to make in three clicks",
-        sub="U.S. unemployment rate, with NBER recessions — a typical FRED chart",
+        sub="U.S. unemployment rate, with NBER recessions: a typical FRED chart",
         ylab="unemployment rate, %",
         bands="gray bands =\\nrecessions (NBER)",
         note="One series, one “recession bars” box to tick, and the history of the cycle appears. Every recession\\n"
@@ -301,9 +301,9 @@ FIG_04 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(title="La trousse de départ du macro-observateur",
-               sub="Sept codes FRED à mettre en favori — l'essentiel d'une économie"),
+               sub="Sept codes FRED à mettre en favori : l'essentiel d'une économie"),
     "en": dict(title="The macro-watcher's starter kit",
-               sub="Seven FRED codes to bookmark — the essentials of an economy"),
+               sub="Seven FRED codes to bookmark: the essentials of an economy"),
 }
 
 def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
@@ -337,7 +337,7 @@ DATA_05 = '''def cousins(lang: str) -> list[tuple[str, str, list[str]]]:
     if lang == "fr":
         return [
             ("Famille FRED", nm.COLORS["blue"],
-             ["ALFRED — les millésimes", "FRASER — les archives", "API + module Excel"]),
+             ["ALFRED : les millésimes", "FRASER : les archives", "API + module Excel"]),
             ("Europe", nm.COLORS["amber"],
              ["Eurostat Data Browser", "Portail de données BCE", "INSEE (BDM) · Webstat"]),
             ("International", nm.COLORS["rose"],
@@ -345,7 +345,7 @@ DATA_05 = '''def cousins(lang: str) -> list[tuple[str, str, list[str]]]:
         ]
     return [
         ("FRED family", nm.COLORS["blue"],
-         ["ALFRED — the vintages", "FRASER — the archives", "API + Excel add-in"]),
+         ["ALFRED: the vintages", "FRASER: the archives", "API + Excel add-in"]),
         ("Europe", nm.COLORS["amber"],
          ["Eurostat Data Browser", "ECB Data Portal", "INSEE (BDM) · Webstat"]),
         ("International", nm.COLORS["rose"],
@@ -468,14 +468,14 @@ LABELS = {
         sub="La même série, transformée en glissement annuel par « pct_change »",
         ylab="croissance du PIB réel sur un an, %",
         covid="COVID : −7,4 %\\npuis +12,4 %",
-        note="df.pct_change(4)*100 : une instruction, et le niveau devient un taux de croissance — krach COVID et\\n"
+        note="df.pct_change(4)*100 : une instruction, et le niveau devient un taux de croissance, krach COVID et\\n"
              "rebond compris. C'est là que le code dépasse la souris. Source : BEA via FRED (GDPC1)."),
     "en": dict(
         title="One more line, another story",
         sub="The same series, turned into year-over-year growth by “pct_change”",
         ylab="real GDP growth year over year, %",
         covid="COVID: −7.4%\\nthen +12.4%",
-        note="df.pct_change(4)*100: one instruction, and the level becomes a growth rate — COVID crash and\\n"
+        note="df.pct_change(4)*100: one instruction, and the level becomes a growth rate, COVID crash and\\n"
              "rebound included. That is where code beats the mouse. Source: BEA via FRED (GDPC1)."),
 }
 
@@ -531,15 +531,15 @@ LABELS = {
         sub="Le PIB réel avec les récessions du NBER, ajoutées par une boucle",
         ylab="milliards de dollars de 2017",
         bands="bandes grises =\\nrécessions (NBER)",
-        note="Une petite boucle sur la série USREC, un axvspan par récession, et votre graphique parle comme celui d'un\\n"
-             "professionnel. Chaque récession y creuse une marche. Source : BEA et NBER via FRED (GDPC1, USREC)."),
+        note="Une petite boucle sur la série USREC, un axvspan par récession, et votre graphique ressemble à celui d'un\\n"
+             "professionnel. Chaque récession y forme une marche. Source : BEA et NBER via FRED (GDPC1, USREC)."),
     "en": dict(
         title="One more loop, and the cycle appears",
         sub="U.S. real GDP with NBER recessions, added by a loop",
         ylab="billions of 2017 dollars",
         bands="gray bands =\\nrecessions (NBER)",
-        note="A small loop over the USREC series, one axvspan per recession, and your chart speaks like a\\n"
-             "professional's. Every recession carves a step. Source: BEA and NBER via FRED (GDPC1, USREC)."),
+        note="A small loop over the USREC series, one axvspan per recession, and your chart looks like a\\n"
+             "professional's. Every recession forms a step. Source: BEA and NBER via FRED (GDPC1, USREC)."),
 }
 
 def build_figure(gdp: Series, recessions: Series, lang: str) -> Figure:
@@ -576,7 +576,7 @@ DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
     if lang == "fr":
         return [
             ("Reproductibilité", nm.COLORS["blue"],
-             ["un script se relit,", "se corrige, se partage —", "un clic ne laisse rien"]),
+             ["un script se relit,", "se corrige, se partage ;", "un clic ne laisse rien"]),
             ("Échelle", nm.COLORS["amber"],
              ["cent graphiques", "au lieu d'un,", "recalculés d'un coup"]),
             ("Puissance", nm.COLORS["rose"],
@@ -584,7 +584,7 @@ DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
         ]
     return [
         ("Reproducibility", nm.COLORS["blue"],
-         ["a script is re-read,", "fixed and shared —", "a click leaves nothing"]),
+         ["a script is re-read,", "fixed and shared;", "a click leaves nothing"]),
         ("Scale", nm.COLORS["amber"],
          ["a hundred charts", "instead of one,", "recomputed at once"]),
         ("Power", nm.COLORS["rose"],
@@ -675,7 +675,7 @@ FIG_20_02 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La croissance espérée est facturée d'avance",
-        sub="Deux entreprises, même dividende — mais un prix d'entrée qui triple",
+        sub="Deux entreprises, même dividende, mais un prix d'entrée qui triple",
         ylab="prix payé pour 1 € de dividende",
         banner="même dividende (1 €), même rendement exigé (8 %)",
         cats=["Entreprise A\\ncroissance +2 %", "Entreprise B\\ncroissance +6 %"],
@@ -684,7 +684,7 @@ LABELS = {
              "croissance n'a rien rapporté de plus, il a seulement fait payer 3× plus cher. Modèle de Gordon (1956)."),
     "en": dict(
         title="Expected growth is billed upfront",
-        sub="Two firms, same dividend — but an entry price that triples",
+        sub="Two firms, same dividend, but an entry price that triples",
         ylab="price paid for €1 of dividend",
         banner="same dividend (€1), same required return (8%)",
         cats=["Firm A\\ngrowth +2%", "Firm B\\ngrowth +6%"],
@@ -701,7 +701,7 @@ def build_figure(prices: list[float], lang: str) -> Figure:
     ax.grid(axis="x", visible=False)
     positions = range(len(prices))
     ax.bar(positions, prices, width=0.62, color=["#c9d4e7", nm.COLORS["blue"]], zorder=3)
-    ax.set_ylim(0, 62)
+    ax.set_ylim(0, 70)
     ax.set_yticks(range(0, 61, 10))
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(-0.6, 1.6)
@@ -735,7 +735,7 @@ LABELS = {
         expect="droite prolongée :\\nrendement réel nul ou négatif",
         corr="corrélation ≈ −0,5",
         note="Chaque point : un mois depuis 1881. La valorisation de départ « explique » environ un quart du rendement\\n"
-             "à dix ans — modeste, mais le signe est net. Source : données de Robert Shiller (CAPE)."),
+             "à dix ans. C\'est peu, mais le signe est net. Source : données de Robert Shiller (CAPE)."),
     "en": dict(
         title="The more you pay, the less you earn",
         sub="Starting valuation and real return over the next 10 years, United States, 1881-2023",
@@ -745,7 +745,7 @@ LABELS = {
         expect="line extended:\\nzero or negative real return",
         corr="correlation ≈ −0.5",
         note="Each dot: one month since 1881. The starting valuation “explains” about a quarter of the ten-year\\n"
-             "return — modest, but the sign is clear. Source: Robert Shiller's data (CAPE)."),
+             "return: a modest link, but a clear sign. Source: Robert Shiller's data (CAPE)."),
 }
 
 def build_figure(shiller: "DataFrame", lang: str) -> Figure:

@@ -179,7 +179,7 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="L'électricité propre n'est plus chère — elle est bon marché",
+        title="L'électricité propre est devenue bon marché",
         sub="Coût moyen de l'électricité renouvelable dans le monde, 2010 contre 2023",
         ylab="coût de production, $ par MWh",
         cats=["Solaire\\nphotovoltaïque", "Éolien\\nterrestre"],
@@ -188,7 +188,7 @@ LABELS = {
         note="Le solaire a chuté de 90 %, l'éolien de 70 %. Les batteries : −89 % depuis 2010. Le risque de transition\\n"
              "est aussi une opportunité. Source : IRENA, Renewable Power Generation Costs 2023."),
     "en": dict(
-        title="Clean electricity is no longer expensive — it's cheap",
+        title="Clean electricity has become cheap",
         sub="Average cost of renewable electricity worldwide, 2010 versus 2023",
         ylab="cost of production, $ per MWh",
         cats=["Solar\\nphotovoltaic", "Onshore\\nwind"],
@@ -261,12 +261,12 @@ LABELS = {
     "fr": dict(
         title="Trois risques, pas deux",
         sub="La grille de lecture de Mark Carney (Banque d'Angleterre, 2015)",
-        punch="Le troisième — le risque de responsabilité — est presque toujours oublié.",
+        punch="Le troisième, le risque de responsabilité, est presque toujours oublié.",
         quote="« Une fois que le changement climatique sera devenu un enjeu déterminant\\npour la stabilité financière, il pourrait déjà être trop tard. »"),
     "en": dict(
         title="Three risks, not two",
         sub="Mark Carney's framework (Bank of England, 2015)",
-        punch="The third — liability risk — is almost always forgotten.",
+        punch="The third, liability risk, is almost always forgotten.",
         quote="“Once climate change becomes a defining issue for financial stability,\\nit may already be too late.”"),
 }
 
@@ -318,7 +318,7 @@ FIG_5 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Le coût du climat : un facteur dix d'écart",
-        sub="Estimations de perte de revenu ou de PIB — horizons et bases NON comparables",
+        sub="Estimations de perte de revenu ou de PIB (horizons et bases NON comparables)",
         xlab="perte de revenu / PIB estimée, %",
         retracted="RÉTRACTÉ", built_on="REPREND KOTZ",
         fmt=lambda v: f"{v:.1f} %".replace(".", ","),
@@ -326,7 +326,7 @@ LABELS = {
              "Kotz (−19 %) a été RÉTRACTÉ en décembre 2025 ; le NGFS reprenait son calcul. Sources : Barrage et Nordhaus, Burke et al., NGFS."),
     "en": dict(
         title="The cost of climate: a tenfold spread",
-        sub="Estimates of income or GDP loss — NON-comparable horizons and baselines",
+        sub="Estimates of income or GDP loss (NON-comparable horizons and baselines)",
         xlab="estimated income / GDP loss, %",
         retracted="RETRACTED", built_on="BUILT ON KOTZ",
         fmt=lambda v: f"{v:.1f}%",
@@ -391,7 +391,7 @@ LABELS = {
         legend=["brûlable (< 2 °C)", "à laisser sous terre"],
         fracs=["1/3", "1/2", "> 80 %"],
         note="Pour une chance de rester sous 2 °C : un tiers du pétrole, la moitié du gaz, plus de 80 % du charbon doivent\\n"
-             "rester sous terre — des réserves que la Bourse ne décote encore qu'en partie. Source : McGlade & Ekins, Nature 2015."),
+             "rester sous terre. La Bourse ne décote encore ces réserves qu'en partie. Source : McGlade & Ekins, Nature 2015."),
     "en": dict(
         title="Unburnable carbon",
         sub="Share of fossil reserves to leave underground to stay below 2 °C",
@@ -400,7 +400,7 @@ LABELS = {
         legend=["burnable (< 2 °C)", "leave underground"],
         fracs=["1/3", "1/2", "> 80%"],
         note="For a chance to stay below 2 °C: a third of oil, half of gas, over 80% of coal must stay\\n"
-             "underground — reserves the stock market discounts only in part. Source: McGlade & Ekins, Nature 2015."),
+             "underground. The stock market discounts them only in part. Source: McGlade & Ekins, Nature 2015."),
 }
 
 def build_figure(burnable: list[float], underground: list[float], lang: str) -> Figure:
@@ -438,8 +438,8 @@ FIGURES = [
          fig_en="The physical fact, plainly", live=False, data=DATA_1, fig=FIG_1),
     dict(name="fig02-pertes-assurees", fig_fr="La facture des catastrophes grimpe",
          fig_en="The disaster bill is climbing", live=False, data=DATA_2, fig=FIG_2),
-    dict(name="fig03-cout-renouvelables", fig_fr="L'électricité propre n'est plus chère — elle est bon marché",
-         fig_en="Clean electricity is no longer expensive — it's cheap", live=False, data=DATA_3, fig=FIG_3),
+    dict(name="fig03-cout-renouvelables", fig_fr="L'électricité propre est devenue bon marché",
+         fig_en="Clean electricity has become cheap", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-trois-risques", fig_fr="Trois risques, pas deux",
          fig_en="Three risks, not two", live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-fourchette-couts", fig_fr="Le coût du climat : un facteur dix d'écart",

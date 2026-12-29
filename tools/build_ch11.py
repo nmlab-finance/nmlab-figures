@@ -48,7 +48,7 @@ LABELS = {
         krach="krach de\\n1989-1990",
         peak="1995 : 73,8 %",
         trough="2024 : 14,3 %",
-        note="Le Japon culmine à près des trois quarts de l'économie américaine en 1995 — cinq ans après l'éclatement de sa bulle.\\n"
+        note="Le Japon culmine à près des trois quarts de l'économie américaine en 1995, cinq ans après l'éclatement de sa bulle.\\n"
              "À prix et change de 1995, sa part serait encore de 44 % en 2024. Source : Banque mondiale (NY.GDP.MKTP.CD et KD)."),
     "en": dict(
         title="The country that was meant to overtake America",
@@ -57,7 +57,7 @@ LABELS = {
         krach="1989-1990\\ncrash",
         peak="1995: 73.8%",
         trough="2024: 14.3%",
-        note="Japan peaks at nearly three-quarters of the U.S. economy in 1995 — five years after\\n"
+        note="Japan peaks at nearly three-quarters of the U.S. economy in 1995, five years after\\n"
              "its bubble burst. At 1995 prices and exchange rates, its share would still be 44% in 2024. Source: World Bank (NY.GDP.MKTP.CD and KD)."),
 }
 
@@ -112,17 +112,17 @@ from matplotlib.ticker import NullFormatter
 
 LABELS = {
     "fr": dict(
-        title="La marée que personne ne voit monter",
+        title="La croissance que personne ne voit",
         sub="Production réelle par habitant aux États-Unis, 1947-2025",
         ylab="PIB réel par habitant, $ de 2017 (éch. log)",
-        mid="+1,98 % par an\\n— invisible chaque année",
+        mid="+1,98 % par an,\\ninvisible chaque année",
         note="Deux pour cent par an pendant près de quatre-vingts ans : personne n'a jamais eu le sentiment de vivre\\n"
              "un miracle, et le pays produit plusieurs fois plus par habitant. Source : BEA via FRED (A939RX0Q048SBEA)."),
     "en": dict(
-        title="The tide no one sees rising",
+        title="The growth no one sees",
         sub="Real output per capita in the United States, 1947-2025",
         ylab="real GDP per capita, 2017 $ (log scale)",
-        mid="+1.98% a year\\n— invisible each year",
+        mid="+1.98% a year,\\ninvisible each year",
         note="Two percent a year for nearly eighty years: no one ever felt they were living through a miracle,\\n"
              "and the country produces several times more per capita. Source: BEA via FRED (A939RX0Q048SBEA)."),
 }
@@ -192,14 +192,14 @@ LABELS = {
         xlab="années", ylab="richesse produite, base 100",
         leg=["1 %/an", "2 %/an", "3 %/an"],
         note="Sur une vie (70 ans), 3 %/an produit près de quatre fois plus que 1 %/an. Aucune décision de politique\\n"
-             "économique n'a d'effet comparable — mais l'écart ne se voit pas d'une année sur l'autre."),
+             "économique n'a d'effet comparable, mais l'écart ne se voit pas d'une année sur l'autre."),
     "en": dict(
         title="Two points of growth, a world apart",
         sub="What a base-100 economy becomes according to its growth rate",
         xlab="years", ylab="output produced, base 100",
         leg=["1%/yr", "2%/yr", "3%/yr"],
         note="Over a lifetime (70 years), 3%/yr produces nearly four times more than 1%/yr. No economic-policy\\n"
-             "decision has a comparable effect — but the gap never shows from one year to the next."),
+             "decision has a comparable effect, but the gap never shows from one year to the next."),
 }
 
 def build_figure(years: list[int], paths: list, lang: str) -> Figure:
@@ -249,7 +249,7 @@ LABELS = {
         ylab="points de rendement réel par an",
         cats=["Dividendes\\nversés", "Croissance réelle\\ndes bénéfices", "Ré-évaluation\\ndu multiple"],
         value_labels=["4,03 pt", "1,94 pt", "0,37 pt"],
-        note="Près des deux tiers du rendement viennent du dividende — pas de la croissance. Le multiple\\n"
+        note="Près des deux tiers du rendement viennent du dividende, pas de la croissance. Le multiple\\n"
              "(PER moyen : ≈ 15 en 1899, ≈ 24 en 2023) n'apporte que 0,37 point. Source : données de Robert Shiller."),
     "en": dict(
         title="Where the return on stocks really comes from",
@@ -257,7 +257,7 @@ LABELS = {
         ylab="points of real return per year",
         cats=["Dividends\\npaid", "Real earnings\\ngrowth", "Multiple\\nre-rating"],
         value_labels=["4.03 pt", "1.94 pt", "0.37 pt"],
-        note="Nearly two-thirds of the return comes from the dividend — not from growth. The multiple\\n"
+        note="Nearly two-thirds of the return comes from the dividend, not from growth. The multiple\\n"
              "(average P/E: ≈ 15 in 1899, ≈ 24 in 2023) adds only 0.37 point. Source: Robert Shiller's data."),
 }
 
@@ -459,8 +459,8 @@ LABELS = {
         pre="moyenne {a}-1999 : {v} %",
         post="moyenne depuis 2000 : {v} %",
         record="record : {v} % (T{q} {y})",
-        note="Toute la mécanique de la dilution suppose cette part STABLE. Elle est passée d'environ 6 % à 9 % en\\n"
-             "moyenne depuis 2000. Source : BEA via FRED (CPATAX — IVA et CCAdj inclus ; GDP)."),
+        note="Tout le mécanisme de la dilution suppose cette part STABLE. Elle est passée d'environ 6 % à 9 % en\\n"
+             "moyenne depuis 2000. Source : BEA via FRED (CPATAX, IVA et CCAdj inclus ; GDP)."),
     "en": dict(
         title="The assumption that no longer holds",
         sub="U.S. after-tax corporate profit share of GDP",
@@ -469,7 +469,7 @@ LABELS = {
         post="average since 2000: {v}%",
         record="record: {v}% (Q{q} {y})",
         note="The whole dilution mechanism assumes this share is STABLE. It rose from about 6% to 9% on average\\n"
-             "since 2000. Source: BEA via FRED (CPATAX — incl. IVA and CCAdj; GDP)."),
+             "since 2000. Source: BEA via FRED (CPATAX, incl. IVA and CCAdj; GDP)."),
 }
 
 def num(value: float, lang: str, dec: int = 1) -> str:
@@ -531,8 +531,8 @@ FIGURES = [
          fig_en="The country that was meant to overtake America",
          live=True, data=DATA_01, fig=FIG_01),
     dict(name="fig02-maree-invisible",
-         fig_fr="La marée que personne ne voit monter",
-         fig_en="The tide no one sees rising",
+         fig_fr="La croissance que personne ne voit",
+         fig_en="The growth no one sees",
          live=True, data=DATA_02, fig=FIG_02),
     dict(name="fig03-puissance-compose",
          fig_fr="Deux points de croissance, un monde d'écart",

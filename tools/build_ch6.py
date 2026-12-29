@@ -28,13 +28,13 @@ DATA_1 = '''def release_minute(lang: str) -> list[tuple[str, str, str]]:
     The release-minute timeline: (time pill, text, colour), localized."""
     if lang == "fr":
         return [
-            ("8 h 29", "les conversations s'éteignent, les algorithmes sont armés", "blue"),
+            ("8 h 29", "les conversations s'éteignent, les algorithmes sont prêts", "blue"),
             ("8 h 30:00", "l'embargo tombe : le chiffre part pour tous au même instant", "blue"),
             ("+ 0,1 s", "les machines ont lu, comparé au consensus, tradé", "rose"),
             ("+ quelques s", "des dizaines de milliards de dollars ont changé de mains", "rose"),
         ]
     return [
-        ("8:29", "conversations die down, the algorithms are armed", "blue"),
+        ("8:29", "conversations die down, the algorithms are ready", "blue"),
         ("8:30:00", "the embargo lifts: the number goes out to all at the same instant", "blue"),
         ("+ 0.1 s", "the machines have read, compared to consensus, traded", "rose"),
         ("+ a few s", "tens of billions of dollars have changed hands", "rose"),
@@ -46,13 +46,13 @@ LABELS = {
     "fr": dict(
         title="8 h 30 à Washington",
         sub="La minute la plus dense de la planète financière",
-        note="Le chiffre le plus attendu du monde n'est pas une lecture de la réalité : c'est un produit manufacturé —\\n"
-             "matières premières, délais, défauts de série, et un service après-vente : les révisions."),
+        note="Le chiffre le plus attendu n'est pas une lecture de la réalité. C'est un produit manufacturé, avec\\n"
+             "matières premières, délais, défauts de série, et des corrections après coup : les révisions."),
     "en": dict(
         title="8:30 a.m. in Washington",
         sub="The densest minute on the financial planet",
-        note="The most awaited number in the world is not a reading of reality: it is a manufactured product —\\n"
-             "raw materials, lead times, factory defects, and an after-sales service: revisions."),
+        note="The world\'s most awaited number is not a reading of reality. It is a manufactured product, with\\n"
+             "raw materials, lead times, factory defects, and later corrections: revisions."),
 }
 
 def build_figure(rows: list[tuple[str, str, str]], lang: str) -> Figure:
@@ -176,12 +176,12 @@ DATA_3 = '''def producers(lang: str) -> dict:
         return dict(
             left=dict(
                 title="Instituts nationaux de statistique", dot="blue",
-                sub="le cœur du système : les enquêtes officielles",
+                sub="les principales sources : les enquêtes officielles",
                 blocks=[
-                    ("États-Unis — trois guichets",
+                    ("États-Unis : trois organismes",
                      ["BLS · emploi, prix (IPC)", "BEA · PIB, inflation PCE",
                       "Census · ventes, logement, commerce"]),
-                    ("Europe — un institut par pays",
+                    ("Europe : un institut par pays",
                      ["INSEE · Destatis · ONS", "Eurostat coiffe la zone euro"]),
                 ]),
             right=[
@@ -194,23 +194,23 @@ DATA_3 = '''def producers(lang: str) -> dict:
                      items=["FMI · OCDE · Banque mondiale · BRI", "Comparaisons entre pays",
                             "Normes de qualité et de diffusion"]),
                 dict(title="Producteurs privés", dot="rose",
-                     sub="le pouls en avance — mais des opinions",
+                     sub="tôt, mais ce sont des opinions",
                      items=["ISM · PMI de l'industrie (années 1930)", "S&P Global · PMI, dizaines de pays",
                             "Conf. Board, U. Michigan · confiance"]),
             ],
-            legend=[("blue", "activité réalisée — donnée « dure »"),
-                    ("rose", "enquête d'opinion — donnée « molle »"),
+            legend=[("blue", "activité réalisée : donnée « dure »"),
+                    ("rose", "enquête d'opinion : donnée « molle »"),
                     ("muted", "comparaisons & normes")],
         )
     return dict(
         left=dict(
             title="National statistical institutes", dot="blue",
-            sub="the heart of the system: the official surveys",
+            sub="the main sources: the official surveys",
             blocks=[
-                ("United States — three counters",
+                ("United States: three agencies",
                  ["BLS · employment, prices (CPI)", "BEA · GDP, PCE inflation",
                   "Census · sales, housing, trade"]),
-                ("Europe — one institute per country",
+                ("Europe: one institute per country",
                  ["INSEE · Destatis · ONS", "Eurostat heads the euro area"]),
             ]),
         right=[
@@ -223,12 +223,12 @@ DATA_3 = '''def producers(lang: str) -> dict:
                  items=["IMF · OECD · World Bank · BIS", "Comparisons between countries",
                         "Quality and dissemination standards"]),
             dict(title="Private producers", dot="rose",
-                 sub="the pulse ahead — but opinions",
+                 sub="early, but only opinions",
                  items=["ISM · industry PMI (1930s)", "S&P Global · PMI, dozens of countries",
                         "Conf. Board, U. Michigan · confidence"]),
         ],
-        legend=[("blue", "realized activity — “hard” data"),
-                ("rose", "opinion survey — “soft” data"),
+        legend=[("blue", "realized activity: “hard” data"),
+                ("rose", "opinion survey: “soft” data"),
                 ("muted", "comparisons & standards")],
     )'''
 
@@ -236,9 +236,9 @@ FIG_3 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(title="Qui fabrique les chiffres macro ?",
-               sub="Quatre familles de producteurs — et à quelle porte frapper pour chaque indicateur"),
+               sub="Quatre familles de producteurs, et à laquelle s'adresser pour chaque indicateur"),
     "en": dict(title="Who makes the macro numbers?",
-               sub="Four families of producers — and which door to knock on for each indicator"),
+               sub="Four families of producers, and which one to turn to for each indicator"),
 }
 
 def _bullets(ax, x_dot, x_text, y0, items, color, step=62, fs=23):
@@ -314,10 +314,10 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
         return [
             ("L'enquête", "blue",
              [["80 000 prix relevés (IPC),", "60 000 ménages, 120 000", "employeurs interrogés"],
-              ["rapide et large — mais", "échantillonnée : ± 130 000", "sur l'emploi d'un mois"]]),
+              ["rapide et large, mais", "échantillonnée : ± 130 000", "sur l'emploi d'un mois"]]),
             ("Le registre", "muted",
              [["guichets du chômage,", "douanes, fisc : le comptage", "de ce qui est géré"],
-              ["quasi exhaustif, mais étroit", "et souvent lent — il recale", "l'enquête une fois l'an"]]),
+              ["quasi exhaustif, mais étroit", "et souvent lent. Il recale", "l'enquête une fois l'an"]]),
             ("La donnée massive", "rose",
              [["données de caisse (INSEE,", "2020), prix en ligne (Billion", "Prices Project), cartes",
                "bancaires, satellites"],
@@ -326,10 +326,10 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
     return [
         ("The survey", "blue",
          [["80,000 prices collected (CPI),", "60,000 households, 120,000", "employers polled"],
-          ["fast and broad — but", "sampled: ± 130,000", "on one month's jobs"]]),
+          ["fast and broad, but", "sampled: ± 130,000", "on one month's jobs"]]),
         ("The register", "muted",
          [["unemployment counters,", "customs, tax: the count", "of what is managed"],
-          ["near-exhaustive, but narrow", "and often slow — it re-anchors", "the survey once a year"]]),
+          ["near-exhaustive, but narrow", "and often slow. It realigns", "the survey once a year"]]),
         ("Big data", "rose",
          [["scanner data (INSEE, 2020),", "online prices (Billion Prices", "Project), card payments,",
            "satellites"],
@@ -341,14 +341,14 @@ FIG_4 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Les trois matières premières",
-        sub="Aucune ne suffit ; la statistique moderne les marie",
-        note="L'enquête pour la rapidité, le registre pour l'exactitude, la donnée massive pour la finesse —\\n"
-             "et une cuisine commune : désaisonnalisation, imputations, effets de qualité."),
+        sub="Aucune ne suffit ; la statistique moderne les combine",
+        note="L'enquête pour la rapidité, le registre pour l'exactitude, la donnée massive pour la finesse,\\n"
+             "et des traitements communs : désaisonnalisation, imputations, effets de qualité."),
     "en": dict(
         title="The three raw materials",
-        sub="None is enough; modern statistics marries them",
-        note="The survey for speed, the register for accuracy, big data for fine detail —\\n"
-             "and a common kitchen: seasonal adjustment, imputations, quality effects."),
+        sub="None is enough; modern statistics combines them",
+        note="The survey for speed, the register for accuracy, big data for fine detail,\\n"
+             "and common processing: seasonal adjustment, imputations, quality effects."),
 }
 
 def build_figure(cards: list[tuple[str, str, list[list[str]]]], lang: str) -> Figure:
@@ -397,9 +397,9 @@ DATA_5 = '''def calendar(lang: str) -> dict:
             (12, 1, "blue", "inflation\\nIPC", "vers le 12"),
             (16, 1, "blue", "ventes\\nau détail", "vers le 16"),
             (28, 1, "blue", "inflation\\nPCE", "vers le 28"),
-            (27, 2, "blue", "vers le 27", "PIB trimestriel — 1re estimation,\\npuis 2e et 3e les mois suivants"),
+            (27, 2, "blue", "vers le 27", "PIB trimestriel : 1re estimation,\\npuis 2e et 3e les mois suivants"),
         ]
-        claims = "inscriptions au chômage — chaque jeudi"
+        claims = "inscriptions au chômage : chaque jeudi"
         leg = ["donnée « dure » (activité réalisée)", "enquête d'opinion (donnée « molle »)"]
         xlab = "jour du mois"
     else:
@@ -411,9 +411,9 @@ DATA_5 = '''def calendar(lang: str) -> dict:
             (12, 1, "blue", "CPI\\ninflation", "≈ the 12th"),
             (16, 1, "blue", "retail\\nsales", "≈ the 16th"),
             (28, 1, "blue", "PCE\\ninflation", "around the 28th"),
-            (27, 2, "blue", "around the 27th", "quarterly GDP — 1st estimate,\\nthen 2nd and 3rd the next months"),
+            (27, 2, "blue", "around the 27th", "quarterly GDP: 1st estimate,\\nthen 2nd and 3rd the next months"),
         ]
-        claims = "jobless claims — every Thursday"
+        claims = "jobless claims: every Thursday"
         leg = ["hard data (realized activity)", "opinion survey (soft data)"]
         xlab = "day of the month"
     lanes = lanes_fr if lang == "fr" else lanes_en
@@ -504,26 +504,26 @@ LABELS = {
         title="Tôt, riche, définitif : aucun chiffre n'offre les trois",
         sub="Grandes publications américaines : délai de parution et ampleur des révisions",
         names=["PMI flash", "inscriptions au chômage", "IPC", "ventes au détail", "rapport emploi",
-               "PIB — 1re estimation", "PIB — 3e estimation"],
+               "PIB, 1re estimation", "PIB, 3e estimation"],
         ylabels=["quasi\\ndéfinitif", "retouches\\nlégères", "révisions\\nsensibles", "peut changer\\nl'histoire"],
         xlabels=["fin de la\\npériode", "+15 j", "+30 j", "+60 j", "+90 j"],
         before="publié AVANT la fin\\nde la période mesurée",
         after="publié après la fin de la période",
         block_hi="riche mais mouvant : les grands chiffres « durs »\\nsont publiés vite... puis révisés longtemps",
-        block_lo="rapide et stable : guichets administratifs\\net enquêtes — mais les uns sont étroits,\\nles autres ne mesurent qu'un ressenti",
+        block_lo="rapide et stable : registres administratifs\\net enquêtes. Mais les uns sont étroits,\\nles autres ne mesurent qu'un ressenti",
         note="Positions stylisées, à lire comme des ordres de grandeur. L'IPC brut n'est pratiquement jamais révisé ;\\n"
              "PIB et emploi le sont pendant des années. Bleu : activité réalisée. Rouge : enquêtes d'opinion."),
     "en": dict(
         title="Early, rich, final: no number offers all three",
         sub="Major US releases: publication lag and size of revisions",
         names=["PMI flash", "jobless claims", "CPI", "retail sales", "jobs report",
-               "GDP — 1st estimate", "GDP — 3rd estimate"],
+               "GDP, 1st estimate", "GDP, 3rd estimate"],
         ylabels=["near-\\nfinal", "light\\ntouch-ups", "sensitive\\nrevisions", "can change\\nhistory"],
         xlabels=["end of the\\nperiod", "+15 d", "+30 d", "+60 d", "+90 d"],
         before="published BEFORE the end\\nof the measured period",
         after="published after the end of the period",
         block_hi="rich but moving: the big “hard” numbers\\nare published fast... then revised for years",
-        block_lo="fast and stable: administrative counters\\nand surveys — but the former are narrow,\\nthe latter measure only a feeling",
+        block_lo="fast and stable: administrative registers\\nand surveys. But the former are narrow,\\nthe latter measure only a feeling",
         note="Stylized positions, to read as orders of magnitude. Raw CPI is almost never revised; GDP and\\n"
              "employment are revised for years. Blue: realized activity. Red: opinion surveys."),
 }
@@ -596,7 +596,7 @@ LABELS = {
         above="au-dessus de zéro : l'économie croît", below="en dessous : elle se contracte",
         zero="0 %", ann_t1="sept. 2023 : le T1\\ns'enfonce à −2,0 %", lab_t1="T1 à −1,0 %",
         ann_t2="sept. 2024 : le T2 repasse\\nAU-DESSUS de zéro", read26="lecture de 2026 :\\nT2 à +0,6 %",
-        head="été 2022 : deux trimestres négatifs à la une\\n— la fameuse « récession technique »",
+        head="été 2022 : deux trimestres négatifs à la une,\\nla fameuse « récession technique »",
         xlab="date à laquelle on lit les données",
         xticks=["mi-2022", "2023", "2024", "2025", "2026", "mi-2026"],
         note="Données réelles millésimées : Bureau of Economic Analysis, via ALFRED (série A191RL1Q225SBEA).\\n"
@@ -608,7 +608,7 @@ LABELS = {
         above="above zero: the economy grows", below="below: it contracts",
         zero="0%", ann_t1="Sept. 2023: Q1\\nsinks to −2.0%", lab_t1="Q1 at −1.0%",
         ann_t2="Sept. 2024: Q2 climbs\\nBACK ABOVE zero", read26="2026 reading:\\nQ2 at +0.6%",
-        head="summer 2022: two negative quarters in the headlines\\n— the famous “technical recession”",
+        head="summer 2022: two negative quarters in the headlines,\\nthe famous “technical recession”",
         xlab="date on which the data are read",
         xticks=["mid-2022", "2023", "2024", "2025", "2026", "mid-2026"],
         note="Real vintage data: Bureau of Economic Analysis, via ALFRED (series A191RL1Q225SBEA).\\n"
@@ -692,16 +692,16 @@ LABELS = {
         title="2024, raconté deux fois",
         sub="Emplois créés chaque mois aux États-Unis : annoncé (bleu) contre retenu (rouge)",
         months=["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
-        legend_first="première estimation — cumul annoncé : ≈ +2,59 millions",
-        legend_rev="estimation de mi-2026 — cumul restant : ≈ +1,46 million",
+        legend_first="première estimation, cumul annoncé : ≈ +2,59 millions",
+        legend_rev="estimation de mi-2026, cumul restant : ≈ +1,46 million",
         note="Données réelles millésimées : BLS via ALFRED/FRED (série PAYEMS). Barres fines : l'incertitude publiée\\n"
              "par le BLS (± 130 000). L'écart bleu-rouge vient des réponses tardives et des recalages annuels."),
     "en": dict(
         title="2024, told twice",
         sub="Jobs created each month in the US: announced (blue) versus retained (red)",
         months=["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
-        legend_first="first estimate — announced total: ≈ +2.59 million",
-        legend_rev="mid-2026 estimate — remaining total: ≈ +1.46 million",
+        legend_first="first estimate, announced total: ≈ +2.59 million",
+        legend_rev="mid-2026 estimate, remaining total: ≈ +1.46 million",
         note="Real vintage data: BLS via ALFRED/FRED (series PAYEMS). Thin bars: the uncertainty published by\\n"
              "the BLS (± 130,000). The blue-red gap comes from late responses and annual benchmarks."),
 }
@@ -751,22 +751,22 @@ DATA_9 = '''def trust_continuum(lang: str) -> list[tuple[str, str, list[str]]]:
     if lang == "fr":
         return [
             ("Erreurs honnêtes", "blue",
-             ["débats de mesure publics :", "Boskin 1996 — IPC surestimé",
+             ["débats de mesure publics :", "Boskin (1996), IPC surestimé",
               "d'environ 1,1 point par an ;", "loyers intégrés avec un an", "de retard (2021-2023)"]),
             ("La zone grise", "muted",
              ["loi de Goodhart : une mesure", "devenue objectif cesse d'être",
-              "une bonne mesure —", "un chiffre surveillé est un", "chiffre qu'on a intérêt à travailler"]),
+              "une bonne mesure ;", "un chiffre surveillé est un", "chiffre qu'on a intérêt à travailler"]),
             ("Chiffres sous influence", "rose",
              ["Grèce 2009 : déficit 3,7 %", "→ 15,4 % du PIB ;",
               "Argentine : censure du FMI", "(2013) ; PIB provincial chinois", "« fabriqué par l'homme »"]),
         ]
     return [
         ("Honest errors", "blue",
-         ["public measurement debates:", "Boskin 1996 — CPI overstated",
+         ["public measurement debates:", "Boskin (1996), CPI overstated",
           "by about 1.1 points a year;", "rents entering the index", "a year late (2021-2023)"]),
         ("The gray zone", "muted",
          ["Goodhart's law: a measure", "turned into a target ceases",
-          "to be a good measure —", "a watched number is one", "worth working"]),
+          "to be a good measure;", "a watched number is one", "worth working"]),
         ("Numbers under influence", "rose",
          ["Greece 2009: deficit 3.7%", "→ 15.4% of GDP;",
           "Argentina: IMF censure", "(2013); “man-made”", "Chinese provincial GDP"]),
@@ -778,13 +778,13 @@ LABELS = {
     "fr": dict(
         title="De l'imprécision au mensonge : un continuum",
         sub="La fiabilité se juge à la transparence, pas à l'exactitude",
-        arrow="la confiance s'érode — et se paie en prime de risque",
+        arrow="la confiance baisse, la prime de risque monte",
         note="Le jour où un institut cesse de réviser, ne publie plus ses méthodes ou fait taire ses\\n"
              "contradicteurs, c'est ce jour-là qu'il faut s'inquiéter."),
     "en": dict(
         title="From imprecision to lie: a continuum",
         sub="Reliability is judged by transparency, not accuracy",
-        arrow="trust erodes — and is paid for in a risk premium",
+        arrow="trust falls, the risk premium rises",
         note="The day an institute stops revising, no longer publishes its methods or silences its\\n"
              "critics is the day to worry."),
 }
@@ -826,7 +826,7 @@ DATA_10 = '''def reflexes(lang: str) -> list[list[str]]:
     if lang == "fr":
         return [
             ["Identifiez ce que vous lisez :", "niveau ou variation ? brut ou CVS ?"],
-            ["Comparez au consensus —", "jamais à zéro ni au mois passé"],
+            ["Comparez au consensus,", "jamais à zéro ni au mois passé"],
             ["Respectez la marge d'erreur :", "3 mois = début de signal"],
             ["La première estimation sera", "révisée : conviction provisoire"],
             ["Croisez le mou et le dur :", "une enquête seule est une humeur"],
@@ -834,7 +834,7 @@ DATA_10 = '''def reflexes(lang: str) -> list[list[str]]:
         ]
     return [
         ["Identify what you are reading:", "level or change? raw or adjusted?"],
-        ["Compare to the consensus —", "never to zero nor the previous month"],
+        ["Compare to the consensus,", "never to zero nor the previous month"],
         ["Respect the margin of error:", "3 months = start of a signal"],
         ["The first estimate will be", "revised: provisional conviction"],
         ["Cross the soft and the hard:", "one survey alone is a mood"],
@@ -847,12 +847,12 @@ LABELS = {
     "fr": dict(
         title="Six réflexes de lecture",
         sub="Le mode d'emploi qui tient sur une carte",
-        note="Les portes d'entrée gratuites : FRED et ALFRED (Fed de Saint-Louis), Eurostat, BCE, INSEE —\\n"
+        note="Des sources gratuites : FRED et ALFRED (Fed de Saint-Louis), Eurostat, BCE, INSEE,\\n"
              "et un calendrier économique pour l'heure, le consensus et la valeur précédente."),
     "en": dict(
         title="Six reading reflexes",
         sub="The user manual that fits on a card",
-        note="The free gateways: FRED and ALFRED (St. Louis Fed), Eurostat, ECB, INSEE —\\n"
+        note="Free sources: FRED and ALFRED (St. Louis Fed), Eurostat, ECB, INSEE,\\n"
              "and an economic calendar for the time, the consensus and the previous value."),
 }
 
@@ -873,8 +873,8 @@ def build_figure(rows: list[list[str]], lang: str) -> Figure:
         ax.text(x + 66, card_top - card_h / 2, str(i + 1), ha="center", va="center",
                 fontsize=42, fontweight="bold", color=nm.COLORS["blue"])
         for j, line in enumerate(lines):
-            ax.text(x + 150, card_top - card_h / 2 + 28 - j * 56, line, ha="left", va="center",
-                    fontsize=25, color=nm.COLORS["text"])
+            ax.text(x + 130, card_top - card_h / 2 + 28 - j * 56, line, ha="left", va="center",
+                    fontsize=22.5, color=nm.COLORS["text"])
 
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])

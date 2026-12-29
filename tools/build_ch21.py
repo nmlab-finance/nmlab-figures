@@ -41,21 +41,21 @@ FIG_1 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Six mois et demi sans banques — l'économie tient",
+        title="Six mois et demi sans banques : l'économie tient",
         sub="Irlande, 1970 : les quatre grandes banques de compensation ferment ; les chèques circulent sur la réputation.",
         left_date="1er mai 1970", left_sub="Fermeture",
         right_date="17 nov. 1970", right_sub="Réouverture",
         pill="≈ 200 jours",
-        note="Quatre banques restent fermées 200 jours : la monnaie n'est pas l'objet « billet » mais une\\n"
-             "architecture de comptes, de promesses et de confiance."),
+        note="Quatre banques restent fermées 200 jours : la monnaie n'est pas l'objet « billet » mais un\\n"
+             "ensemble de comptes, de promesses et de confiance."),
     "en": dict(
-        title="Six and a half months without banks — the economy holds",
+        title="Six and a half months without banks: the economy holds",
         sub="Ireland, 1970: the four main clearing banks close; checks circulate on reputation.",
         left_date="May 1, 1970", left_sub="Closure",
         right_date="Nov. 17, 1970", right_sub="Reopening",
         pill="≈ 200 days",
-        note="Four banks stay closed for 200 days: money is not the “banknote” object but an\\n"
-             "architecture of accounts, promises and trust."),
+        note="Four banks stay closed for 200 days: money is not the “banknote” object but a\\n"
+             "set of accounts, promises and trust."),
 }
 
 def build_figure(cards: list[tuple[str, str]], lang: str) -> Figure:
@@ -277,7 +277,7 @@ DATA_4 = '''def money_table(lang: str) -> tuple[list[str], list[str], list[list[
             ["Banque centrale", "Banque commerciale", "Réseau / banque", "Banque centrale"],
             ["Public", "Client", "Client", "Banques"],
             ["Paiement final", "Paiement scriptural", "Déplace un dépôt", "Règlement\\ninterbancaire"],
-            ["Oui (valeur faciale)", "Non", "Non", "—"],
+            ["Oui (valeur faciale)", "Non", "Non", "Sans objet"],
         ]
         return cols, rows, cells
     cols = ["Banknote", "Bank deposit", "Card", "Reserves"]
@@ -287,7 +287,7 @@ DATA_4 = '''def money_table(lang: str) -> tuple[list[str], list[str], list[list[
         ["Central bank", "Commercial bank", "Network / bank", "Central bank"],
         ["Public", "Customer", "Customer", "Banks"],
         ["Final payment", "Book-money payment", "Moves a deposit", "Interbank\\nsettlement"],
-        ["Yes (face value)", "No", "No", "—"],
+        ["Yes (face value)", "No", "No", "Not applicable"],
     ]
     return cols, rows, cells'''
 
@@ -295,15 +295,15 @@ FIG_4 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Quatre objets, un même euro — pas le même statut",
+        title="Quatre objets, un même euro, pas le même statut",
         sub="Billet, dépôt, carte et réserves diffèrent par leur émetteur, leur nature et leur statut juridique.",
         note="Tous sont libellés en euros, mais l'émetteur, la nature de la créance et le statut légal\\n"
-             "diffèrent — d'où l'importance de distinguer monnaie et instrument de paiement."),
+             "diffèrent, d'où l'importance de distinguer monnaie et instrument de paiement."),
     "en": dict(
-        title="Four objects, one euro — not the same status",
+        title="Four objects, one euro, not the same status",
         sub="A banknote, deposit, card and reserves differ by their issuer, their nature and their legal status.",
         note="All are denominated in euros, but the issuer, the nature of the claim and the legal status\\n"
-             "differ — hence the importance of distinguishing money from payment instruments."),
+             "differ, hence the importance of distinguishing money from payment instruments."),
 }
 
 def build_figure(table: tuple, lang: str) -> Figure:
@@ -430,14 +430,14 @@ DATA_6 = '''def transfer_sides(lang: str) -> tuple[dict, dict]:
     """Les deux bilans du virement : (banque A, banque B), avec lignes et signes, localisés.
     The two balance sheets of the transfer: (Bank A, Bank B), localized."""
     if lang == "fr":
-        a = dict(title="Banque A — Alice",
+        a = dict(title="Banque A (Alice)",
                  rows=[("Dépôt d'Alice", "− 100 €"), ("Réserves", "− 100 €")], color=nm.COLORS["rose"])
-        b = dict(title="Banque B — Bilal",
+        b = dict(title="Banque B (Bilal)",
                  rows=[("Dépôt de Bilal", "+ 100 €"), ("Réserves", "+ 100 €")], color=nm.COLORS["green"])
         return a, b
-    a = dict(title="Bank A — Alice",
+    a = dict(title="Bank A (Alice)",
              rows=[("Alice's deposit", "− €100"), ("Reserves", "− €100")], color=nm.COLORS["rose"])
-    b = dict(title="Bank B — Bilal",
+    b = dict(title="Bank B (Bilal)",
              rows=[("Bilal's deposit", "+ €100"), ("Reserves", "+ €100")], color=nm.COLORS["green"])
     return a, b'''
 
@@ -533,13 +533,13 @@ FIG_7 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Le prêt crée le dépôt — pas la richesse",
+        title="Le prêt crée le dépôt, pas la richesse",
         sub="Un crédit de 100 000 € inscrit d'un même geste un actif et un passif ; le remboursement les efface.",
         asset="Actif", liab="Passif",
         note="La comptabilité explique le dépôt, pas une richesse : l'actif monétaire de l'emprunteur est\\n"
              "compensé par sa dette, et rembourser le principal détruit la monnaie créée."),
     "en": dict(
-        title="The loan creates the deposit — not wealth",
+        title="The loan creates the deposit, not wealth",
         sub="A €100,000 loan records an asset and a liability in one move; repayment erases them.",
         asset="Asset", liab="Liability",
         note="The accounting explains the deposit, not the wealth: the borrower's monetary asset is\\n"
@@ -630,14 +630,14 @@ FIG_8 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="M1, M2, M3 : des agrégats emboîtés",
-        sub="Zone euro, mai 2026 — du plus liquide (espèces, dépôts à vue) au plus large.",
-        agg="agrégat", section="Euro numérique — un projet, pas un lancement",
+        sub="Zone euro, mai 2026 : du plus liquide (espèces, dépôts à vue) au plus large.",
+        agg="agrégat", section="Euro numérique : un projet, pas un lancement",
         note="En mai 2026, M1 avoisine 11 000 Md€, M2 16 000 Md€ et M3 18 000 Md€ (arrondis) ; le pilote\\n"
              "de l'euro numérique reste un test, sans décision d'émission."),
     "en": dict(
         title="M1, M2, M3: nested aggregates",
-        sub="Euro area, May 2026 — from most liquid (cash, overnight deposits) to broadest.",
-        agg="aggregate", section="Digital euro — a project, not a launch",
+        sub="Euro area, May 2026: from most liquid (cash, overnight deposits) to broadest.",
+        agg="aggregate", section="Digital euro: a project, not a launch",
         note="In May 2026, M1 is about €11,000bn, M2 €16,000bn and M3 €18,000bn (rounded); the digital\\n"
              "euro pilot remains a test, with no issuance decision."),
 }
@@ -651,7 +651,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
 
     # Barres d'agrégats (longueur proportionnelle à la valeur).
     x_left, x_max, vmax = 468, 1690, 18000
-    bar_h, centers = 94, [808, 668, 528]
+    bar_h, centers = 76, [808, 668, 528]
     for bar, cy in zip(bars, centers):
         length = bar["value"] / vmax * (x_max - x_left)
         nm.card(ax, x_left, cy - bar_h / 2, length, bar_h, edge=bar["color"],
@@ -701,8 +701,8 @@ DIR = "macro/21-qu-est-ce-que-la-monnaie"
 
 FIGURES = [
     dict(name="fig01-greve-bancaire-irlande",
-         fig_fr="Six mois et demi sans banques — l'économie tient",
-         fig_en="Six and a half months without banks — the economy holds",
+         fig_fr="Six mois et demi sans banques : l'économie tient",
+         fig_en="Six and a half months without banks: the economy holds",
          live=False, data=DATA_1, fig=FIG_1),
     dict(name="fig02-trois-fonctions-monnaie",
          fig_fr="Trois fonctions, trois épreuves",
@@ -713,8 +713,8 @@ FIGURES = [
          fig_en="Four milestones, four paths to money",
          live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-billet-depot-carte-reserves",
-         fig_fr="Quatre objets, un même euro — pas le même statut",
-         fig_en="Four objects, one euro — not the same status",
+         fig_fr="Quatre objets, un même euro, pas le même statut",
+         fig_en="Four objects, one euro, not the same status",
          live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-parite-au-pair-euro",
          fig_fr="Pourquoi 1 € en vaut toujours 1 €",
@@ -725,8 +725,8 @@ FIGURES = [
          fig_en="A payment moves money, it does not create it",
          live=False, data=DATA_6, fig=FIG_6),
     dict(name="fig07-pret-cree-depot",
-         fig_fr="Le prêt crée le dépôt — pas la richesse",
-         fig_en="The loan creates the deposit — not wealth",
+         fig_fr="Le prêt crée le dépôt, pas la richesse",
+         fig_en="The loan creates the deposit, not wealth",
          live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-agregats-m1-m2-m3",
          fig_fr="M1, M2, M3 : des agrégats emboîtés",

@@ -36,14 +36,14 @@ def intro_md(meta, fig_fr, fig_en, live=True, source=None):
         run_fr = "la figure se régénère avec les **données publiques du jour**"
         run_en = "rebuild the figure with **today's public data**"
     else:
-        run_fr = "la figure est régénérée par le code — un **schéma éditable** : changez les libellés à votre guise"
-        run_en = "rebuild the figure from code — an **editable diagram**: change the labels as you like"
+        run_fr = "la figure est régénérée par le code. C'est un **schéma éditable** : changez les libellés à votre guise"
+        run_en = "rebuild the figure from code. It is an **editable diagram**: change the labels as you like"
     return f"""# {fig_fr} · *{fig_en}*
 
-Notebook compagnon de l'enquête **{meta['title_fr']}** — [lire l'article]({art}).
+Notebook compagnon de l'enquête **{meta['title_fr']}** : [lire l'article]({art}).
 Companion notebook to the study **{meta['title_en']}**.
 
-**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. — Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
+**Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 
 Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
 
@@ -179,15 +179,15 @@ START, END = "1999-01-01", "2026-05-01"
 LABELS = {
     "fr": dict(
         title="L'or a monté dans les huit devises, sans exception",
-        sub="Prix de l'once dans chaque devise, base 100 en janvier 1999 — échelle logarithmique.",
-        eff="Indice or effectif", high="JPY — le plus haut", low="CHF — le plus bas",
+        sub="Prix de l'once dans chaque devise, base 100 en janvier 1999, échelle logarithmique.",
+        eff="Indice or effectif", high="JPY : le plus haut", low="CHF : le plus bas",
         others="Les six autres devises du panier",
         note="Le faisceau reste serré : l'écart entre la devise la plus faible et la plus forte est petit devant\\n"
              "la hausse commune. Sources : Banque mondiale (or, fixing de Londres) ; Réserve fédérale, H.10 (change)."),
     "en": dict(
         title="Gold rose in all eight currencies, without exception",
-        sub="Price of an ounce in each currency, January 1999 = 100 — logarithmic scale.",
-        eff="Effective gold index", high="JPY — highest", low="CHF — lowest",
+        sub="Price of an ounce in each currency, January 1999 = 100, logarithmic scale.",
+        eff="Effective gold index", high="JPY: highest", low="CHF: lowest",
         others="The six other basket currencies",
         note="The bundle stays tight: the gap between the weakest and the strongest currency is small next to the\\n"
              "common rise. Sources: World Bank (gold, London fixing); Federal Reserve, H.10 (exchange rates)."),
@@ -251,14 +251,14 @@ START, END = "1999-01-01", "2026-05-01"
 LABELS = {
     "fr": dict(
         title="Presque rien de la hausse ne vient du dollar",
-        sub="Croissance cumulée en logarithmes, exprimée en pourcentage — décomposition exacte, pas une estimation.",
+        sub="Croissance cumulée en logarithmes, exprimée en pourcentage. Décomposition exacte, pas une estimation.",
         usd="Prix de l'or en dollars", eff="Indice or effectif (les huit devises)",
         fx="Composante dollar contre le panier", share="{:.0f} % de la hausse",
         note="Identité comptable : prix en dollars = indice or effectif + composante dollar. Aucune approximation,\\n"
              "aucune cause démontrée. Sources : Banque mondiale (or) ; Réserve fédérale, H.10 (change)."),
     "en": dict(
         title="Almost none of the rise comes from the dollar",
-        sub="Cumulative log growth, shown in percent — an exact decomposition, not an estimate.",
+        sub="Cumulative log growth, shown in percent. An exact decomposition, not an estimate.",
         usd="Gold price in dollars", eff="Effective gold index (the eight currencies)",
         fx="Dollar component against the basket", share="{:.0f}% of the rise",
         note="Accounting identity: dollar price = effective gold index + dollar component. No approximation, and no\\n"
@@ -509,14 +509,14 @@ from matplotlib.ticker import FixedLocator, FuncFormatter
 LABELS = {
     "fr": dict(
         title="Ce qui reste de la hausse, selon le dénominateur",
-        sub="Indice or effectif du panier de huit zones, base 100 au premier trimestre 1999 — échelle logarithmique.",
+        sub="Indice or effectif du panier de huit zones, base 100 au premier trimestre 1999, échelle logarithmique.",
         raw="Indice or effectif", cpi="Après les huit IPC locaux",
         money="Après les huit agrégats de monnaie large",
         note="Diviser n'est pas expliquer : le rapport dit ce qui subsiste relativement à chaque dénominateur,\\n"
              "pas ce qui a causé la hausse. Sources : Banque mondiale, Réserve fédérale, OCDE, BCE, BoE, BNS, BoC, RBA, MOFCOM."),
     "en": dict(
         title="What is left of the rise, by denominator",
-        sub="Effective gold index for the eight-zone basket, 1999 Q1 = 100 — logarithmic scale.",
+        sub="Effective gold index for the eight-zone basket, 1999 Q1 = 100, logarithmic scale.",
         raw="Effective gold index", cpi="After the eight local CPIs",
         money="After the eight broad money aggregates",
         note="Dividing is not explaining: the ratio says what survives relative to each denominator, not what caused\\n"
@@ -570,7 +570,7 @@ from matplotlib.ticker import FuncFormatter
 LABELS = {
     "fr": dict(
         title="L'or recule un trimestre sur trois ; la monnaie, presque jamais",
-        sub="Variations d'un trimestre sur l'autre, 1999 T1 – 2026 T1 — deux distributions, une même fenêtre.",
+        sub="Variations d'un trimestre sur l'autre de 1999 T1 à 2026 T1 : deux distributions, une même fenêtre.",
         gold="Indice or effectif", money="Panier de monnaie large",
         summary="{down} trimestre{s} en baisse sur {total} · le plus faible {worst}",
         count="trimestres",
@@ -578,7 +578,7 @@ LABELS = {
              "réfute l'idée d'un miroir mécanique entre l'or et la quantité de monnaie."),
     "en": dict(
         title="Gold falls one quarter in three; money almost never",
-        sub="Quarter-on-quarter changes, 1999 Q1 to 2026 Q1 — two distributions, one window.",
+        sub="Quarter-on-quarter changes, 1999 Q1 to 2026 Q1: two distributions, one window.",
         gold="Effective gold index", money="Broad money basket",
         summary="{down} quarter{s} down out of {total} · lowest {worst}",
         count="quarters",
@@ -638,7 +638,7 @@ FIG_5 = '''from matplotlib.patches import Rectangle
 LABELS = {
     "fr": dict(
         title="Quatre blocs qui somment exactement à 100 %",
-        sub="Décomposition comptable de la hausse du prix de l'or en dollars, 1999 T1 – 2026 T1 (×17,00).",
+        sub="Décomposition comptable de la hausse de l'or en dollars, de 1999 T1 à 2026 T1 (×17,00).",
         fx="Dollar\\nrelatif", cpi="Prix locaux", money="Monnaie large\\nau-delà des prix",
         residual="Résidu",
         legend=["Change du dollar contre les sept autres devises",
@@ -657,7 +657,7 @@ LABELS = {
                 "Growth of the eight broad money aggregates, beyond prices",
                 "What the three denominators do not remove"],
         note="The operative word is \\"accounting\\": logs split the rise without naming its cause. The residual may\\n"
-             "reflect gold demand, real rates, confidence — or measurement error."),
+             "reflect gold demand, real rates, confidence, or measurement error."),
 }
 
 
@@ -730,14 +730,14 @@ from matplotlib.ticker import FixedLocator, FuncFormatter
 LABELS = {
     "fr": dict(
         title="Un ancrage très lâche : le rapport de l'or à la monnaie",
-        sub="Prix de l'once divisé par M2, États-Unis, échelle logarithmique — contrôle séparé du panier.",
+        sub="Prix de l'once divisé par M2, États-Unis, échelle logarithmique : contrôle séparé du panier.",
         peak="Sommet de janvier 1980", trough="Creux d'avril 2001", div="divisé par {:.0f}",
         parity="parité officielle\\n(35 dollars l'once)",
         note="Le niveau du rapport dépend des unités retenues (dollars par once, milliards de dollars) : seules ses\\n"
              "variations s'interprètent. Sources : Banque mondiale (or) ; Réserve fédérale, M2SL."),
     "en": dict(
         title="A very loose anchor: gold relative to money",
-        sub="Ounce price divided by M2, United States, logarithmic scale — a control separate from the basket.",
+        sub="Ounce price divided by M2, United States, logarithmic scale: a control separate from the basket.",
         peak="January 1980 peak", trough="April 2001 trough", div="divided by {:.0f}",
         parity="official parity\\n(35 dollars an ounce)",
         note="The level of the ratio depends on the units used (dollars per ounce, billions of dollars): only its\\n"
@@ -807,8 +807,8 @@ LABELS = {
     "fr": dict(
         title="Le même prix affiché, deux explications possibles",
         sub="Deux cas purs : dans l'un et l'autre le prix de l'once double en dollars, mais ce qu'une once permet d'acheter diffère.",
-        a="Scénario A — l'or gagne en valeur",
-        b="Scénario B — le dollar perd en valeur",
+        a="Scénario A : l'or gagne en valeur",
+        b="Scénario B : le dollar perd en valeur",
         start="AU DÉPART", now="AUJOURD'HUI",
         ounce="1 once\\nd'or", basket="panier\\nde biens",
         hint_a="Les prix des biens en dollars n'ont pas bougé.",
@@ -819,14 +819,14 @@ LABELS = {
         mix="En pratique, ce n'est ni tout l'un ni tout l'autre",
         mix_left="tout vient de l'or", mix_mid="moitié-moitié",
         mix_right="tout vient du dollar",
-        mix_note="Un mouvement réel se place quelque part sur cette ligne — et le prix affiché, seul, ne dit pas où.",
+        mix_note="Un mouvement réel se place quelque part sur cette ligne, et le prix affiché, seul, ne dit pas où.",
         note="Un prix est un rapport : il bouge quand l'or bouge, mais aussi quand la monnaie bouge.\\n"
-             "D'où la méthode de l'enquête — changer de dénominateur pour estimer la position sur cette ligne."),
+             "D'où la méthode de l'enquête : changer de dénominateur pour estimer la position sur cette ligne."),
     "en": dict(
         title="The same quoted price, two possible explanations",
         sub="Two pure cases: in both, the dollar price of an ounce doubles, but what one ounce buys differs.",
-        a="Scenario A — gold gains value",
-        b="Scenario B — the dollar loses value",
+        a="Scenario A: gold gains value",
+        b="Scenario B: the dollar loses value",
         start="AT THE START", now="TODAY",
         ounce="1 ounce\\nof gold", basket="basket\\nof goods",
         hint_a="The dollar prices of goods have not moved.",
@@ -837,9 +837,9 @@ LABELS = {
         mix="In practice, it is neither one nor the other alone",
         mix_left="all from gold", mix_mid="half and half",
         mix_right="all from the dollar",
-        mix_note="A real move sits somewhere along this line — and the quoted price alone does not say where.",
+        mix_note="A real move sits somewhere along this line, and the quoted price alone does not say where.",
         note="A price is a ratio: it moves when gold moves, but also when money moves.\\n"
-             "Hence the method of this study — change the denominator to estimate the position along that line."),
+             "Hence the method of this study: change the denominator to estimate the position along that line."),
 }
 
 
@@ -950,7 +950,7 @@ from matplotlib.ticker import FuncFormatter
 LABELS = {
     "fr": dict(
         title="Les prix locaux ne retirent qu'un cinquième de la hausse",
-        sub="Facteur de croissance de l'or, 1999 T1 – 2026 T1 : brut, puis divisé par l'indice des prix de sa propre zone.",
+        sub="Facteur de croissance de l'or de 1999 T1 à 2026 T1 : brut, puis divisé par l'indice des prix de sa propre zone.",
         gold="Or local, brut", after="Or après les prix de la même zone",
         basket="Panier des huit zones",
         zones=dict(US="États-Unis", EA="Zone euro", JP="Japon", UK="Royaume-Uni",
@@ -1027,18 +1027,18 @@ from matplotlib.ticker import FuncFormatter
 LABELS = {
     "fr": dict(
         title="Robuste à la composition du panier, sensible aux dates",
-        sub="Part de la hausse de l'indice-or retirée par la monnaie large — les deux contrôles, à la même échelle.",
+        sub="Part de la hausse de l'indice-or retirée par la monnaie large : les deux contrôles, à la même échelle.",
         left="Une zone retirée du panier", right="Une autre fenêtre",
-        window="{a} T1 – {b} T1", reference="résultat publié : 59 %",
+        window="{a} T1 à {b} T1", reference="résultat publié : 59 %",
         zones=dict(US="États-Unis", EA="Zone euro", JP="Japon", UK="Royaume-Uni",
                    CH="Suisse", CA="Canada", AU="Australie", CN="Chine"),
         note="Aucune exclusion ne ramène la part près de zéro ; changer la fenêtre la fait varier du simple au double.\\n"
              "Le chiffre décrit donc la fenêtre annoncée : ce n'est ni un coefficient permanent, ni une part causale."),
     "en": dict(
         title="Robust to the basket's composition, sensitive to the dates",
-        sub="Share of the gold index rise removed by broad money — both checks, on the same scale.",
+        sub="Share of the gold index rise removed by broad money: both checks, on the same scale.",
         left="One zone dropped from the basket", right="A different window",
-        window="{a} Q1 – {b} Q1", reference="published result: 59%",
+        window="{a} Q1 to {b} Q1", reference="published result: 59%",
         zones=dict(US="United States", EA="Euro area", JP="Japan", UK="United Kingdom",
                    CH="Switzerland", CA="Canada", AU="Australia", CN="China"),
         note="No exclusion brings the share near zero; changing the window can double it. The number\\n"
@@ -1105,7 +1105,7 @@ from matplotlib.patches import FancyArrowPatch
 LABELS = {
     "fr": dict(
         title="La chaîne de calcul, de la série brute à la part retirée",
-        sub="Les six étapes de l'annexe A — les trois familles de séries suivent le même chemin.",
+        sub="Les six étapes de l'annexe A : les trois familles de séries suivent le même chemin.",
         steps=dict(
             monthly=("Moyennes mensuelles", "Or au fixing de Londres,\\nchange H.10 de la Réserve fédérale"),
             local=("Prix locaux", "Or en dollars × taux de change,\\nzone par zone, mois par mois"),
@@ -1113,11 +1113,11 @@ LABELS = {
             average=("Base 100, puis moyenne", "1999 T1 = 100, puis moyenne\\ngéométrique, 1/8 par zone"),
             ratios=("Deux rapports séparés", "Or ÷ prix, et or ÷ monnaie :\\nles divisions ne s'enchaînent pas"),
             share=("Parts retirées", "ln(dénominateur) ÷ ln(indice-or),\\npour les prix puis la monnaie")),
-        note="Les trois familles de séries — or, prix à la consommation, monnaie large — parcourent la même chaîne\\n"
+        note="Les trois familles de séries (or, prix à la consommation, monnaie large) parcourent la même chaîne\\n"
              "avec les mêmes poids : c'est cette symétrie qui rend les divisions finales comparables."),
     "en": dict(
         title="The computation chain, from raw series to removed share",
-        sub="The six steps of appendix A — all three families of series follow the same path.",
+        sub="The six steps of appendix A: all three families of series follow the same path.",
         steps=dict(
             monthly=("Monthly averages", "Gold at the London fixing,\\nFederal Reserve H.10 exchange rates"),
             local=("Local prices", "Dollar gold × exchange rate,\\nzone by zone, month by month"),
@@ -1125,7 +1125,7 @@ LABELS = {
             average=("Rebase, then average", "1999 Q1 = 100, then geometric\\nmean, 1/8 weight per zone"),
             ratios=("Two separate ratios", "Gold ÷ prices, and gold ÷ money:\\nthe divisions are not chained"),
             share=("Removed shares", "ln(denominator) ÷ ln(gold index),\\nfor prices then money")),
-        note="All three families of series — gold, consumer prices, broad money — run through the same chain with\\n"
+        note="All three families of series (gold, consumer prices, broad money) run through the same chain with\\n"
              "the same weights: that symmetry is what makes the final divisions comparable."),
 }
 

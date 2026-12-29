@@ -44,7 +44,7 @@ LABELS = {
         detail="ce qui prenait 1 heure en 1947\\ndemande 11 min 30 aujourd'hui",
         start="indice 22,5\\n(1947)",
         end="indice 118\\n(2025)",
-        note="Une même heure de travail produit cinq fois plus qu'en 1947 — c'est toute la richesse en plus.\\n"
+        note="Une même heure de travail produit cinq fois plus qu'en 1947 : c'est toute la richesse en plus.\\n"
              "Source : BLS via FRED (OPHNFB)."),
     "en": dict(
         title="The great enrichment, hour by hour",
@@ -54,7 +54,7 @@ LABELS = {
         detail="what took 1 hour in 1947\\ntakes 11 min 30 today",
         start="index 22.5\\n(1947)",
         end="index 118\\n(2025)",
-        note="One and the same hour of work produces five times more than in 1947 — that is all the added wealth.\\n"
+        note="One and the same hour of work produces five times more than in 1947: that is all the added wealth.\\n"
              "Source: BLS via FRED (OPHNFB)."),
 }
 
@@ -111,8 +111,8 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Les vagues de la productivité",
-        sub="Croissance par période — et le trou noir de 1973-1995",
+        title="Les périodes de la productivité",
+        sub="Croissance par période et ralentissement de 1973-1995",
         ylab="croissance annuelle moyenne, %",
         legend_labor="productivité horaire",
         legend_tfp="productivité globale (PTF)",
@@ -123,8 +123,8 @@ LABELS = {
         note="La PTF (l'efficacité pure) s'effondre à 0,3 %/an en 1973-95 : le « paradoxe de Solow », l'informatique\\n"
              "partout sauf dans les chiffres. Puis le rebond de 1995-2005. Source : BLS via FRED (OPHNFB, MFPNFBS)."),
     "en": dict(
-        title="The waves of productivity",
-        sub="Growth by era — and the black hole of 1973-1995",
+        title="The periods of productivity",
+        sub="Growth by era and the slowdown of 1973-1995",
         ylab="average annual growth, %",
         legend_labor="labor productivity",
         legend_tfp="total factor productivity (TFP)",
@@ -198,7 +198,7 @@ LABELS = {
         mult_golden="× 1,99",
         mult_slow="× 1,43",
         gap="+ 39 %\\nde revenu",
-        note="Un écart de 1,4 point de croissance annuelle — le prix du ralentissement — laisse une génération\\n"
+        note="Un écart de 1,4 point de croissance annuelle, le prix du ralentissement, laisse une génération\\n"
              "28 % plus pauvre. C'est pourquoi la productivité est « presque tout » (Krugman)."),
     "en": dict(
         title="Why 1.4 points change a life",
@@ -210,7 +210,7 @@ LABELS = {
         mult_golden="× 1.99",
         mult_slow="× 1.43",
         gap="+ 39%\\nin income",
-        note="A gap of 1.4 points of annual growth — the price of the slowdown — leaves a generation\\n"
+        note="A gap of 1.4 points of annual growth, the price of the slowdown, leaves a generation\\n"
              "28% poorer. That is why productivity is “almost everything” (Krugman)."),
 }
 
@@ -270,7 +270,7 @@ LABELS = {
         value_labels=["< 5 %", "> 50 %"],
         span="≈ 40 ans après Edison (1882)",
         note="La première centrale d'Edison ouvre en 1882 ; il faut attendre les années 1920 pour que la moitié de la force\\n"
-             "motrice des usines soit électrique — et que la productivité décolle. Sources : Paul David (1990), Warren Devine (1983)."),
+             "motrice des usines soit électrique, et que la productivité décolle. Sources : Paul David (1990), Warren Devine (1983)."),
     "en": dict(
         title="The lesson of the dynamo",
         sub="It took forty years for electricity to pay off",
@@ -279,7 +279,7 @@ LABELS = {
         value_labels=["< 5%", "> 50%"],
         span="≈ 40 years after Edison (1882)",
         note="Edison's first power station opens in 1882; it takes until the 1920s for half of factory power to be\\n"
-             "electric — and for productivity to take off. Sources: Paul David (1990), Warren Devine (1983)."),
+             "electric, and for productivity to take off. Sources: Paul David (1990), Warren Devine (1983)."),
 }
 
 def build_figure(values: list[float], lang: str) -> Figure:
@@ -434,8 +434,8 @@ build_figure(innovator, consumers, LANG)'''
 FIGURES = [
     dict(name="fig01-niveau-productivite", fig_fr="Le grand enrichissement, heure par heure",
          fig_en="The great enrichment, hour by hour", live=True, data=DATA_1, fig=FIG_1),
-    dict(name="fig02-vagues-productivite", fig_fr="Les vagues de la productivité",
-         fig_en="The waves of productivity", live=False, data=DATA_2, fig=FIG_2),
+    dict(name="fig02-vagues-productivite", fig_fr="Les périodes de la productivité",
+         fig_en="The periods of productivity", live=False, data=DATA_2, fig=FIG_2),
     dict(name="fig03-demi-point-generation", fig_fr="Pourquoi 1,4 point change une vie",
          fig_en="Why 1.4 points change a life", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-dynamo", fig_fr="La leçon de la dynamo",

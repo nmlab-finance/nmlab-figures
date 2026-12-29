@@ -93,7 +93,7 @@ DATA_2 = '''def dashboard_cards(lang: str) -> list[tuple[str, str]]:
         return [
             ("Croissance (PIB)", "plus d'activité \\u2192 plus de ventes et de bénéfices"),
             ("Emploi & salaires", "revenus et consommation\\u2026 mais aussi salaires"),
-            ("Inflation", "érode les revenus fixes et réveille les taux"),
+            ("Inflation", "érode les revenus fixes et pousse les taux"),
             ("Banque centrale", "fixe le loyer de l'argent à court terme"),
             ("Taux d'intérêt", "le taux d'actualisation de toutes les promesses"),
             ("Change & pétrole", "inflation importée, coûts, bénéfices étrangers"),
@@ -101,7 +101,7 @@ DATA_2 = '''def dashboard_cards(lang: str) -> list[tuple[str, str]]:
     return [
         ("Growth (GDP)", "more activity \\u2192 more sales and profits"),
         ("Employment & wages", "income and consumption\\u2026 but also wages"),
-        ("Inflation", "erodes fixed incomes and wakes the rates"),
+        ("Inflation", "erodes fixed incomes and lifts rates"),
         ("Central bank", "sets the short-term rent of money"),
         ("Interest rates", "the discount rate of every promise"),
         ("Exchange rate & oil", "imported inflation, costs, foreign profits"),
@@ -115,41 +115,41 @@ STRUCT = [("blue", "haut"), ("blue", "both"), ("rose", "both"),
 
 LABELS = {
     "fr": dict(
-        title="Six cadrans qui commandent le prix de vos actifs",
-        sub="Chaque variable agit sur l'un des deux étages de la fraction \\u2014 ou sur les deux",
+        title="Six variables qui font le prix de vos actifs",
+        sub="Chaque variable agit sur le haut de la fraction, sur le bas, ou sur les deux",
         price="Prix d'un actif  =", num="Revenus futurs attendus", den="Taux d'actualisation",
-        top="\\u2190 l'étage du haut", bottom="\\u2190 l'étage du bas",
-        haut_full="\\u2192 l'étage du haut", bas_full="\\u2192 l'étage du bas",
+        top="\\u2190 le haut", bottom="\\u2190 le bas",
+        haut_full="\\u2192 le haut", bas_full="\\u2192 le bas",
         haut_short="\\u2192 le haut", bas_short="\\u2026et le bas"),
     "en": dict(
-        title="Six dials that command the price of your assets",
-        sub="Each variable acts on one of the two floors of the fraction \\u2014 or on both",
+        title="Six variables that set the price of your assets",
+        sub="Each variable acts on the top of the fraction, on the bottom, or on both",
         price="Price of an asset  =", num="Expected future income", den="Discount rate",
-        top="\\u2190 the top floor", bottom="\\u2190 the bottom floor",
-        haut_full="\\u2192 the top floor", bas_full="\\u2192 the bottom floor",
+        top="\\u2190 the top", bottom="\\u2190 the bottom",
+        haut_full="\\u2192 the top", bas_full="\\u2192 the bottom",
         haut_short="\\u2192 the top", bas_short="\\u2026and the bottom"),
 }
 
 def build_figure(cards: list[tuple[str, str]], lang: str) -> Figure:
-    """Schéma : la fraction du prix en tête, puis six cadrans (2 colonnes × 3 rangées)."""
+    """Schéma : la fraction du prix en tête, puis six variables (2 colonnes × 3 rangées)."""
     text = LABELS[lang]
     palette = {"blue": nm.COLORS["blue"], "rose": nm.COLORS["rose"]}
     fig = nm.figure(height_px=1182)
     ax = nm.blank_axes(fig)
 
     # La fraction, en tête.
-    ax.text(560, 985, text["price"], ha="right", va="center", fontsize=30, color=nm.COLORS["text"])
-    ax.text(800, 1023, text["num"], ha="center", va="center", fontsize=27,
+    ax.text(560, 927, text["price"], ha="right", va="center", fontsize=30, color=nm.COLORS["text"])
+    ax.text(800, 965, text["num"], ha="center", va="center", fontsize=27,
             fontweight="bold", color=nm.COLORS["blue2"])
-    ax.plot([592, 1008], [988, 988], color=nm.COLORS["text"], lw=2.4)
-    ax.text(800, 951, text["den"], ha="center", va="center", fontsize=27,
+    ax.plot([592, 1008], [930, 930], color=nm.COLORS["text"], lw=2.4)
+    ax.text(800, 893, text["den"], ha="center", va="center", fontsize=27,
             fontweight="bold", color=nm.COLORS["rose"])
-    ax.text(1085, 1023, text["top"], ha="left", va="center", fontsize=22, color=nm.COLORS["muted"])
-    ax.text(1085, 951, text["bottom"], ha="left", va="center", fontsize=22, color=nm.COLORS["muted"])
+    ax.text(1085, 965, text["top"], ha="left", va="center", fontsize=22, color=nm.COLORS["muted"])
+    ax.text(1085, 893, text["bottom"], ha="left", va="center", fontsize=22, color=nm.COLORS["muted"])
 
     col_x = [90, 865]
     card_w, card_h = 720, 185
-    row_top = [830, 617, 404]
+    row_top = [795, 582, 369]
     for i, ((title, desc), (border, floor)) in enumerate(zip(cards, STRUCT)):
         col, row = i % 2, i // 2
         x, top = col_x[col], row_top[row]
@@ -264,37 +264,37 @@ DATA_4 = '''def inflation_cards(lang: str) -> list[tuple[str, str, list[list[str
     est une liste de lignes. The two faces of inflation: (title, color, bullets), localized."""
     if lang == "fr":
         return [
-            ("Le voleur silencieux", "blue",
+            ("L\'érosion du revenu", "blue",
              [["\\u00b7 érode tout revenu fixé à l'avance :", "coupons, loyers, livrets, rentes"],
               ["\\u00b7 à 5 % d'inflation, un placement à 3 %", "appauvrit : rendement réel \\u22122 %"]]),
-            ("Le déclencheur de la riposte", "rose",
-             [["\\u00b7 la variable que la banque centrale", "s'est juré de dompter (cible ~2 %)"],
-              ["\\u00b7 au-delà : riposte des taux \\u2014 tout le", "bas de la fraction tremble"]]),
+            ("La hausse des taux", "rose",
+             [["\\u00b7 la variable que la banque centrale", "doit contenir (cible ~2 %)"],
+              ["\\u00b7 au-delà : les taux montent, et le", "bas de la fraction aussi"]]),
         ]
     return [
-        ("The silent thief", "blue",
+        ("Income erosion", "blue",
          [["\\u00b7 erodes any income fixed in advance:", "coupons, rents, savings, annuities"],
           ["\\u00b7 at 5% inflation, a 3% investment", "impoverishes: real return \\u22122%"]]),
-        ("The trigger of the response", "rose",
-         [["\\u00b7 the variable the central bank", "has sworn to tame (target ~2%)"],
-          ["\\u00b7 beyond it: the rate response \\u2014", "the whole bottom of the fraction trembles"]]),
+        ("The rate rises", "rose",
+         [["\\u00b7 the variable the central bank", "must contain (target ~2%)"],
+          ["\\u00b7 beyond it: rates rise, and so does", "the bottom of the fraction"]]),
     ]'''
 
 FIG_4 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="L'inflation, à double visage",
+        title="L'inflation : deux effets",
         sub="Deux canaux distincts vers vos placements",
-        banner="2022 : près de 9 % aux États-Unis, plus de 10 % en zone euro \\u2014\\nactions et obligations en baisse ensemble",
-        note="Modérée et stable, une compagne discrète ; forte et instable, un poison pour presque tout ce que vous\\n"
-             "possédez \\u2014 le nominal n'est pas le réel (Fisher)."),
+        banner="2022 : près de 9 % aux États-Unis, plus de 10 % en zone euro,\\nactions et obligations en baisse ensemble",
+        note="Modérée et stable, elle gêne peu ; forte et instable, elle nuit à presque tout ce que vous\\n"
+             "possédez. Le nominal n'est pas le réel (Fisher)."),
     "en": dict(
-        title="Inflation, a double face",
+        title="Inflation: two effects",
         sub="Two distinct channels to your investments",
-        banner="2022: nearly 9% in the U.S., over 10% in the euro area \\u2014\\nstocks and bonds falling together",
-        note="Moderate and stable, a discreet companion; high and unstable, a poison for almost everything you own\\n"
-             "\\u2014 nominal is not real (Fisher)."),
+        banner="2022: nearly 9% in the U.S., over 10% in the euro area,\\nstocks and bonds falling together",
+        note="Moderate and stable, it does little harm; high and unstable, it harms almost everything you own.\\n"
+             "Nominal is not real (Fisher)."),
 }
 
 def build_figure(cards: list, lang: str) -> Figure:
@@ -344,21 +344,21 @@ from matplotlib.ticker import FuncFormatter
 
 LABELS = {
     "fr": dict(
-        title="La gravité des taux",
+        title="L'effet des taux",
         sub="Ordre de grandeur : impact d'une hausse de 1 point de taux sur le prix",
         cats=["Obligation\\n2 ans", "Obligation\\n10 ans", "Obligation\\n30 ans", "Action de\\ncroissance"],
         value_labels=["\\u22122 %", "\\u22128 %", "\\u221215 à \\u221220 %"],
         growth="forte, non\\nchiffrable",
-        note="Plus les revenus promis sont lointains, plus leur valeur d'aujourd'hui plie sous le taux qui les\\n"
-             "actualise : c'est la duration, la « prise au vent » face aux taux. Ordres de grandeur."),
+        note="Plus les revenus promis sont lointains, plus leur valeur actuelle est sensible au taux qui les\\n"
+             "actualise : c'est la duration. Ordres de grandeur."),
     "en": dict(
-        title="The gravity of rates",
+        title="The effect of rates",
         sub="Order of magnitude: impact of a 1-point rate rise on price",
         cats=["2-year\\nbond", "10-year\\nbond", "30-year\\nbond", "Growth\\nstock"],
         value_labels=["\\u22122%", "\\u22128%", "\\u221215 to \\u221220%"],
         growth="large, not\\nquantifiable",
-        note="The further off the promised income, the more its present value bends under the discounting rate:\\n"
-             "that is duration, the “exposure to the wind” of rates. Orders of magnitude."),
+        note="The further off the promised income, the more its present value depends on the discount rate:\\n"
+             "that is duration. Orders of magnitude."),
 }
 
 def build_figure(impacts: list[float], lang: str) -> Figure:
@@ -419,8 +419,8 @@ from matplotlib.ticker import FuncFormatter
 
 LABELS = {
     "fr": dict(
-        title="Un exemple réel : l'inflation s'envole, la Fed la poursuit",
-        sub="États-Unis, 2019-2026 \\u2014 inflation sur un an et borne haute du taux directeur",
+        title="Un exemple réel : l'inflation monte, la Fed suit",
+        sub="États-Unis, 2019-2026 : inflation sur un an et borne haute du taux directeur",
         infl="inflation américaine\\n(prix à la consommation,\\nsur un an)",
         fed="taux directeur\\nde la Fed",
         peak="pic : \\u2248 9 %\\njuin 2022", covid="COVID : taux ramenés\\nprès de 0 %",
@@ -428,8 +428,8 @@ LABELS = {
         cut="première baisse\\nsept. 2024", again="nouvelles hausses\\nsept. et déc. 2026", target="cible d'inflation : 2 %",
         note="Source : Bureau of Labor Statistics et Réserve fédérale, via FRED (CPIAUCSL et DFEDTARU).\\nPas d'IPC en octobre 2025 : d'où deux trous, en octobre 2025 et 2026."),
     "en": dict(
-        title="A real example: inflation soars, the Fed gives chase",
-        sub="United States, 2019-2026 \\u2014 year-on-year inflation and the policy-rate upper bound",
+        title="A real example: inflation rises, the Fed follows",
+        sub="United States, 2019-2026: year-on-year inflation and the policy-rate upper bound",
         infl="U.S. inflation\\n(consumer prices,\\nyear on year)",
         fed="Fed policy\\nrate",
         peak="peak: \\u2248 9%\\nJune 2022", covid="COVID: rates cut\\nto near 0%",
@@ -510,21 +510,21 @@ DATA_7 = '''def two_channels(lang: str) -> tuple[str, str, list, list]:
     The report (title, subtitle) and the two channels (title, color, lines), localized."""
     if lang == "fr":
         head = ("Rapport sur l'emploi bien plus fort que prévu", "beaucoup d'embauches, chômage en baisse")
-        left = ("Canal des bénéfices \\u2014 l'étage du haut", "blue",
+        left = ("Canal des bénéfices : le haut", "blue",
                 ["plus d'emplois \\u2192 plus de revenus", "plus de revenus \\u2192 plus de consommation",
                  "plus de ventes \\u2192 bénéfices en hausse", "le haut de la fraction monte",
                  "\\u2192 pousse les actions à la HAUSSE"])
-        right = ("Canal des taux \\u2014 l'étage du bas", "rose",
+        right = ("Canal des taux : le bas", "rose",
                  ["marché du travail tendu \\u2192 salaires en hausse", "salaires \\u2192 pressions sur l'inflation",
                   "la banque centrale durcit (ou baisse plus tard)", "le bas de la fraction monte",
                   "\\u2192 pousse les actions à la BAISSE"])
         return head, left, right, ["fr"]
     head = ("Jobs report far stronger than expected", "lots of hiring, unemployment falling")
-    left = ("Profit channel \\u2014 the top floor", "blue",
+    left = ("Profit channel: the top", "blue",
             ["more jobs \\u2192 more income", "more income \\u2192 more consumption",
              "more sales \\u2192 profits rise", "the top of the fraction rises",
              "\\u2192 pushes stocks UP"])
-    right = ("Rate channel \\u2014 the bottom floor", "rose",
+    right = ("Rate channel: the bottom", "rose",
              ["tight labor market \\u2192 wages rise", "wages \\u2192 pressure on inflation",
               "the central bank tightens (or cuts later)", "the bottom of the fraction rises",
               "\\u2192 pushes stocks DOWN"])
@@ -535,13 +535,13 @@ FIG_7 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(title="Une même nouvelle, deux canaux opposés",
                sub="Pourquoi une bonne nouvelle économique peut faire baisser la Bourse",
-               note="Le verdict dépend du régime : quand la peur dominante est l'inflation (2022), le canal des taux\\n"
-                    "l'emporte \\u2014 la bonne nouvelle devient mauvaise. Quand la peur dominante est la récession,\\n"
+               note="L'effet dépend du régime : quand la peur dominante est l'inflation (2022), le canal des taux\\n"
+                    "l'emporte et la bonne nouvelle devient mauvaise. Quand la peur dominante est la récession,\\n"
                     "le canal des bénéfices reprend le dessus."),
     "en": dict(title="One news, two opposite channels",
                sub="Why good economic news can send the stock market down",
-               note="The verdict depends on the regime: when the dominant fear is inflation (2022), the rate channel\\n"
-                    "wins \\u2014 the good news becomes bad. When the dominant fear is recession, the profit channel\\n"
+               note="The effect depends on the regime: when the dominant fear is inflation (2022), the rate channel\\n"
+                    "wins and the good news becomes bad. When the dominant fear is recession, the profit channel\\n"
                     "takes over again."),
 }
 
@@ -618,11 +618,11 @@ DATA_8 = '''def outside_cards(lang: str) -> list[tuple[str, str, list[list[str]]
 FIG_8 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Le monde extérieur : un cadran, deux aiguilles", sub="Aucune économie n'est une île",
-               note="Détenir des actions américaines, c'est empiler deux paris \\u2014 les entreprises et le dollar ;\\n"
+    "fr": dict(title="Le monde extérieur : le change et le pétrole", sub="Aucune économie n'est isolée",
+               note="Détenir des actions américaines, c'est faire deux paris, sur les entreprises et le dollar ;\\n"
                     "et les grands chocs pétroliers cumulent les deux maux, comme en 1973 ou en 2022."),
-    "en": dict(title="The outside world: one dial, two needles", sub="No economy is an island",
-               note="Holding U.S. stocks is stacking two bets \\u2014 the companies and the dollar; and the great oil\\n"
+    "en": dict(title="The outside world: exchange rates and oil", sub="No economy is isolated",
+               note="Holding U.S. stocks means two bets, on the companies and the dollar; and the great oil\\n"
                     "shocks combine both evils, as in 1973 or 2022."),
 }
 
@@ -670,14 +670,14 @@ from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch
 
 LABELS = {
-    "fr": dict(title="Aucun cadran ne se lit seul", sub="La boucle qui relie les variables intérieures ; le change et le pétrole agissent du dehors",
+    "fr": dict(title="Aucune variable ne se lit seule", sub="La boucle qui relie les variables intérieures ; le change et le pétrole agissent du dehors",
                center="un seul mécanisme,\\nsix angles de vue",
                note="« La croissance accélère » n'est ni bon ni mauvais en soi : tout dépend de l'inflation, donc de la\\n"
-                    "banque centrale. Ce sont les combinaisons qui font le climat \\u2014 Goldilocks ou stagflation."),
-    "en": dict(title="No dial is read alone", sub="The loop that ties the domestic variables together; exchange rates and oil act from outside",
+                    "banque centrale. Ce sont les combinaisons qui comptent : Goldilocks ou stagflation."),
+    "en": dict(title="No variable can be read alone", sub="The loop that ties the domestic variables together; exchange rates and oil act from outside",
                center="one mechanism,\\nsix angles of view",
                note="“Growth is accelerating” is neither good nor bad in itself: everything depends on inflation, hence\\n"
-                    "on the central bank. It is the combinations that make the climate \\u2014 Goldilocks or stagflation."),
+                    "on the central bank. It is the combinations that matter: Goldilocks or stagflation."),
 }
 
 def build_figure(nodes: list[tuple[str, str]], lang: str) -> Figure:
@@ -718,22 +718,22 @@ DATA_10 = '''def surprise_panels(lang: str) -> list[dict]:
     Two imaginary reports: structure (consensus, published, color, direction) + localized text."""
     if lang == "fr":
         panels = [
-            dict(title="Rapport A \\u2014 un « bon » chiffre qui déçoit",
+            dict(title="Rapport A : un « bon » chiffre qui déçoit",
                  subtitle="250 000 emplois créés : solide dans l'absolu\\u2026",
                  cons_label="consensus\\n300 k", pub_label="publié\\n250 k",
                  concl="sous les attentes \\u2192 le prix BAISSE"),
-            dict(title="Rapport B \\u2014 un chiffre médiocre qui soulage",
+            dict(title="Rapport B : un chiffre médiocre qui soulage",
                  subtitle="80 000 emplois créés : faible dans l'absolu\\u2026",
                  cons_label="consensus\\n30 k", pub_label="publié\\n80 k",
                  concl="au-dessus des attentes \\u2192 le prix MONTE"),
         ]
     else:
         panels = [
-            dict(title="Report A \\u2014 a “good” number that disappoints",
+            dict(title="Report A: a “good” number that disappoints",
                  subtitle="250,000 jobs created: solid in absolute terms\\u2026",
                  cons_label="consensus\\n300k", pub_label="published\\n250k",
                  concl="below expectations \\u2192 the price FALLS"),
-            dict(title="Report B \\u2014 a mediocre number that relieves",
+            dict(title="Report B: a mediocre number that relieves",
                  subtitle="80,000 jobs created: weak in absolute terms\\u2026",
                  cons_label="consensus\\n30k", pub_label="published\\n80k",
                  concl="above expectations \\u2192 the price RISES"),
@@ -748,11 +748,11 @@ FIG_10 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(title="Ce qui fait bouger les prix : l'écart au consensus, pas le niveau",
-               sub="Deux rapports sur l'emploi imaginaires \\u2014 créations d'emplois mensuelles, en milliers",
+               sub="Deux rapports sur l'emploi imaginaires : créations d'emplois mensuelles, en milliers",
                note="Ici, un marché qui redoute la récession. S'il redoute l'inflation, le sens s'inverse. Dans les deux cas,\\n"
                     "la réaction du jour se joue sur la surprise : ce qui était attendu est déjà dans les prix."),
     "en": dict(title="What moves prices: the gap to consensus, not the level",
-               sub="Two imaginary jobs reports \\u2014 monthly job creation, in thousands",
+               sub="Two imaginary jobs reports: monthly job creation, in thousands",
                note="Here, a market that fears recession. If it fears inflation, the direction flips. Either way,\\n"
                     "the day's reaction turns on the surprise: what was expected is already in prices."),
 }
@@ -810,23 +810,23 @@ DATA_11 = '''def reflex_cards(lang: str) -> list[tuple[str, str, str, list[str]]
     if lang == "fr":
         return [
             ("1", "blue", "La fraction d'abord",
-             ["quel étage la nouvelle", "touche-t-elle \\u2014 le haut,", "le bas, les deux ? quel",
+             ["quelle partie la nouvelle", "touche-t-elle : le haut,", "le bas, les deux ? quel",
               "effet domine aujourd'hui ?"]),
             ("2", "blue", "Surprise \\u2260 niveau",
              ["la surprise fait la séance ;", "le niveau de l'inflation et", "des taux pèse sur les années"]),
-            ("3", "rose", "Jamais un cadran seul",
-             ["six organes d'un même", "corps \\u2014 au centre, la banque", "centrale, dont la réaction",
-              "fait partie du jeu"]),
+            ("3", "rose", "Jamais un chiffre seul",
+             ["six variables liées ;", "au centre, la banque", "centrale, dont la réaction",
+              "compte aussi"]),
         ]
     return [
         ("1", "blue", "The fraction first",
-         ["which floor does the news", "touch \\u2014 the top, the bottom,", "both? which effect",
+         ["which part does the news", "touch: the top, the bottom,", "both? which effect",
           "dominates today?"]),
         ("2", "blue", "Surprise \\u2260 level",
          ["the surprise makes the", "session; the level of inflation", "and rates weighs on the years"]),
-        ("3", "rose", "Never one dial alone",
-         ["six organs of one body \\u2014", "at the center, the central", "bank, whose reaction is",
-          "part of the game"]),
+        ("3", "rose", "Never one number alone",
+         ["six linked variables;", "at the center, the central", "bank, whose reaction",
+          "matters too"]),
     ]'''
 
 FIG_11 = '''from matplotlib.figure import Figure
@@ -835,7 +835,7 @@ LABELS = {
     "fr": dict(title="Trois réflexes à emporter", sub="Ils serviront à chaque chapitre du parcours",
                note="Un chiffre identique peut être bon une année et mauvais la suivante :\\n"
                     "ce n'est pas le chiffre qui a changé, c'est le régime."),
-    "en": dict(title="Three reflexes to carry away", sub="They will serve in every chapter of the journey",
+    "en": dict(title="Three reflexes to carry away", sub="They will serve in every chapter of the course",
                note="An identical number can be good one year and bad the next:\\n"
                     "it is not the number that changed, it is the regime."),
 }
@@ -873,30 +873,30 @@ FIGURES = [
          fig_fr="« Les bonnes nouvelles sont de mauvaises nouvelles »",
          fig_en="« Good news is bad news »", live=False, data=DATA_1, fig=FIG_1),
     dict(name="fig02-tableau-bord-macro",
-         fig_fr="Six cadrans qui commandent le prix de vos actifs",
-         fig_en="Six dials that command the price of your assets", live=False, data=DATA_2, fig=FIG_2),
+         fig_fr="Six variables qui font le prix de vos actifs",
+         fig_en="Six variables that set the price of your assets", live=False, data=DATA_2, fig=FIG_2),
     dict(name="fig03-croissance-benefices",
          fig_fr="La croissance nourrit les bénéfices",
          fig_en="Growth feeds profits", live=True, data=DATA_3, fig=FIG_3),
     dict(name="fig04-inflation-double-visage",
-         fig_fr="L'inflation, à double visage",
-         fig_en="Inflation, a double face", live=False, data=DATA_4, fig=FIG_4),
+         fig_fr="L'inflation : deux effets",
+         fig_en="Inflation: two effects", live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-gravite-des-taux",
-         fig_fr="La gravité des taux",
-         fig_en="The gravity of rates", live=False, data=DATA_5, fig=FIG_5),
+         fig_fr="L'effet des taux",
+         fig_en="The effect of rates", live=False, data=DATA_5, fig=FIG_5),
     dict(name="fig06-inflation-taux-fed",
-         fig_fr="Un exemple réel : l'inflation s'envole, la Fed la poursuit",
-         fig_en="A real example: inflation soars, the Fed gives chase",
+         fig_fr="Un exemple réel : l'inflation monte, la Fed suit",
+         fig_en="A real example: inflation rises, the Fed follows",
          live=True, data=DATA_6, fig=FIG_6),
     dict(name="fig07-nouvelle-deux-canaux",
          fig_fr="Une même nouvelle, deux canaux opposés",
          fig_en="One news, two opposite channels", live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-change-petrole",
-         fig_fr="Le monde extérieur : un cadran, deux aiguilles",
-         fig_en="The outside world: one dial, two needles", live=False, data=DATA_8, fig=FIG_8),
+         fig_fr="Le monde extérieur : le change et le pétrole",
+         fig_en="The outside world: exchange rates and oil", live=False, data=DATA_8, fig=FIG_8),
     dict(name="fig09-boucle-cadrans",
-         fig_fr="Aucun cadran ne se lit seul",
-         fig_en="No dial is read alone", live=False, data=DATA_9, fig=FIG_9),
+         fig_fr="Aucune variable ne se lit seule",
+         fig_en="No variable can be read alone", live=False, data=DATA_9, fig=FIG_9),
     dict(name="fig10-surprise-niveau",
          fig_fr="Ce qui fait bouger les prix : l'écart au consensus, pas le niveau",
          fig_en="What moves prices: the gap to consensus, not the level",

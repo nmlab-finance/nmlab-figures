@@ -54,8 +54,8 @@ def T(d: dict, lang: str):
     return d[lang]'''
 
 SPEC = [
- ("c25_01", "25", "fig01-saut-m1", "Le mois où M1 a triplé — par simple reclassement",
-  "The day M1 tripled — by mere reclassification", True),
+ ("c25_01", "25", "fig01-saut-m1", "Le mois où M1 a triplé par simple reclassement",
+  "The month M1 tripled by mere reclassification", True),
  ("c25_02", "25", "fig02-poupees-russes", "Les poupées russes de la monnaie",
   "The nesting dolls of money", False),
  ("c25_03", "25", "fig03-anatomie-m2", "L'anatomie de M2",
@@ -66,22 +66,22 @@ SPEC = [
   "The borders move", False),
  ("c25_06", "25", "fig06-dedans-dehors", "Où s'arrête la monnaie",
   "Where money stops", False),
- ("c25_07", "25", "fig07-agregats-respirent", "Les agrégats respirent",
-  "The aggregates breathe", True),
+ ("c25_07", "25", "fig07-agregats-respirent", "La croissance des agrégats varie fortement",
+  "The growth of the aggregates varies widely", True),
  ("c26_01", "26", "fig01-equation-mvpq", "L'équation des échanges, décomposée",
   "The equation of exchange, unpacked", False),
  ("c26_02", "26", "fig02-identite", "L'identité qui ne peut pas être fausse",
   "The identity that cannot be false", False),
- ("c26_03", "26", "fig03-trois-verrous", "Les trois verrous",
-  "The three locks", False),
+ ("c26_03", "26", "fig03-trois-verrous", "Trois hypothèses font la théorie",
+  "Three assumptions make the theory", False),
  ("c26_04", "26", "fig04-monnaie-prix-long-terme", "Monnaie et prix sur le long terme",
   "Money and prices over the long run", True),
- ("c26_05", "26", "fig05-vitesse-m2", "Le maillon faible : la vitesse",
-  "The weak link: velocity", True),
- ("c26_06", "26", "fig06-monetarisme", "Le monétarisme et sa défaite",
-  "Monetarism and its defeat", False),
- ("c26_07", "26", "fig07-money-inflation-2020", "Quand l'équation reparle",
-  "When the equation speaks again", True),
+ ("c26_05", "26", "fig05-vitesse-m2", "La vitesse n\'est pas stable",
+  "Velocity is not stable", True),
+ ("c26_06", "26", "fig06-monetarisme", "Le monétarisme : inflation vaincue, outil abandonné",
+  "Monetarism: inflation beaten, tool abandoned", False),
+ ("c26_07", "26", "fig07-money-inflation-2020", "Quand la monnaie passe dans les prix",
+  "When money passes into prices", True),
 ]
 
 

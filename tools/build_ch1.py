@@ -53,7 +53,7 @@ LABELS = {
         release="publication",
         xticklabels=["−30 s", "0", "+30 s", "+60 s"],
         note="Scène stylisée (données simulées) : le sens et l'ampleur des mouvements dépendent\\n"
-             "de l'écart entre le chiffre et le consensus — le monde concret, lui, n'a pas bougé."),
+             "de l'écart entre le chiffre et le consensus. Le monde concret, lui, n'a pas bougé."),
     "en": dict(
         title="One number lands, everything reprices",
         sub="Usually the first Friday of the month, 8:30 a.m. in New York: the U.S. jobs report",
@@ -62,7 +62,7 @@ LABELS = {
         release="release",
         xticklabels=["−30 s", "0", "+30 s", "+60 s"],
         note="Stylized scene (simulated data): the direction and size of the moves depend on the gap\\n"
-             "between the number and the consensus — the real world has not moved."),
+             "between the number and the consensus. The real world has not moved."),
 }
 
 def pct(decimals: int, lang: str) -> FuncFormatter:
@@ -143,12 +143,12 @@ LABELS = {
         title="Deux mondes, deux vitesses",
         sub="On les confond souvent ; tout ce parcours vit de leur différence",
         note="L'objet de l'échange, sur un marché, est l'avenir : le prix se rejoue donc à chaque\\n"
-             "nouvelle — là où l'économie marche, les marchés courent."),
+             "nouvelle. L'économie marche, les marchés courent."),
     "en": dict(
         title="Two worlds, two speeds",
-        sub="We often confuse them; this whole journey turns on their difference",
+        sub="We often confuse them; this learning path turns on their difference",
         note="What is traded on a market is the future: the price is reset with every piece of\\n"
-             "news — where the economy walks, markets run."),
+             "news. The economy walks, markets run."),
 }
 
 def build_figure(content: dict, lang: str) -> Figure:
@@ -197,19 +197,19 @@ DATA_3 = '''def junction(lang: str) -> dict:
     if lang == "fr":
         return dict(
             left_title="Macroéconomie pure",
-            left="croissance, inflation,\\nchômage — sans se demander\\nce qu'en font les marchés",
+            left="croissance, inflation,\\nchômage, sans se demander\\nce qu'en font les marchés",
             mid_title="Macroéconomie\\nfinancière", mid_tag="le trait d'union",
             mid="une question en tête :\\nqu'est-ce que cela change\\nau prix des actifs ?",
             right_title="Analyse d'entreprise",
-            right="un bilan, une société,\\nune valorisation — sans\\nle décor commun des titres",
+            right="un bilan, une société,\\nune valorisation, sans\\nle décor commun des titres",
             decor="le décor commun : croissance · inflation · taux · liquidité · appétit pour le risque")
     return dict(
         left_title="Pure macroeconomics",
-        left="growth, inflation,\\nunemployment — never asking\\nwhat markets make of it",
-        mid_title="Financial\\nmacroeconomics", mid_tag="the bridge",
+        left="growth, inflation,\\nunemployment, never asking\\nwhat markets make of it",
+        mid_title="Financial\\nmacroeconomics", mid_tag="the link",
         mid="one standing question:\\nwhat does this change\\nfor asset prices?",
         right_title="Corporate analysis",
-        right="one balance sheet, one firm,\\none valuation — without\\nthe backdrop shared by all",
+        right="one balance sheet, one firm,\\none valuation, without\\nthe backdrop shared by all",
         decor="the shared backdrop: growth · inflation · rates · liquidity · risk appetite")'''
 
 FIG_3 = '''from matplotlib.figure import Figure
@@ -219,12 +219,12 @@ LABELS = {
         title="Une discipline de jonction",
         sub="Deux angles morts : la macro qui ignore les marchés, la finance qui ignore la macro",
         note="Son objet n'est pas tel titre, mais le décor dans lequel tous les titres sont\\n"
-             "valorisés à la fois — et ce trait d'union se parcourt dans les deux sens."),
+             "valorisés à la fois. Et ce lien joue dans les deux sens."),
     "en": dict(
         title="A bridging discipline",
         sub="Two blind spots: macro that ignores markets, finance that ignores macro",
         note="Its object is not any one security, but the backdrop in which all securities are\\n"
-             "valued at once — and the bridge is crossed in both directions."),
+             "valued at once. And the link works in both directions."),
 }
 
 def build_figure(content: dict, lang: str) -> Figure:
@@ -297,11 +297,11 @@ FIG_4 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Le prix d'un actif est une fraction",
-        sub="Deux leviers seulement — et l'économie agit sur les deux à la fois",
-        note="Une même nouvelle peut pousser les deux étages à la fois : le résultat dépend du levier qui l'emporte."),
+        sub="Deux leviers seulement, et l'économie agit sur les deux à la fois",
+        note="Une même nouvelle peut pousser le haut et le bas à la fois : le résultat dépend du levier qui l'emporte."),
     "en": dict(
         title="An asset's price is a fraction",
-        sub="Two levers only — and the economy acts on both at once",
+        sub="Two levers only, and the economy acts on both at once",
         note="The same news can push both levels at once: the result depends on which lever wins."),
 }
 
@@ -451,13 +451,13 @@ LABELS = {
         title="Le miroir agit sur ce qu'il reflète",
         sub="Les prix d'actifs n'enregistrent pas seulement l'économie : ils la modifient en retour",
         note="En régime conventionnel, la banque centrale agit surtout sur les taux à très court terme :\\n"
-             "le reste — taux longs, crédit, Bourse, change — passe pour l'essentiel par les marchés. Un taux immobilier\\n"
+             "le reste (taux longs, crédit, Bourse, change) passe pour l'essentiel par les marchés. Un taux immobilier\\n"
              "dépend aussi du coût de financement et de la marge de la banque, du risque de l'emprunteur et de la réglementation."),
     "en": dict(
         title="The mirror acts on what it reflects",
         sub="Asset prices do not just record the economy: they act back on it",
         note="Under a conventional regime, the central bank acts mainly on very short-term rates:\\n"
-             "the rest — long rates, credit, the stock market, currencies — mostly passes through the markets. A mortgage rate\\n"
+             "the rest (long rates, credit, the stock market, currencies) mostly passes through the markets. A mortgage rate\\n"
              "also depends on the bank's funding cost and margin, the borrower's risk and regulation."),
 }
 
@@ -513,7 +513,7 @@ DATA_9 = '''def compass(lang: str) -> tuple[dict, dict]:
     The two columns: what the discipline allows / forbids hoping for, localized."""
     if lang == "fr":
         left = dict(title="Elle permet", items=[
-            "savoir dans quel régime on investit —\\ninflation, taux, cycle",
+            "savoir dans quel régime on investit :\\ninflation, taux, cycle",
             "distinguer, dans une nouvelle, l'attendu\\nde la vraie surprise",
             "garder son sang-froid dans la panique\\ncomme dans l'euphorie",
             "voir quels risques un portefeuille\\nporte déjà"])
@@ -521,10 +521,10 @@ DATA_9 = '''def compass(lang: str) -> tuple[dict, dict]:
             "prédire le prochain mouvement\\ndes marchés",
             "exploiter une régularité connue de tous :\\nelle est déjà dans les prix",
             "un market timing gagnant\\nde façon répétée",
-            "une régularité toujours vraie —\\n2022 a affaibli la diversification habituelle"])
+            "une régularité toujours vraie :\\n2022 a affaibli la diversification habituelle"])
         return left, right
     left = dict(title="What it can do", items=[
-        "knowing which regime you are\\ninvesting in — inflation, rates, cycle",
+        "knowing which regime you are\\ninvesting in: inflation, rates, cycle",
         "telling the expected from the real\\nsurprise in a piece of news",
         "keeping your nerve in panic\\nand in euphoria",
         "seeing which risks a portfolio\\nalready carries"])
@@ -532,20 +532,20 @@ DATA_9 = '''def compass(lang: str) -> tuple[dict, dict]:
         "predicting the next market\\nmove",
         "exploiting a regularity everyone knows:\\nit is already in the price",
         "market timing that wins\\nconsistently",
-        "a regularity that would always hold —\\n2022 weakened the usual diversification"])
+        "a regularity that would always hold:\\n2022 weakened the usual diversification"])
     return left, right'''
 
 FIG_9 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Boussole, pas boule de cristal",
-        sub="Ce que la macroéconomie financière permet — et ce qu'elle interdit d'espérer",
+        title="Comprendre n\'est pas prédire",
+        sub="Ce que la macroéconomie financière permet, et ce qu'elle interdit d'espérer",
         note="Deux mécanismes distincts : l'arbitrage tend à réduire l'avantage d'une régularité dès qu'elle est exploitée ;\\n"
              "la réflexivité, elle, fait que les attentes modifient la réalité qu'elles cherchent à prévoir."),
     "en": dict(
-        title="A compass, not a crystal ball",
-        sub="What financial macroeconomics can do — and what it cannot promise",
+        title="Understanding is not predicting",
+        sub="What financial macroeconomics can do, and what it cannot promise",
         note="Two distinct mechanisms: arbitrage tends to erode a regularity's edge as soon as it is exploited;\\n"
              "reflexivity arises when expectations change the very reality they try to predict."),
 }
@@ -689,8 +689,8 @@ FIGURES = [
          fig_en="The mirror acts on what it reflects",
          live=False, data=DATA_8, fig=FIG_8),
     dict(name="fig09-boussole",
-         fig_fr="Boussole, pas boule de cristal",
-         fig_en="A compass, not a crystal ball",
+         fig_fr="Comprendre n\'est pas prédire",
+         fig_en="Understanding is not predicting",
          live=False, data=DATA_9, fig=FIG_9),
     dict(name="fig10-carte-parcours",
          fig_fr="La carte du parcours",

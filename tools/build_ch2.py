@@ -66,7 +66,7 @@ from pandas import Series
 LABELS = {
     "fr": dict(
         title="Quinze ans, deux épargnants",
-        sub="Le même marché, deux comportements — la scène qui ouvre le chapitre (stylisée)",
+        sub="Le même marché, deux comportements : la scène qui ouvre le chapitre (stylisée)",
         ylab="portefeuille, base 100",
         immobile="l'épargnant immobile", active="l'épargnant actif",
         mult_imm="\\u00d7 3,0", mult_act="\\u00d7 1,8",
@@ -75,7 +75,7 @@ LABELS = {
              "rester investi bat en moyenne les allers-retours dictés par les convictions du moment."),
     "en": dict(
         title="Fifteen years, two savers",
-        sub="The same market, two behaviors — the chapter's opening scene (stylized)",
+        sub="The same market, two behaviors: the chapter's opening scene (stylized)",
         ylab="portfolio, base 100",
         immobile="the motionless saver", active="the active saver",
         mult_imm="\\u00d7 3.0", mult_act="\\u00d7 1.8",
@@ -155,13 +155,13 @@ LABELS = {
         sub="Ce qui fait bouger un prix, ce n'est pas qu'un chiffre soit bon ou mauvais dans l'absolu,\\n"
             "mais qu'il batte ou déçoive ce que le marché attendait déjà",
         note="Schéma de principe. Une croissance de 2,5 % est solide dans l'absolu ; mais si le consensus attendait 3,0 %,\\n"
-             "la nouvelle déçoit — la bonne partie était déjà dans les prix, seule la déception restait à intégrer."),
+             "la nouvelle déçoit. La bonne partie était déjà dans les prix, seule la déception restait à intégrer."),
     "en": dict(
         title="Markets pay for surprises, not levels",
         sub="What moves a price is not whether a number is good or bad in absolute terms,\\n"
             "but whether it beats or disappoints what the market already expected",
         note="A stylized diagram. Growth of 2.5% is solid in absolute terms; but if consensus expected 3.0%, the\\n"
-             "news disappoints — the good part was already in prices; only the letdown was left to price in."),
+             "news disappoints. The good part was already in prices; only the letdown was left to price in."),
 }
 
 def build_figure(scene: dict, lang: str) -> Figure:
@@ -259,14 +259,14 @@ FIG_3 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Le climat, pas la météo : les quatre régimes",
-        sub="Croissance qui accélère ou ralentit, inflation qui monte ou reflue — les actifs qui résistent changent",
+        sub="Croissance qui accélère ou ralentit, inflation qui monte ou reflue : les actifs qui résistent changent",
         up="CROISSANCE QUI ACCÉLÈRE \\u25b2", down="\\u25bc CROISSANCE QUI RALENTIT",
         infl_down="INFLATION QUI REFLUE \\u25bc", infl_up="INFLATION QUI MONTE \\u25bc",
         note="Carte stylisée : des tendances historiques, pas des lois. Les actifs cités sont ceux qui résistent le mieux en moyenne dans chaque régime.\\n"
              "* 2022 : les marchés l'ont vécu comme une stagflation, mais l'activité américaine, elle, a progressé sur l'ensemble de l'année."),
     "en": dict(
         title="Climate, not weather: the four regimes",
-        sub="Growth accelerating or slowing, inflation rising or falling — the assets that hold up change",
+        sub="Growth accelerating or slowing, inflation rising or falling: the assets that hold up change",
         up="GROWTH ACCELERATING \\u25b2", down="\\u25bc GROWTH SLOWING",
         infl_down="INFLATION FALLING \\u25bc", infl_up="INFLATION RISING \\u25bc",
         note="Stylized map: historical tendencies, not laws. The assets named are those that best resist, on average, in each regime.\\n"
@@ -348,7 +348,7 @@ LABELS = {
         sub="Le portefeuille 60/40 passe pour prudent parce que, d'ordinaire, les obligations montent\\n"
             "quand les actions chutent. Cette année-là, les deux ont reculé de concert.",
         ylab="Performance sur l'année",
-        head_left="Repli classique \\u2014 le schéma habituel", head_right="2022 \\u2014 ce qui s'est réellement passé",
+        head_left="Repli classique : le schéma habituel", head_right="2022 : ce qui s'est réellement passé",
         cats=["Actions", "Obligations", "60 / 40"],
         cushion="D'ordinaire, les obligations montent\\net amortissent la baisse des actions",
         plunge="Cette fois, ce qui devait\\namortir a plongé aussi",
@@ -359,7 +359,7 @@ LABELS = {
         sub="The 60/40 portfolio counts as prudent because bonds usually rise when stocks fall.\\n"
             "That year, both retreated together.",
         ylab="Return over the year",
-        head_left="Classic sell-off \\u2014 the usual pattern", head_right="2022 \\u2014 what actually happened",
+        head_left="Classic sell-off: the usual pattern", head_right="2022: what actually happened",
         cats=["Stocks", "Bonds", "60 / 40"],
         cushion="Usually, bonds rise and cushion\\nthe fall in stocks",
         plunge="This time, what was meant\\nto cushion plunged too",
@@ -429,12 +429,12 @@ DATA_5 = '''def reading_questions(lang: str) -> list[tuple[str, str]]:
     if lang == "fr":
         return [
             ("Par rapport à quoi l'attendait-on ?", "l'écart au consensus fait le mouvement, pas le niveau"),
-            ("Quel étage de la fraction bouge ?", "profits attendus (le haut) ou taux d'actualisation (le bas) ?"),
+            ("Haut ou bas de la fraction ?", "profits attendus (le haut) ou taux d'actualisation (le bas) ?"),
             ("Que change-t-elle au chemin des taux ?", "la conversation permanente entre marchés et banque centrale"),
         ]
     return [
         ("Relative to what was it expected?", "the gap to consensus makes the move, not the level"),
-        ("Which floor of the fraction moves?", "expected profits (the top) or the discount rate (the bottom)?"),
+        ("Top or bottom of the fraction?", "expected profits (the top) or the discount rate (the bottom)?"),
         ("What does it change about the rate path?", "the permanent conversation between markets and the central bank"),
     ]'''
 
@@ -443,14 +443,14 @@ FIG_5 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Lire une nouvelle, en trois questions",
-        sub="Une grammaire d'interprétation — rien à prédire",
+        sub="Une méthode pour interpréter, rien à prédire",
         note="Le même réflexe transforme le flot des nouvelles en texte lisible : ce qui était attendu,\\n"
-             "ce que cela change aux deux étages de la fraction, et ce que la banque centrale en fera."),
+             "ce qui change en haut et en bas de la fraction, et ce que la banque centrale en fera."),
     "en": dict(
         title="Reading a news release: three questions",
-        sub="A grammar for interpretation — nothing to predict",
+        sub="A method for interpreting, nothing to predict",
         note="The same reflex turns the flow of news into readable text: what was expected,\\n"
-             "what it changes on the two floors of the fraction, and what the central bank will make of it."),
+             "what changes at the top and bottom of the fraction, and what the central bank will do."),
 }
 
 def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
@@ -599,21 +599,21 @@ DATA_7 = '''def efficiency_scene(lang: str) -> dict:
     Localized texts of the « market sets prices, not your portfolio » diagram."""
     if lang == "fr":
         return dict(
-            card_title="Ce que dit l'efficience : le prix du menu est correct au regard du risque",
-            card_lines=["chaque actif est valorisé pour son risque \\u2014 pas de repas gratuit, pas de marché battu",
+            card_title="Ce que dit l'efficience : les prix sont corrects au regard du risque",
+            card_lines=["chaque actif est payé selon son risque : pas de gain sans risque, pas de marché battu",
                         "avec un savoir que tout le monde partage"],
-            mid="\\u2026 mais il ne compose pas votre repas :",
+            mid="\\u2026 mais ils ne choisissent pas votre portefeuille :",
             cards=[["Protection contre", "l'inflation ?"], ["Obligations longues", "ou courtes ?"],
                    ["Actions ou", "liquidités ?"], ["Diversifier entre", "quels régimes ?"]],
-            below="le trentenaire et le retraité font face au même marché efficient \\u2014 et ne doivent pas détenir le même portefeuille")
+            below="le trentenaire et le retraité font face au même marché efficient, et ne doivent pas détenir le même portefeuille")
     return dict(
-        card_title="What efficiency says: the menu is fairly priced",
-        card_lines=["every asset is priced for its risk \\u2014 no free lunch, no beating the market",
+        card_title="What efficiency says: assets are fairly priced",
+        card_lines=["every asset is priced for its risk: no gain without risk, no beating the market",
                     "with knowledge everyone shares"],
-        mid="\\u2026 but it does not compose your meal:",
+        mid="\\u2026 but they do not choose your portfolio:",
         cards=[["Inflation", "protection?"], ["Long bonds", "or short?"],
                ["Equities", "or cash?"], ["Across which", "regimes?"]],
-        below="a thirty-year-old and a retiree face the same efficient market \\u2014 and should not hold the same portfolio")'''
+        below="a thirty-year-old and a retiree face the same efficient market, and should not hold the same portfolio")'''
 
 FIG_7 = '''from matplotlib.figure import Figure
 
@@ -690,12 +690,12 @@ LABELS = {
         title="Se préparer plutôt que prévoir",
         sub="Cartographier les mondes plausibles au lieu de parier sur un seul",
         note="La bonne question n'est plus \\u00ab que va-t-il se passer ? \\u00bb mais \\u00ab si le régime X survient,\\n"
-             "suis-je ruiné ou seulement mal à l'aise ? \\u00bb \\u2014 un raisonnement par scénarios."),
+             "suis-je ruiné ou seulement mal à l'aise ? \\u00bb. C'est un raisonnement par scénarios."),
     "en": dict(
         title="Prepare rather than predict",
         sub="Map the plausible worlds instead of betting on a single one",
         note="The right question is no longer \\u201cwhat will happen?\\u201d but \\u201cif regime X arrives,\\n"
-             "am I ruined or merely uncomfortable?\\u201d \\u2014 scenario thinking."),
+             "am I ruined or merely uncomfortable?\\u201d This is scenario thinking."),
 }
 
 def build_figure(scene: dict, lang: str) -> Figure:
