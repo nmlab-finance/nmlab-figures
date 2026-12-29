@@ -486,7 +486,7 @@ DATA_6 = '''def behavior_gap(lang: str) -> dict:
     common = dict(placement=8.2, investor=7.0)
     if lang == "fr":
         common.update(
-            left_title="Acheter haut, vendre bas", right_title="Ce que cela coûte, au fil des ans",
+            left_title="Acheter haut, vendre bas", right_title="L'écart mesuré, au fil des ans",
             trend="le placement monte sur le long terme", time="le temps  \\u2192",
             buy="on achète\\n(euphorie)", sell="on vend\\n(panique)",
             r_place="+8,2 % / an", r_invest="+7,0 % / an",
@@ -494,7 +494,7 @@ DATA_6 = '''def behavior_gap(lang: str) -> dict:
             gap="behavior gap", gap_val="\\u22121,2 point / an")
     else:
         common.update(
-            left_title="Buying high, selling low", right_title="What it costs, over the years",
+            left_title="Buying high, selling low", right_title="The measured gap, over the years",
             trend="the investment rises over the long run", time="time  \\u2192",
             buy="you buy\\n(euphoria)", sell="you sell\\n(panic)",
             r_place="+8.2% / yr", r_invest="+7.0% / yr",
@@ -512,13 +512,13 @@ LABELS = {
         sub="Acheter dans l'euphorie, vendre dans la panique : le \\u00ab behavior gap \\u00bb fait gagner\\n"
             "à l'investisseur moins que le placement qu'il détient pourtant",
         note="À gauche, le mécanisme (schéma). À droite, l'écart mesuré par Morningstar (\\u00ab Mind the Gap \\u00bb 2025) sur les dix ans clos fin 2024 :\\n"
-             "7,0 % par an pour l'investisseur contre 8,2 % pour ses fonds — un écart que creusent notamment les entrées et sorties à contretemps."),
+             "7,0 % par an pour l'investisseur contre 8,2 % pour ses fonds ; le mauvais timing n'en expliquerait que 0,10 (étude de 2026)."),
     "en": dict(
         title="The investor's worst enemy is himself",
         sub="Buying in euphoria, selling in panic: the \\u201cbehavior gap\\u201d leaves the investor\\n"
             "earning less than the very investment he holds",
         note="Left, the mechanism (a diagram). Right, the gap Morningstar measures (\\u201cMind the Gap\\u201d 2025) over the ten years to end-2024:\\n"
-             "7.0% a year pocketed by the investor against 8.2% for the funds he holds — a gap widened notably by ill-timed entries and exits."),
+             "7.0% a year pocketed by the investor against 8.2% for the funds he holds; bad timing may explain only 0.10 of it (2026 study)."),
 }
 
 def build_figure(scene: dict, lang: str) -> Figure:
