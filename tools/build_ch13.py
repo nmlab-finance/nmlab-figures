@@ -27,14 +27,19 @@ PALE = "#c9d4e7"   # barre « contexte » (avant / autres), façon ch20 fig02
 
 DATA_01 = '''from pandas import Series
 
-def load_productivity() -> Series:
+def load_productivity() -> tuple[Series, dict[int, float], int]:
     """Productivité horaire (OPHNFB, entreprises non agricoles) en glissement annuel.
     Labor productivity, year-over-year. pct_change(4) car la série est trimestrielle.
-    U.S. labor productivity, live from FRED; year-over-year since the series is quarterly."""
+    U.S. labor productivity, live from FRED; year-over-year since the series is quarterly.
+    Rend aussi le rythme annuel moyen selon l'année de départ / also the pace by starting year."""
     level = nm.load_fred("OPHNFB")
-    return (level.pct_change(4) * 100).loc["2010":]
+    years = level.groupby(level.index.year).agg(["mean", "count"])
+    annual = years.loc[years["count"] == 4, "mean"]           # années complètes / full years
+    last = int(annual.index[-1])
+    pace = {y: ((annual[last] / annual[y]) ** (1 / (last - y)) - 1) * 100 for y in (2019, 2021, 2022)}
+    return (level.pct_change(4) * 100).loc["2010":], pace, last
 
-productivity = load_productivity()'''
+productivity, pace, last_year = load_productivity()'''
 
 FIG_01 = '''import matplotlib.dates as mdates
 import pandas as pd
@@ -44,19 +49,23 @@ PALE = "#c9d4e7"   # ligne « moyenne 2011-2019 », teinte pâle
 
 LABELS = {
     "fr": dict(
-        title="La productivité a bel et bien accéléré",
+        title="La productivité repart : tendance ou rebond ?",
         sub="Production par heure travaillée, entreprises non agricoles américaines",
         ylab="productivité horaire, glissement annuel %",
         chatgpt="ChatGPT\\nnov. 2022",
-        note="Le rythme a plus que doublé depuis 2023. Mais l'accélération démarre quand moins de 10 % des grandes\\n"
-             "entreprises prévoyaient d'utiliser l'IA : dater n'est pas attribuer. Source : BLS (OPHNFB)."),
+        pace="Rythme annuel jusqu'en {last},\\nselon l'année de départ :",
+        trough="  (année de recul)",
+        note="Depuis 2023, plus du double du rythme de 2011-2019, mais en repartant du creux de 2022. Et moins de 10 % des\\n"
+             "grandes entreprises prévoyaient alors d'utiliser l'IA : dater n'est pas attribuer. Source : BLS (OPHNFB)."),
     "en": dict(
-        title="Productivity really did accelerate",
+        title="Productivity picks up: trend or rebound?",
         sub="Output per hour worked, U.S. nonfarm business",
         ylab="labor productivity, year over year %",
         chatgpt="ChatGPT\\nNov. 2022",
-        note="The pace more than doubled since 2023. But the acceleration begins when fewer than 10% of large firms\\n"
-             "even planned to use AI: dating is not attributing. Source: BLS (OPHNFB)."),
+        pace="Annual pace up to {last},\\nby starting year:",
+        trough="  (a year of decline)",
+        note="Since 2023, more than double the 2011-2019 pace, but starting from the 2022 trough. And fewer than 10% of large\\n"
+             "firms even planned to use AI by then: dating is not attributing. Source: BLS (OPHNFB)."),
 }
 
 def averages(productivity: Series) -> tuple[float, float]:
@@ -69,7 +78,7 @@ def avg_label(value: float, lang: str, period_fr: str, period_en: str) -> str:
         return f"moyenne {period_fr} : {value:.2f} %".replace(".", ",")
     return f"{period_en} average: {value:.2f}%"
 
-def build_figure(productivity: Series, lang: str) -> Figure:
+def build_figure(productivity: Series, pace: dict[int, float], last_year: int, lang: str) -> Figure:
     """Glissement annuel de la productivité, ses deux moyennes et le repère ChatGPT."""
     text = LABELS[lang]
     avg_pre, avg_post = averages(productivity)
@@ -82,7 +91,7 @@ def build_figure(productivity: Series, lang: str) -> Figure:
     # Repère vertical : sortie de ChatGPT (novembre 2022).
     chatgpt = pd.Timestamp("2022-11-01")
     ax.axvline(chatgpt, color=nm.COLORS["rose"], linestyle=(0, (1, 3)), linewidth=2.4)
-    ax.text(pd.Timestamp("2022-06-01"), -2.55, text["chatgpt"], ha="right", va="center",
+    ax.text(pd.Timestamp("2022-08-01"), -3.05, text["chatgpt"], ha="right", va="center",
             fontsize=21, color=nm.COLORS["rose"], linespacing=1.4)
 
     # Moyenne 2011-2019 (pâle) et moyenne depuis 2023 (ambre).
@@ -90,7 +99,7 @@ def build_figure(productivity: Series, lang: str) -> Figure:
             color=PALE, linestyle=(0, (6, 4)), linewidth=3.2)
     ax.plot([pd.Timestamp("2023-01-01"), productivity.index[-1]], [avg_post, avg_post],
             color=nm.COLORS["amber"], linestyle=(0, (6, 4)), linewidth=3.4)
-    ax.text(pd.Timestamp("2015-06-01"), 1.45,
+    ax.text(pd.Timestamp("2014-09-01"), 2.35,
             avg_label(avg_pre, lang, "2011-2019", "2011-2019"),
             ha="center", va="bottom", fontsize=22, fontweight="bold", color=PALE)
     if lang == "fr":
@@ -99,6 +108,14 @@ def build_figure(productivity: Series, lang: str) -> Figure:
         post_lines = f"average\\nsince 2023:\\n{avg_post:.2f}%"
     ax.text(pd.Timestamp("2024-08-01"), 4.75, post_lines, ha="center", va="center",
             fontsize=23, fontweight="bold", color=nm.COLORS["amber"], linespacing=1.55)
+
+    # Le même rythme, trois points de départ / one pace, three starting points.
+    rows = [text["pace"].format(last=last_year)]
+    for start, value in pace.items():
+        number = f"{value:.2f} %".replace(".", ",") if lang == "fr" else f"{value:.2f}%"
+        rows.append(f"{start} :  {number}" + (text["trough"] if start == 2022 else ""))
+    ax.text(pd.Timestamp("2010-09-01"), -3.75, "\\n".join(rows), ha="left", va="bottom",
+            fontsize=20, color=nm.COLORS["text"], linespacing=1.5)
 
     ax.set_ylim(-4, 6.2)
     ax.set_yticks(range(-4, 7, 2))
@@ -110,7 +127,7 @@ def build_figure(productivity: Series, lang: str) -> Figure:
     nm.footer(fig, text["note"])
     return fig
 
-build_figure(productivity, LANG)'''
+build_figure(productivity, pace, last_year, LANG)'''
 
 
 # ── Figure 02 — le chiffre qui affole, remis à l'échelle (embarqué, log) ──────
@@ -475,7 +492,7 @@ build_figure(outstanding, spreads, LANG)'''
 
 FIGURES = [
     dict(name="fig01-productivite-acceleration",
-         fig_fr="La productivité a bel et bien accéléré", fig_en="Productivity really did accelerate",
+         fig_fr="La productivité repart : tendance ou rebond ?", fig_en="Productivity picks up: trend or rebound?",
          live=True, data=DATA_01, fig=FIG_01),
     dict(name="fig02-attribue-vs-reel",
          fig_fr="Le chiffre qui affole, remis à l'échelle", fig_en="The alarming figure, put back to scale",
