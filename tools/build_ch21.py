@@ -298,12 +298,12 @@ LABELS = {
         title="Quatre objets, un même euro — pas le même statut",
         sub="Billet, dépôt, carte et réserves diffèrent par leur émetteur, leur nature et leur statut juridique.",
         note="Tous sont libellés en euros, mais l'émetteur, la nature de la créance et le statut légal\\n"
-             "diffèrent — d'où l'importance de distinguer monnaie et moyen de paiement."),
+             "diffèrent — d'où l'importance de distinguer monnaie et instrument de paiement."),
     "en": dict(
         title="Four objects, one euro — not the same status",
         sub="A banknote, deposit, card and reserves differ by their issuer, their nature and their legal status.",
         note="All are denominated in euros, but the issuer, the nature of the claim and the legal status\\n"
-             "differ — hence the importance of distinguishing money from means of payment."),
+             "differ — hence the importance of distinguishing money from payment instruments."),
 }
 
 def build_figure(table: tuple, lang: str) -> Figure:
