@@ -471,21 +471,21 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="La dette ne se rembourse pas toujours : parfois, elle fond",
+        title="La dette de guerre : en partie remboursée, en partie érodée",
         sub="Dette fédérale américaine en % du PIB — un ratio nominal sur un PIB nominal",
         ylab="dette fédérale brute, % du PIB",
         ann_1946="1946 : 119 %", ann_1974="1974 : 31 %", ann_2025="2025 : 121 %",
-        mid="divisée par près de quatre en trente\\nans, avec peu d'excédents :\\nle PIB nominal courait plus vite",
+        mid="divisée par près de quatre en trente\\nans : excédents avant intérêts,\\ntaux plafonnés, inflation",
         note="Le numérateur (la dette) est figé en dollars d'époque ; le dénominateur (PIB nominal) gonfle\\n"
-             "avec les volumes ET les prix. L'inflation rembourse en silence. Source : OMB via FRED."),
+             "avec les volumes ET les prix. La croissance seule n'aurait pas suffi (Acalin et Ball, 2026). Source : OMB via FRED."),
     "en": dict(
-        title="Debt is not always repaid: sometimes it melts",
+        title="The war debt: partly repaid, partly eroded",
         sub="U.S. federal debt as % of GDP — a nominal ratio over a nominal GDP",
         ylab="gross federal debt, % of GDP",
         ann_1946="1946: 119%", ann_1974="1974: 31%", ann_2025="2025: 121%",
-        mid="cut nearly fourfold in thirty years,\\nwith few surpluses: nominal\\nGDP was running faster",
+        mid="cut nearly fourfold in thirty years:\\nprimary surpluses, capped\\nrates, inflation",
         note="The numerator (the debt) is frozen in the dollars of its era; the denominator (nominal GDP)\\n"
-             "swells with volumes AND prices. Inflation repays in silence. Source: OMB via FRED."),
+             "swells with volumes AND prices. Growth alone would not have been enough (Acalin and Ball, 2026). Source: OMB via FRED."),
 }
 
 def _at(series: Series, year: int):
@@ -702,8 +702,8 @@ FIGURES = [
          fig_fr="Japon : vingt ans de nominal plat, des volumes en hausse",
          fig_en="Japan: twenty years of flat nominal, rising volumes"),
     dict(name="fig06-dette-nominal", live=True, data=DATA_6, fig=FIG_6,
-         fig_fr="La dette ne se rembourse pas toujours : parfois, elle fond",
-         fig_en="Debt is not always repaid: sometimes it melts"),
+         fig_fr="La dette de guerre : en partie remboursée, en partie érodée",
+         fig_en="The war debt: partly repaid, partly eroded"),
     dict(name="fig07-epargnant-nominal-reel", live=False, data=DATA_7, fig=FIG_7,
          fig_fr="Le relevé affichera 429 € dans les trois cas",
          fig_en="The statement will read €429 in all three cases"),
