@@ -575,10 +575,10 @@ def gdp_vintages() -> dict:
     """Croissance annualisée des T1 et T2 2022 (série BEA A191RL1Q225SBEA), telle que
     lue à chaque date, d'après les millésimes ALFRED. Valeurs en escalier (steps-post).
     Annualized growth of Q1 and Q2 2022 as read at each date, from ALFRED vintages."""
-    t1 = [("2022-07-28", -1.4), ("2022-08-25", -1.5), ("2022-09-29", -1.6),
-          ("2023-09-28", -2.0), ("2024-10-30", -1.0), ("2026-06-30", -1.0)]
+    t1 = [("2022-04-28", -1.4), ("2022-05-26", -1.5), ("2022-06-29", -1.6),
+          ("2023-09-28", -2.0), ("2024-09-26", -1.0), ("2026-06-30", -1.0)]
     t2 = [("2022-07-28", -0.9), ("2022-08-25", -0.6), ("2024-09-26", 0.3),
-          ("2025-06-26", 0.6), ("2026-06-30", 0.6)]
+          ("2025-09-25", 0.6), ("2026-06-30", 0.6)]
     to_series = lambda pts: ([Timestamp(d) for d, _ in pts], [v for _, v in pts])
     return dict(t1=to_series(t1), t2=to_series(t2))
 
@@ -627,7 +627,7 @@ def build_figure(vintages: dict, lang: str) -> Figure:
     ax.scatter(x1, y1, s=90, color=nm.COLORS["blue"], zorder=5)
     ax.step(x2, y2, where="post", color=nm.COLORS["rose"], linewidth=3.0, label=text["leg_t2"], zorder=4)
     ax.scatter(x2, y2, s=90, color=nm.COLORS["rose"], zorder=5)
-    ax.set_xlim(pd.Timestamp("2022-06-01"), pd.Timestamp("2026-07-20"))
+    ax.set_xlim(pd.Timestamp("2022-04-01"), pd.Timestamp("2026-07-20"))
     ax.set_ylim(-2.75, 1.2)
     ax.set_yticks([-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0])
     fmt = (lambda v, _: f"{v:+.1f} %".replace(".", ",").replace("+0,0 %", "0,0 %")) if lang == "fr" \\
