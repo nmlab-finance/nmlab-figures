@@ -475,7 +475,7 @@ LABELS = {
         sub="Dette fédérale américaine en % du PIB — un ratio nominal sur un PIB nominal",
         ylab="dette fédérale brute, % du PIB",
         ann_1946="1946 : 119 %", ann_1974="1974 : 31 %", ann_2025="2025 : 121 %",
-        mid="divisée par près de quatre en trente\\nans, presque sans excédents :\\nle PIB nominal courait plus vite",
+        mid="divisée par près de quatre en trente\\nans, avec peu d'excédents :\\nle PIB nominal courait plus vite",
         note="Le numérateur (la dette) est figé en dollars d'époque ; le dénominateur (PIB nominal) gonfle\\n"
              "avec les volumes ET les prix. L'inflation rembourse en silence. Source : OMB via FRED."),
     "en": dict(
@@ -483,7 +483,7 @@ LABELS = {
         sub="U.S. federal debt as % of GDP — a nominal ratio over a nominal GDP",
         ylab="gross federal debt, % of GDP",
         ann_1946="1946: 119%", ann_1974="1974: 31%", ann_2025="2025: 121%",
-        mid="cut by nearly four in thirty years,\\nwith almost no surpluses: nominal\\nGDP was running faster",
+        mid="cut nearly fourfold in thirty years,\\nwith few surpluses: nominal\\nGDP was running faster",
         note="The numerator (the debt) is frozen in the dollars of its era; the denominator (nominal GDP)\\n"
              "swells with volumes AND prices. Inflation repays in silence. Source: OMB via FRED."),
 }
@@ -518,7 +518,7 @@ def build_figure(debt: Series, lang: str) -> Figure:
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
     d25, v25 = _at(debt, 2025)
     ax.scatter([d25], [v25], s=130, color=nm.COLORS["text"], zorder=5)
-    ax.annotate(text["ann_2025"], xy=(d25, v25), xytext=(-30, 46), textcoords="offset points",
+    ax.annotate(text["ann_2025"], xy=(d25, v25), xytext=(-78, 46), textcoords="offset points",
                 ha="center", va="center", fontsize=24, fontweight="bold", color=nm.COLORS["text"],
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
 

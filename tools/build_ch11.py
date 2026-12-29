@@ -493,7 +493,7 @@ def build_figure(share: Series, lang: str) -> Figure:
             transform=ax.transAxes, fontsize=23, fontweight="bold", color=nm.COLORS["text"], va="top")
     ax.text(0.03, 0.865, text["post"].format(v=num(post.mean(), lang)),
             transform=ax.transAxes, fontsize=23, fontweight="bold", color=nm.COLORS["rose"], va="top")
-    last_x, last_y = share.index[-1], share.iloc[-1]
+    last_x, last_y = share.idxmax(), share.max()          # record, pas dernier point / record, not latest
     ax.annotate(text["record"].format(v=num(last_y, lang, 2)),
                 xy=(last_x, last_y), xytext=(-260, 30), textcoords="offset points",
                 ha="left", va="center", fontsize=25, fontweight="bold", color=nm.COLORS["amber"],

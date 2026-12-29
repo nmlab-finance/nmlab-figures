@@ -30,9 +30,9 @@ DATA_1 = '''def strike_cards(lang: str) -> list[tuple[str, str]]:
         ]
     return [
         ("Frozen accounts",
-         "Deposits stay recorded, but\\naccounts become inaccessible\\nand cheques are no longer\\ncleared."),
-        ("Cheques on reputation",
-         "Shopkeepers and pubs accept\\ncheques from known customers;\\na few are endorsed and\\ncirculate."),
+         "Deposits stay recorded, but\\naccounts become inaccessible\\nand checks are no longer\\ncleared."),
+        ("Checks on reputation",
+         "Shopkeepers and pubs accept\\nchecks from known customers;\\na few are endorsed and\\ncirculate."),
         ("Claims awaiting clearing",
          "Risk accumulates, but exchange\\nsurvives through local trust\\nand an expected future\\nsettlement."),
     ]'''
@@ -50,7 +50,7 @@ LABELS = {
              "architecture de comptes, de promesses et de confiance."),
     "en": dict(
         title="Six and a half months without banks — the economy holds",
-        sub="Ireland, 1970: the four main clearing banks close; cheques circulate on reputation.",
+        sub="Ireland, 1970: the four main clearing banks close; checks circulate on reputation.",
         left_date="May 1, 1970", left_sub="Closure",
         right_date="Nov. 17, 1970", right_sub="Reopening",
         pill="≈ 200 days",

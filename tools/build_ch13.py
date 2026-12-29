@@ -49,14 +49,14 @@ LABELS = {
         ylab="productivité horaire, glissement annuel %",
         chatgpt="ChatGPT\\nnov. 2022",
         note="Le rythme a plus que doublé depuis 2023. Mais l'accélération démarre quand moins de 10 % des grandes\\n"
-             "entreprises envisageaient encore d'utiliser l'IA : dater n'est pas attribuer. Source : BLS (OPHNFB)."),
+             "entreprises prévoyaient d'utiliser l'IA : dater n'est pas attribuer. Source : BLS (OPHNFB)."),
     "en": dict(
         title="Productivity really did accelerate",
         sub="Output per hour worked, U.S. nonfarm business",
         ylab="labor productivity, year over year %",
         chatgpt="ChatGPT\\nNov. 2022",
         note="The pace more than doubled since 2023. But the acceleration begins when fewer than 10% of large firms\\n"
-             "still planned to use AI: dating is not attributing. Source: BLS (OPHNFB)."),
+             "even planned to use AI: dating is not attributing. Source: BLS (OPHNFB)."),
 }
 
 def averages(productivity: Series) -> tuple[float, float]:
@@ -97,7 +97,7 @@ def build_figure(productivity: Series, lang: str) -> Figure:
         post_lines = f"moyenne\\ndepuis 2023 :\\n{avg_post:.2f} %".replace(".", ",")
     else:
         post_lines = f"average\\nsince 2023:\\n{avg_post:.2f}%"
-    ax.text(pd.Timestamp("2024-06-01"), 3.7, post_lines, ha="center", va="center",
+    ax.text(pd.Timestamp("2024-08-01"), 4.75, post_lines, ha="center", va="center",
             fontsize=23, fontweight="bold", color=nm.COLORS["amber"], linespacing=1.55)
 
     ax.set_ylim(-4, 6.2)
@@ -410,7 +410,7 @@ LABELS = {{
         share="part du crédit privé : < 1 %  →  ~8 %",
         same="quasi identiques",
         note="De presque rien à plus de 200 milliards en onze ans, à des marges quasi identiques au reste : pour la BRI,\\n"
-             "les prêteurs sous-estiment peut-être le risque, ou les Bourses les profits à venir. Source : BRI (janv. 2026)."),
+             "les prêteurs sous-estiment peut-être le risque, ou les Bourses surestiment les profits à venir. Source : BRI (janv. 2026)."),
     "en": dict(
         title="Private credit rushes into AI — at the same price as everything else",
         sub="Outstanding private loans to AI firms, and the risk spread demanded",
