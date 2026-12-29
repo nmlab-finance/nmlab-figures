@@ -54,8 +54,8 @@ def T(d: dict, lang: str):
     return d[lang]'''
 
 SPEC = [
- ("c25_01", "25", "fig01-saut-m1", "Le mois où M1 a triplé — sans un dollar de plus",
-  "The day M1 tripled — without a single new dollar", True),
+ ("c25_01", "25", "fig01-saut-m1", "Le mois où M1 a triplé — par simple reclassement",
+  "The day M1 tripled — by mere reclassification", True),
  ("c25_02", "25", "fig02-poupees-russes", "Les poupées russes de la monnaie",
   "The nesting dolls of money", False),
  ("c25_03", "25", "fig03-anatomie-m2", "L'anatomie de M2",
