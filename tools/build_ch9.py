@@ -139,7 +139,7 @@ LABELS = {
 }
 
 def build_figure(chain: dict, lang: str) -> Figure:
-    """Schéma : trois étages reliés par des flèches, leurs valeurs ajoutées, deux bandeaux."""
+    """Schéma : trois étapes reliées par des flèches, leurs valeurs ajoutées, deux bandeaux."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1064)
     ax = nm.blank_axes(fig)
@@ -147,7 +147,7 @@ def build_figure(chain: dict, lang: str) -> Figure:
     card_w, gap, x0 = 430, 126, 102
     centers = [x0 + i * (card_w + gap) + card_w / 2 for i in range(3)]
 
-    # Étages (cartes bleues) et flèches de liaison
+    # Étapes (cartes bleues) et flèches de liaison
     top_top, top_bot = 760, 513
     for cx, label in zip(centers, chain["stages"]):
         nm.card(ax, cx - card_w / 2, top_bot, card_w, top_top - top_bot,

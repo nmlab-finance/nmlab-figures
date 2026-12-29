@@ -73,7 +73,7 @@ def pct(decimals: int, lang: str) -> FuncFormatter:
     return FuncFormatter(fmt)
 
 def build_figure(series: list[tuple], lang: str) -> Figure:
-    """Trois panneaux : contrats à terme, rendement à 10 ans, dollar — autour de t=0."""
+    """Trois panneaux : contrats à terme, rendement à 10 ans, dollar, autour de t=0."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1026)
     specs = [
@@ -112,8 +112,8 @@ build_figure([futures, yields, dollar], LANG)'''
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_2 = '''def two_worlds(lang: str) -> dict:
-    """Les deux cartes (économie réelle / marchés) et les textes du pont, localisés.
-    The two cards (real economy / markets) and the bridge texts, localized."""
+    """Les deux cartes (économie réelle / marchés) et les textes du lien, localisés.
+    The two cards (real economy / markets) and the link texts, localized."""
     if lang == "fr":
         return dict(
             left_title="L'économie réelle",
@@ -152,7 +152,7 @@ LABELS = {
 }
 
 def build_figure(content: dict, lang: str) -> Figure:
-    """Deux cartes face à face (bleue / rose), un pont central à deux flèches."""
+    """Deux cartes face à face (bleue / rose), un lien central à deux flèches."""
     text = LABELS[lang]
     fig = nm.figure(height_px=988)
     ax = nm.blank_axes(fig)

@@ -21,7 +21,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(TOOLS, "..", "nmlab-figures")
 RAW = "https://raw.githubusercontent.com/nmlab-finance/nmlab-figures/main/nmlab_style.py"
 
-SETUP = f'''LANG = "fr"   # "fr" ou "en" — langue des libellés / label language
+SETUP = f'''LANG = "fr"   # "fr" ou "en" : langue des libellés / label language
 
 # Récupère puis active le style partagé NMLab (thème sombre + police Inter).
 # Fetch and activate the shared NMLab style (dark theme + Inter font).

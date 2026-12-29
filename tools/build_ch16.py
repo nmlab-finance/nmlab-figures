@@ -102,7 +102,7 @@ build_figure(saving, LANG)'''
 
 DATA_2 = '''def saving_by_bracket() -> list[float]:
     """Taux d'épargne par tranche de patrimoine aux États-Unis (1983-2019), en % du revenu
-    disponible — d'après Mian, Straub & Sufi (2025) : top 1 %, 9 % suivants, 51e-90e, moitié du bas.
+    disponible, d'après Mian, Straub & Sufi (2025) : top 1 %, 9 % suivants, 51e-90e, moitié du bas.
     U.S. saving rate by wealth bracket (share of disposable income)."""
     return [42, 20, 12, 0.5]
 
@@ -159,7 +159,7 @@ build_figure(rates, LANG)'''
 
 DATA_3 = '''def neutral_rate_fall() -> list[float]:
     """Baisse du taux d'intérêt neutre sur une génération, en points de base : taux neutre
-    observé vs composante « secteur privé » seule — d'après Rachel & Summers (2019).
+    observé vs composante « secteur privé » seule, d'après Rachel & Summers (2019).
     Fall of the neutral rate over a generation, in basis points."""
     return [300, 700]
 

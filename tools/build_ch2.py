@@ -33,7 +33,7 @@ def load_paths() -> tuple[Series, Series]:
     """Deux trajectoires de portefeuille simulées sur quinze ans (base 100), 2010-2025.
     L'épargnant immobile reste investi ; l'actif vend en juin 2020, après le krach (pic
     du 19 février 2020, creux du 23 mars), et revient après le rebond : il verrouille son
-    retard. Données simulées à graine fixe — illustration stylisée dans l'esprit des
+    retard. Données simulées à graine fixe, illustration stylisée dans l'esprit des
     études SPIVA et Mind the Gap.
     Two simulated fifteen-year portfolio paths (base 100). The active saver sells in June
     2020, after the crash (peak 19 February 2020, trough 23 March), and returns after the
@@ -278,7 +278,7 @@ def build_figure(quadrants: list[dict], lang: str) -> Figure:
     text = LABELS[lang]
     fig = nm.figure(height_px=1561)
     ax = nm.blank_axes(fig)
-    # emprise de la grille (px) — élargie : à 1747 px de large, la ligne la plus longue
+    # emprise de la grille (px), élargie : à 1747 px de large, la ligne la plus longue
     # de la carte « Surchauffe » ne laissait plus que ~13 px de marge dans sa carte
     gl, gr, gtop, gbot = 138, 1609, 1180, 238
     cx, cy = (gl + gr) / 2, (gtop + gbot) / 2
@@ -316,7 +316,7 @@ def build_figure(quadrants: list[dict], lang: str) -> Figure:
             fontweight="bold", color=nm.COLORS["muted"], rotation=90)
     ax.text(1693, cy, text["infl_up"], ha="center", va="center", fontsize=21,
             fontweight="bold", color=nm.COLORS["muted"], rotation=-90)
-    # bascule 2021 → 2022 — rentrée dans les cartes : les millésimes chevauchaient le liseré
+    # bascule 2021 → 2022, rentrée dans les cartes : les millésimes chevauchaient le liseré
     ax.annotate("", xy=(1420, cy - 118), xytext=(1420, cy + 118),
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=2.2, linestyle=(0, (1, 2))))
     ax.text(1456, cy + 118, "2021", ha="left", va="center", fontsize=22, fontweight="bold", color=nm.COLORS["rose"])
@@ -482,7 +482,7 @@ DATA_6 = '''def behavior_gap(lang: str) -> dict:
     l'investisseur sur les dix ans clos fin 2024, soit 1,2 point d'écart.
     Texts of the behavior-gap diagram, with the gap measured by Morningstar
     (Mind the Gap, 2025 edition): 8.2% a year for the funds against 7.0% for the
-    investor over the ten years to end-2024 — a 1.2-point gap."""
+    investor over the ten years to end-2024, a 1.2-point gap."""
     common = dict(placement=8.2, investor=7.0)
     if lang == "fr":
         common.update(
@@ -574,7 +574,7 @@ def build_figure(scene: dict, lang: str) -> Figure:
             color=nm.COLORS["muted"], linespacing=1.4)
     ax.text(b2x + bw / 2, 262, scene["invest_lab"], ha="center", va="top", fontsize=21,
             color=nm.COLORS["muted"], linespacing=1.4)
-    # crochet du gap — l'écart réel (1,2 pt) est étroit : cote déportée à droite
+    # crochet du gap, l'écart réel (1,2 pt) est étroit : cote déportée à droite
     gy1, gy2 = base + h1, base + h2
     gx = b2x + bw + 30
     ax.plot([b1x + bw / 2, gx + 16], [gy1, gy1], color=nm.COLORS["rose"], linewidth=1.6, linestyle=(0, (4, 3)))

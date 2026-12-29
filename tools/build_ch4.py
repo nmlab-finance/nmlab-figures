@@ -87,8 +87,8 @@ build_figure(reasoning_chain(LANG), LANG)'''
 # ── Figure 02 — le tableau de bord : la fraction + six cadrans (schéma) ────────
 
 DATA_2 = '''def dashboard_cards(lang: str) -> list[tuple[str, str]]:
-    """Les six cadrans (titre, description) dans l'ordre de lecture, localisés.
-    The six dials (title, description) in reading order, localized."""
+    """Les six variables (titre, description) dans l'ordre de lecture, localisées.
+    The six variables (title, description) in reading order, localized."""
     if lang == "fr":
         return [
             ("Croissance (PIB)", "plus d'activité \\u2192 plus de ventes et de bénéfices"),
@@ -109,7 +109,7 @@ DATA_2 = '''def dashboard_cards(lang: str) -> list[tuple[str, str]]:
 
 FIG_2 = '''from matplotlib.figure import Figure
 
-# Structure identique fr/en : (bordure, étage touché) pour chaque cadran.
+# Structure identique fr/en : (bordure, partie touchée) pour chaque variable.
 STRUCT = [("blue", "haut"), ("blue", "both"), ("rose", "both"),
           ("rose", "bas"), ("rose", "bas"), ("blue", "both")]
 
@@ -183,7 +183,7 @@ DATA_3 = '''from pandas import Series
 
 def load_data() -> tuple[Series, Series, Series]:
     """PIB nominal (GDP) et bénéfices des entreprises après impôts (CP), trimestriels,
-    plus l'indicateur de récession NBER (USREC) — en direct de FRED, depuis 1990.
+    plus l'indicateur de récession NBER (USREC), en direct de FRED, depuis 1990.
     Nominal GDP, after-tax corporate profits and the NBER recession flag, live from FRED."""
     gdp = nm.load_fred("GDP", start="1990")
     profits = nm.load_fred("CP", start="1990")
@@ -589,8 +589,8 @@ build_figure(two_channels(LANG), LANG)'''
 # ── Figure 08 — le monde extérieur : change et pétrole (schéma à deux cartes) ──
 
 DATA_8 = '''def outside_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
-    """Les deux cadrans extérieurs : (titre, couleur, puces), localisés ; chaque puce est
-    une liste de lignes. The two outside dials: (title, color, bullets), localized."""
+    """Les deux variables extérieures : (titre, couleur, puces), localisées ; chaque puce est
+    une liste de lignes. The two outside variables: (title, color, bullets), localized."""
     if lang == "fr":
         return [
             ("Le change", "blue",
@@ -656,8 +656,8 @@ build_figure(outside_cards(LANG), LANG)'''
 # ── Figure 09 — la boucle des six cadrans (schéma circulaire) ─────────────────
 
 DATA_9 = '''def loop_nodes(lang: str) -> list[tuple[str, str]]:
-    """Les six cadrans en boucle, dans le sens horaire depuis le haut : (libellé, couleur).
-    The six dials in a clockwise loop from the top: (label, color), localized."""
+    """Les six variables en boucle, dans le sens horaire depuis le haut : (libellé, couleur).
+    The six variables in a clockwise loop from the top: (label, color), localized."""
     if lang == "fr":
         labels = ["Croissance", "Emploi", "Salaires", "Inflation", "Banque\\ncentrale", "Taux"]
     else:
@@ -681,7 +681,7 @@ LABELS = {
 }
 
 def build_figure(nodes: list[tuple[str, str]], lang: str) -> Figure:
-    """Schéma : six cadrans disposés en ellipse, reliés par des flèches courbes dans le sens horaire."""
+    """Schéma : six variables disposées en ellipse, reliées par des flèches courbes dans le sens horaire."""
     text = LABELS[lang]
     palette = {"blue": nm.COLORS["blue"], "rose": nm.COLORS["rose"]}
     fig = nm.figure(height_px=1178)
@@ -841,7 +841,7 @@ LABELS = {
 }
 
 def build_figure(cards: list, lang: str) -> Figure:
-    """Schéma : trois cartes numérotées (la fraction, surprise vs niveau, jamais un cadran seul)."""
+    """Schéma : trois cartes numérotées (la fraction, surprise vs niveau, jamais un chiffre seul)."""
     text = LABELS[lang]
     palette = {"blue": nm.COLORS["blue"], "rose": nm.COLORS["rose"]}
     fig = nm.figure(height_px=966)

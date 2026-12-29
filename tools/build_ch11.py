@@ -293,7 +293,7 @@ build_figure(components, LANG)'''
 
 DATA_05 = '''def dilution_gap() -> list[float]:
     """Croissance réelle annuelle 1929-2023 : PIB réel (l'économie) vs bénéfice réel
-    par action (l'actionnaire), en % — l'écart est la dilution.
+    par action (l'actionnaire), en %, l'écart est la dilution.
     Real annual growth 1929-2023: real GDP vs real earnings per share (%)."""
     return [3.19, 2.06]
 

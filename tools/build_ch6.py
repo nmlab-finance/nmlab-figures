@@ -491,8 +491,8 @@ DATA_6 = '''def releases() -> list[tuple[float, float, str]]:
         (13, 0.95, "blue"),    # IPC
         (16, 2.00, "blue"),    # ventes au détail
         (11, 2.62, "blue"),    # rapport emploi
-        (30, 3.02, "blue"),    # PIB — 1re estimation
-        (90, 2.00, "blue"),    # PIB — 3e estimation
+        (30, 3.02, "blue"),    # PIB, 1re estimation
+        (90, 2.00, "blue"),    # PIB, 3e estimation
     ]
 
 points = releases()'''

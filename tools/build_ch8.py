@@ -136,7 +136,7 @@ build_figure(us, eu, LANG)'''
 DATA_2 = '''from pandas import Series
 
 def load_oil() -> Series:
-    """Prix quotidien du pétrole WTI spot (DCOILWTICO), 2019-2020, en direct de FRED —
+    """Prix quotidien du pétrole WTI spot (DCOILWTICO), 2019-2020, en direct de FRED,
     la série contient le −36,98 $ du 20 avril 2020.
     Daily WTI spot crude (DCOILWTICO), 2019-2020, live from FRED (incl. the negative print)."""
     return nm.load_fred("DCOILWTICO", start="2019").loc["2019":"2020"].dropna()

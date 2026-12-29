@@ -69,7 +69,7 @@ CMO_FILE = ("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e
             "/related/CMO-Historical-Data-Monthly.xlsx")
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
 
-# H.10 : EUR, GBP et AUD sont cotés en dollars par unité étrangère — on les inverse
+# H.10 : EUR, GBP et AUD sont cotés en dollars par unité étrangère, on les inverse
 # pour obtenir partout des unités locales par dollar, comme dans l'article.
 # H.10 quotes EUR, GBP and AUD as dollars per foreign unit: invert them so every
 # series is local units per dollar, as in the article.
@@ -82,7 +82,7 @@ def _fetch(url: str, tries: int = 5, headers: dict | None = None,
            data: str | None = None) -> bytes:
     """Télécharge une URL, avec reprises. Trois pièges de ces diffuseurs publics :
     la connexion peut être coupée sans raison, un quota (HTTP 429) peut s'appliquer quand
-    plusieurs personnes partagent la même adresse — d'où l'attente plus longue — et une
+    plusieurs personnes partagent la même adresse, d'où l'attente plus longue, et une
     panne passagère (HTTP 5xx) se résout d'elle-même en quelques secondes.
     Download with retries: dropped connections, HTTP 429 quotas on shared addresses, and
     transient HTTP 5xx outages that clear on their own.
@@ -115,7 +115,7 @@ def load_gold_usd() -> Series:
     """Or en dollars par once, moyennes mensuelles depuis 1960.
 
     Source : « Commodity Price Data » (Pink Sheet) de la Banque mondiale, feuille
-    « Monthly Prices », colonne Gold — le fixing de Londres, en accès libre.
+    « Monthly Prices », colonne Gold, le fixing de Londres, en accès libre.
     World Bank Pink Sheet, monthly London gold price in US dollars per troy ounce.
     """
     try:
@@ -144,7 +144,7 @@ def load_gold_in_currencies(start: str, end: str) -> DataFrame:
     """Prix de l'or dans les huit devises du panier, mois par mois.
 
     Chaque prix local est le produit de la moyenne mensuelle de l'or en dollars
-    et de la moyenne mensuelle du taux de change — l'ordre des opérations retenu
+    et de la moyenne mensuelle du taux de change, l'ordre des opérations retenu
     par l'article. Le dollar vaut 1 par construction.
     Gold priced in the eight basket currencies, month by month.
     """
@@ -218,7 +218,7 @@ def build_figure(prices: DataFrame, lang: str) -> Figure:
     ax.yaxis.set_minor_locator(FixedLocator([]))
     ax.set_ylim(72, 3050)
 
-    # Le faisceau reste anonyme — c'est le propos : les six autres courbes sont
+    # Le faisceau reste anonyme, c'est le propos : les six autres courbes sont
     # indiscernables. Seuls les deux extrêmes et l'indice sont nommés.
     handles = dict(zip(*ax.get_legend_handles_labels()[::-1]))      # libellé → tracé
     order = [text["eff"], text["high"], text["others"], text["low"]]
@@ -319,7 +319,7 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/1
 
 
 def _fetch_h(url: str, headers: dict | None = None, data: str | None = None) -> bytes:
-    """Téléchargement avec en-têtes et corps POST — certains diffuseurs les exigent.
+    """Téléchargement avec en-têtes et corps POST, certains diffuseurs les exigent.
 
     ⚠️ L'en-tête se choisit par diffuseur : l'OCDE, la Banque d'Angleterre et MOFCOM
     exigent un en-tête de navigateur, alors que FRED et la RBA le refusent.
@@ -796,7 +796,7 @@ DATA_PIEGE = '''# Un schéma : rien à télécharger. Chaque scénario dit combi
 # situe entre les deux, d'où le rail de mélange en bas de la figure.
 # A diagram: nothing to download. Each scenario says how many baskets of goods one
 # ounce buys today, and by how much dollar prices were multiplied. These are the two
-# PURE cases; a real move sits between them — hence the blend rail at the bottom.
+# PURE cases; a real move sits between them, hence the blend rail at the bottom.
 SCENARIOS = [("a", 2, 1.0), ("b", 1, 2.0)]'''
 
 FIG_PIEGE = '''from matplotlib.colors import to_rgb
@@ -855,7 +855,7 @@ def blend(start: str, middle: str, end: str, share: float) -> tuple[float, float
 
 
 def build_figure(scenarios: list[tuple[str, int, float]], lang: str) -> Figure:
-    """Deux cartes symétriques — les cas purs — puis le rail continu qui les relie."""
+    """Deux cartes symétriques, les cas purs, puis le rail continu qui les relie."""
     text = LABELS[lang]
     colors = {"a": nm.COLORS["amber"], "b": nm.COLORS["blue"]}
 
@@ -928,7 +928,7 @@ import pandas as pd
 from pandas import DataFrame
 
 # Tableau 1 de l'article : facteurs de croissance cumulés de 1999 T1 à 2026 T1.
-# La troisième colonne est publiée telle quelle — elle vient des valeurs non
+# La troisième colonne est publiée telle quelle, elle vient des valeurs non
 # arrondies, d'où un écart possible de 0,01 avec le rapport des deux premières.
 # Article table 1: cumulative growth factors, 1999 Q1 to 2026 Q1; the third column
 # is published as computed on unrounded values.
@@ -970,7 +970,7 @@ LABELS = {
 
 
 def build_figure(table: DataFrame, basket: dict[str, float], lang: str) -> Figure:
-    """Deux barres par zone — facteur brut et facteur après les prix — plus les repères du panier."""
+    """Deux barres par zone, facteur brut et facteur après les prix, plus les repères du panier."""
     text = LABELS[lang]
     table = table.sort_values("after")
     factor = (lambda value: f"×{value:.2f}".replace(".", ",") if lang == "fr" else f"×{value:.2f}")

@@ -151,7 +151,7 @@ build_figure(word, syllables, head, steps, LANG)'''
 DATA_3 = '''from pandas import Series
 
 def load_prices() -> tuple[Series, Series]:
-    """Indice des prix (CPIAUCSL) depuis 2018 et son glissement annuel — l'inflation — depuis 2019.
+    """Indice des prix (CPIAUCSL) depuis 2018 et son glissement annuel, l'inflation, depuis 2019.
     Live from FRED: CPI level since 2018 and its year-over-year change (inflation) since 2019."""
     cpi = nm.load_fred("CPIAUCSL").loc["2018":"2025"]
     inflation = ((cpi / cpi.shift(12) - 1) * 100).loc["2019":]

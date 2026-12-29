@@ -59,7 +59,7 @@ LABELS = {
 }
 
 def build_figure(steps: list[tuple[str, str, str]], lang: str) -> Figure:
-    """Schéma : cinq cartes empilées, reliées par des chevrons — la boucle de la récession."""
+    """Schéma : cinq cartes empilées, reliées par des chevrons, la boucle de la récession."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1178)
     ax = nm.blank_axes(fig)
@@ -459,7 +459,7 @@ build_figure(equilibrium_scene(LANG), LANG)'''
 
 DATA_6 = '''def great_depression_unemployment() -> tuple[list[int], list[float]]:
     """Taux de chômage annuel des États-Unis, 1925-1945, en % (estimations historiques
-    de l'entre-deux-guerres, ordres de grandeur — d'après Lebergott, 1964, complété par
+    de l'entre-deux-guerres, ordres de grandeur, d'après Lebergott, 1964, complété par
     les reconstructions du BLS). U.S. annual unemployment rate, 1925-1945 (%)."""
     years = list(range(1925, 1946))
     rate = [3.2, 1.8, 3.3, 4.2, 3.2, 8.7, 15.9, 23.6, 24.9, 21.7, 20.1,
@@ -539,8 +539,8 @@ build_figure(years, rate, LANG)'''
 # ── Figure 07 — un pont étroit entre la partie et le tout (schéma) ────────────
 
 DATA_7 = '''def bridge_part_whole(lang: str) -> dict:
-    """Libellés du schéma partie-tout : les deux cartes, le pont central et les deux
-    sophismes latéraux, localisés. Labels for the part-whole bridge diagram."""
+    """Libellés du schéma partie-tout : les deux cartes, le lien central et les deux
+    sophismes latéraux, localisés. Labels for the part-whole diagram."""
     if lang == "fr":
         return dict(
             whole_t="LE TOUT", whole_s="les agrégats : PIB, inflation, chômage",
@@ -573,7 +573,7 @@ LABELS = {
 }
 
 def build_figure(t: dict, lang: str) -> Figure:
-    """Schéma : LE TOUT (rose) et LA PARTIE (bleu), le pont au centre, les deux sophismes de côté."""
+    """Schéma : LE TOUT (rose) et LA PARTIE (bleu), le lien au centre, les deux sophismes de côté."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1140)
     ax = nm.blank_axes(fig)

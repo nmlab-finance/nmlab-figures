@@ -69,7 +69,7 @@ Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-financ
 
 # ── Amorce commune : récupère et active le style partagé ──────────────────────
 
-SETUP = f'''LANG = "fr"   # "fr" ou "en" — langue des libellés / label language
+SETUP = f'''LANG = "fr"   # "fr" ou "en" : langue des libellés / label language
 
 # Récupère puis active le style partagé NMLab (thème sombre + police Inter).
 # Fetch and activate the shared NMLab style (dark theme + Inter font).
@@ -84,7 +84,7 @@ nm.setup()'''
 # ── Figure 01 — croissance du catalogue FRED (données embarquées) ─────────────
 
 DATA_01 = '''def load_catalog() -> tuple[list[int], list[int]]:
-    """Jalons du catalogue FRED (valeurs approchées) — source : « The History of FRED »,
+    """Jalons du catalogue FRED (valeurs approchées), source : « The History of FRED »,
     Federal Reserve Bank of St. Louis. / FRED catalog milestones (approximate)."""
     years = [1991, 1993, 1995, 2004, 2016, 2021, 2026]
     series_count = [30, 300, 860, 2900, 384_000, 780_000, 845_000]
@@ -209,7 +209,7 @@ build_figure(unemployment, recessions, LANG)'''
 DATA_03 = '''from pandas import Series
 
 def load_prices() -> tuple[Series, Series]:
-    """Indice des prix (IPC) et son glissement annuel — l'inflation — depuis 1995.
+    """Indice des prix (IPC) et son glissement annuel, l'inflation, depuis 1995.
     Consumer price index and its year-over-year change (inflation), since 1995."""
     cpi = nm.load_fred("CPIAUCSL").loc["1995":]
     inflation = (cpi / cpi.shift(12) - 1) * 100

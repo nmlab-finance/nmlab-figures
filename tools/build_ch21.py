@@ -150,7 +150,7 @@ def build_figure(panels: list[str], lang: str) -> Figure:
         ax.text(cx[i], top - 52, panels[i], ha="center", va="center", fontsize=27,
                 fontweight="bold", color=nm.COLORS["blue"])
 
-    # Panneau 1 — 45 prix bilatéraux contre 10.
+    # Panneau 1 : 45 prix bilatéraux contre 10.
     ax.text(cx[0], 668, text["goods"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
     ax.text(cx[0], 600, "45", ha="center", va="center", fontsize=68, fontweight="bold", color=nm.COLORS["text"])
     ax.text(cx[0], 528, text["prices"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
@@ -158,7 +158,7 @@ def build_figure(panels: list[str], lang: str) -> Figure:
     ax.text(cx[0], 372, "10", ha="center", va="center", fontsize=60, fontweight="bold", color=nm.COLORS["blue"])
     ax.text(cx[0], 292, text["common"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
 
-    # Panneau 2 — l'échange en deux temps.
+    # Panneau 2 : l'échange en deux temps.
     ax.text(cx[1], 672, text["sep"], ha="center", va="center", fontsize=24,
             color=nm.COLORS["muted"], linespacing=1.4)
     nm.card(ax, cx[1] - 195, 530, 390, 66, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], radius=14, lw=2)
@@ -169,7 +169,7 @@ def build_figure(panels: list[str], lang: str) -> Figure:
     ax.text(cx[1], 320, text["accepted"], ha="center", va="center", fontsize=24,
             color=nm.COLORS["muted"], linespacing=1.4)
 
-    # Panneau 3 — l'inflation érode le pouvoir d'achat.
+    # Panneau 3 : l'inflation érode le pouvoir d'achat.
     ax.text(cx[2], 675, text["infl"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
     ax.text(cx[2], 615, text["date"], ha="center", va="center", fontsize=22, color=nm.COLORS["muted"])
     ax.text(cx[2], 545, "10,6 %" if lang == "fr" else "10.6%", ha="center", va="center",

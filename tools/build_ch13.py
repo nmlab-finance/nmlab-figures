@@ -397,7 +397,7 @@ DATA_06 = '''def credit() -> tuple[list[float], list[float]]:
     encours des prêts (≈ 2 Md$ en 2014, > 200 Md$ en 2025) et marge de risque exigée
     (6,2 points pour les prêts IA, 6,1 pour les autres). Embedded values."""
     outstanding = [3, 205]            # 2014 ≈ 0, 2025 > 200 Md$
-    spreads = [6.2, 6.1]              # prêts IA, autres — quasi identiques
+    spreads = [6.2, 6.1]              # prêts IA, autres, quasi identiques
     return outstanding, spreads
 
 outstanding, spreads = credit()'''

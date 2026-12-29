@@ -371,7 +371,7 @@ build_figure(cost_estimates(LANG), LANG)'''
 
 DATA_6 = '''def load_reserves() -> tuple[list[float], list[float]]:
     """Réserves fossiles connues (%) réparties en part « brûlable » (< 2 °C) et part
-    à laisser sous terre — pétrole, gaz, charbon. Source : McGlade & Ekins, Nature (2015).
+    à laisser sous terre, pétrole, gaz, charbon. Source : McGlade & Ekins, Nature (2015).
     Known fossil reserves (%) split into a burnable and a leave-underground share."""
     burnable = [67.0, 50.0, 18.0]
     underground = [100.0 - b for b in burnable]
