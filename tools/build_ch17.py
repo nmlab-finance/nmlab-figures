@@ -119,20 +119,20 @@ FIG_2 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="La facture arrive déjà",
+        title="La facture des catastrophes grimpe",
         sub="Pertes assurées des catastrophes naturelles, corrigées de l'inflation",
         ylab="pertes assurées mondiales, milliards de dollars",
         cats=["années 1980\\n(moy./an)", "≈ 2005-2014\\n(moy./an)", "2024"],
         value_labels=["10 Md$", "50 Md$", "137 Md$"],
-        note="De 10 à 137 milliards par an en une génération. 2024 fut la 5ᵉ année d'affilée au-dessus de 100 milliards.\\n"
+        note="De 10 à 137 milliards par an en une génération, d'abord parce qu'il y a bien plus à assurer. 5ᵉ année de suite > 100 milliards.\\n"
              "Sources : Munich Re (années 1980 et ≈ 2005-2014, via Carney 2015) ; Swiss Re Institute (2024)."),
     "en": dict(
-        title="The bill is already coming due",
+        title="The disaster bill is climbing",
         sub="Insured losses from natural catastrophes, adjusted for inflation",
         ylab="global insured losses, billions of dollars",
         cats=["1980s\\n(avg./yr)", "≈ 2005-2014\\n(avg./yr)", "2024"],
         value_labels=["$10bn", "$50bn", "$137bn"],
-        note="From $10 to $137 billion a year in one generation. 2024 was the 5th straight year above $100 billion.\\n"
+        note="From $10 to $137 billion a year in one generation, mainly because there is far more to insure. 5th straight year > $100 billion.\\n"
              "Sources: Munich Re (1980s and ≈ 2005-2014, via Carney 2015); Swiss Re Institute (2024)."),
 }
 
@@ -179,7 +179,7 @@ from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="La transition n'est plus chère — elle est bon marché",
+        title="L'électricité propre n'est plus chère — elle est bon marché",
         sub="Coût moyen de l'électricité renouvelable dans le monde, 2010 contre 2023",
         ylab="coût de production, $ par MWh",
         cats=["Solaire\\nphotovoltaïque", "Éolien\\nterrestre"],
@@ -188,7 +188,7 @@ LABELS = {
         note="Le solaire a chuté de 90 %, l'éolien de 70 %. Les batteries : −89 % depuis 2010. Le risque de transition\\n"
              "est aussi une opportunité. Source : IRENA, Renewable Power Generation Costs 2023."),
     "en": dict(
-        title="The transition is no longer expensive — it's cheap",
+        title="Clean electricity is no longer expensive — it's cheap",
         sub="Average cost of renewable electricity worldwide, 2010 versus 2023",
         ylab="cost of production, $ per MWh",
         cats=["Solar\\nphotovoltaic", "Onshore\\nwind"],
@@ -436,10 +436,10 @@ build_figure(burnable, underground, LANG)'''
 FIGURES = [
     dict(name="fig01-temperature", fig_fr="Le fait physique, sans détour",
          fig_en="The physical fact, plainly", live=False, data=DATA_1, fig=FIG_1),
-    dict(name="fig02-pertes-assurees", fig_fr="La facture arrive déjà",
-         fig_en="The bill is already coming due", live=False, data=DATA_2, fig=FIG_2),
-    dict(name="fig03-cout-renouvelables", fig_fr="La transition n'est plus chère — elle est bon marché",
-         fig_en="The transition is no longer expensive — it's cheap", live=False, data=DATA_3, fig=FIG_3),
+    dict(name="fig02-pertes-assurees", fig_fr="La facture des catastrophes grimpe",
+         fig_en="The disaster bill is climbing", live=False, data=DATA_2, fig=FIG_2),
+    dict(name="fig03-cout-renouvelables", fig_fr="L'électricité propre n'est plus chère — elle est bon marché",
+         fig_en="Clean electricity is no longer expensive — it's cheap", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-trois-risques", fig_fr="Trois risques, pas deux",
          fig_en="Three risks, not two", live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-fourchette-couts", fig_fr="Le coût du climat : un facteur dix d'écart",
