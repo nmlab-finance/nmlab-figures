@@ -149,38 +149,33 @@ LABELS = {
     "fr": dict(
         title="Le chiffre qui affole, remis à l'échelle",
         sub="Suppressions annoncées « à cause de l'IA » et licenciements effectivement enregistrés",
-        ylab="nombre d'emplois (échelle log)",
+        ylab="nombre d'emplois par mois",
         cats=["Annonces\\n« attribuées à l'IA »\\n(par mois, S1 2026)", "Licenciements RÉELS\\n(par mois, mai 2026)"],
         value_labels=["16 957", "1 700 000"],
-        ratio="environ 1 %",
+        ratio="environ 1 % des licenciements",
         note="Les 101 743 suppressions attribuées à l'IA au premier semestre 2026 pèsent environ 1 % des licenciements\\n"
              "réels. Et ce sont des ANNONCES, avec la raison DÉCLARÉE par l'employeur. Sources : Challenger ; BLS (JOLTS)."),
     "en": dict(
         title="The alarming figure, put back to scale",
         sub="Announced cuts “because of AI” and layoffs actually recorded",
-        ylab="number of jobs (log scale)",
+        ylab="number of jobs per month",
         cats=["Announcements\\n“attributed to AI”\\n(per month, H1 2026)", "REAL layoffs\\n(per month, May 2026)"],
         value_labels=["16,957", "1,700,000"],
-        ratio="about 1%",
+        ratio="about 1% of layoffs",
         note="The 101,743 cuts attributed to AI in the first half of 2026 weigh about 1% of real layoffs. And these\\n"
              "are ANNOUNCEMENTS, with the reason DECLARED by the employer. Sources: Challenger; BLS (JOLTS)."),
 }
 
 def build_figure(positions: list[float], values: list[float], lang: str) -> Figure:
-    """Deux barres à l'échelle logarithmique : l'annonce IA face aux licenciements réels."""
+    """Deux barres à la même échelle, linéaire : l'annonce IA face aux licenciements réels."""
     text = LABELS[lang]
-    base = 6_000
     fig = nm.figure(height_px=1140)
     ax = nm.axes(fig, left=0.135, bottom=0.27)
-    ax.set_yscale("log")
     ax.grid(axis="x", visible=False)
-    ax.grid(which="minor", visible=False)
-    ax.bar(positions, [v - base for v in values], width=0.62, bottom=base,
-           color=[nm.COLORS["amber"], nm.COLORS["blue"]], zorder=3)
-    ax.set_ylim(base, 4.5e6)
-    ax.set_yticks([10_000, 100_000, 1_000_000])
+    ax.bar(positions, values, width=0.62, color=[nm.COLORS["amber"], nm.COLORS["blue"]], zorder=3)
+    ax.set_ylim(0, 2_000_000)
+    ax.set_yticks([0, 500_000, 1_000_000, 1_500_000])
     ax.yaxis.set_major_formatter(nm.thousands(lang))
-    ax.tick_params(which="minor", left=False)
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(-0.6, 1.6)
     ax.set_xticks(positions)
@@ -189,11 +184,8 @@ def build_figure(positions: list[float], values: list[float], lang: str) -> Figu
     for pos, value, label in zip(positions, values, text["value_labels"]):
         ax.annotate(label, (pos, value), xytext=(0, 15), textcoords="offset points",
                     ha="center", va="bottom", fontsize=32, fontweight="bold", color=nm.COLORS["text"])
-    # Flèche double : « environ 1 % » entre les deux sommets.
-    ax.annotate("", xy=(1, 1.45e6), xytext=(0, 1.45e6),
-                arrowprops=dict(arrowstyle="<->", color=nm.COLORS["rose"], lw=2.2))
-    ax.text(0.5, 2.5e6, text["ratio"], ha="center", va="center",
-            fontsize=30, fontweight="bold", color=nm.COLORS["rose"])
+    ax.text(0, 330_000, text["ratio"], ha="center", va="center",
+            fontsize=28, fontweight="bold", color=nm.COLORS["rose"])
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
