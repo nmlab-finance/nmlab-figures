@@ -276,16 +276,16 @@ LABELS = {
         sub="Écart de production américain de 2003 à 2007, estimé à trois dates",
         ylab="écart au PIB potentiel, en %",
         seen=["vu de mars 2007", "vu de mars 2014", "vu de juillet 2026"],
-        zero="potentiel", year="2006", head="Écart moyen en 2006",
-        note="En 2007, l'économie de 2006 semblait un peu sous son potentiel ; vue de 2026, elle le dépassait nettement.\\n"
+        zero="potentiel", year="2005", head="Écart moyen en 2005",
+        note="En 2007, l'économie de 2005 semblait sous son potentiel ; vue de 2026, elle le dépassait.\\n"
              "Source : BEA et CBO, archives ALFRED de la Fed de Saint-Louis (GDPC1, GDPPOT) ; calculs NMLab."),
     "en": dict(
         title="One year, three verdicts",
         sub="U.S. output gap from 2003 to 2007, estimated on three dates",
         ylab="gap to potential GDP, %",
         seen=["seen from March 2007", "seen from March 2014", "seen from July 2026"],
-        zero="potential", year="2006", head="Average gap in 2006",
-        note="In 2007, the economy of 2006 looked slightly below potential; seen from 2026, it was clearly above it.\\n"
+        zero="potential", year="2005", head="Average gap in 2005",
+        note="In 2007, the economy of 2005 looked below potential; seen from 2026, it was above it.\\n"
              "Source: BEA and CBO, St. Louis Fed ALFRED archives (GDPC1, GDPPOT); NMLab calculations."),
 }
 
@@ -296,11 +296,11 @@ def _signed(value: float, lang: str) -> str:
     return f"{sign}{number.replace('.', ',')} %" if lang == "fr" else f"{sign}{number}%"
 
 def build_figure(gaps: dict[str, Series], lang: str) -> Figure:
-    """Trois courbes, une par date d'estimation ; l'année 2006 est mise en avant."""
+    """Trois courbes, une par date d'estimation ; l'année 2005 est mise en avant."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1083)
     ax = nm.axes(fig, left=0.078, right=0.70)
-    ax.axvspan(pd.Timestamp("2006-01-01"), pd.Timestamp("2006-12-31"),
+    ax.axvspan(pd.Timestamp("2005-01-01"), pd.Timestamp("2005-12-31"),
                color=nm.COLORS["edge"], alpha=0.45, linewidth=0, zorder=0)
     ax.axhline(0, color=nm.COLORS["muted"], linewidth=2.0, zorder=1)
     colors = [nm.COLORS["muted"], nm.COLORS["amber"], nm.COLORS["blue"]]
@@ -309,7 +309,7 @@ def build_figure(gaps: dict[str, Series], lang: str) -> Figure:
     for (day, gap), color, name, height in zip(gaps.items(), colors, text["seen"], heights):
         middle = gap.index + pd.Timedelta(days=45)
         ax.plot(middle, gap, color=color, linewidth=3.4, marker="o", markersize=8, zorder=3)
-        mean = float(gap.loc["2006"].mean())
+        mean = float(gap.loc["2005"].mean())
         fig.text(0.735, height + 0.012, "●", fontsize=22, color=color, ha="left", va="center")
         fig.text(0.758, height + 0.012, name, fontsize=21.5, color=nm.COLORS["text"], ha="left", va="center")
         fig.text(0.758, height - 0.048, _signed(mean, lang), fontsize=36, fontweight="bold",
@@ -318,7 +318,7 @@ def build_figure(gaps: dict[str, Series], lang: str) -> Figure:
             ha="left", va="bottom")
     ax.set_ylim(-3.6, 2.2)
     ax.set_yticks(range(-3, 3))
-    ax.text(pd.Timestamp("2006-07-01"), -3.42, text["year"], fontsize=19, color=nm.COLORS["text"],
+    ax.text(pd.Timestamp("2005-07-01"), -3.42, text["year"], fontsize=19, color=nm.COLORS["text"],
             ha="center", va="bottom")
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(pd.Timestamp("2002-12-15"), pd.Timestamp("2008-01-15"))
