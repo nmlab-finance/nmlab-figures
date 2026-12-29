@@ -47,8 +47,8 @@ def intro_md(meta, fig_fr, fig_en, live=True, source=None):
         run_en = "rebuild the figure from code — an **editable diagram**: change the labels as you like"
     return f"""# {fig_fr} · *{fig_en}*
 
-Notebook compagnon du chapitre **{meta['num']}. {meta['title_fr']}** — [lire l'article]({art_fr}).
-Companion notebook to chapter **{meta['num']}. {meta['title_en']}** — [read the article]({art_en}).
+Notebook compagnon de l'article **{meta['title_fr']}** — [lire l'article]({art_fr}).
+Companion notebook to the article **{meta['title_en']}** — [read the article]({art_en}).
 
 **Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. — Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 

@@ -750,14 +750,13 @@ build_figure(compass(LANG), LANG)'''
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_10 = '''def roadmap(lang: str) -> tuple[list[tuple[str, str, list[str]]], str]:
-    """Les quatre étapes (numéro, titre, puces) et le bandeau fil rouge, localisés.
-    The four stages (number, title, bullets) and the common-thread banner, localized."""
+    """Les étapes (numéro, titre, puces) et le bandeau fil rouge, localisés.
+    The stages (number, title, bullets) and the common-thread banner, localized."""
     if lang == "fr":
         stages = [
             ("1", "Les bases", ["PIB & croissance", "monnaie", "inflation", "taux d'intérêt"]),
             ("2", "La dynamique", ["cycle économique", "marché du travail", "indicateurs", "banques centrales"]),
             ("3", "Politiques & marchés", ["politique monétaire", "budget & dette", "liquidité & crédit", "crises & régimes"]),
-            ("4", "La pratique", ["tableau de bord", "synthèse finale"]),
         ]
         banner = "Fil rouge : 2020 → 2025, du choc COVID à l'atterrissage en douceur"
         return stages, banner
@@ -765,7 +764,6 @@ DATA_10 = '''def roadmap(lang: str) -> tuple[list[tuple[str, str, list[str]]], s
         ("1", "The basics", ["GDP & growth", "money", "inflation", "interest rates"]),
         ("2", "Economic dynamics", ["business cycle", "labor market", "indicators", "central banks"]),
         ("3", "Policies & markets", ["monetary policy", "fiscal policy & debt", "liquidity & credit", "crises & regimes"]),
-        ("4", "Practice", ["dashboard", "final synthesis"]),
     ]
     banner = "Common thread: 2020 → 2025, from the COVID shock to the soft landing"
     return stages, banner'''
@@ -786,13 +784,14 @@ LABELS = {
 }
 
 def build_figure(content: tuple, lang: str) -> Figure:
-    """Quatre cartes numérotées reliées par des flèches, puis un bandeau fil rouge."""
+    """Cartes numérotées reliées par des flèches, puis un bandeau fil rouge."""
     text = LABELS[lang]
     stages, banner = content
     fig = nm.figure(height_px=1004)
     ax = nm.blank_axes(fig)
 
-    card_w, gap, x0 = 383, 29, 80
+    n, gap, x0, total = len(stages), 29, 80, 1619
+    card_w = (total - (n - 1) * gap) / n
     top, bottom = 735, 305
     cy = (top + bottom) / 2
     for i, (num, title, bullets) in enumerate(stages):
@@ -809,8 +808,8 @@ def build_figure(content: tuple, lang: str) -> Figure:
             ax.annotate("", xy=(x + card_w + gap - 3, cy), xytext=(x + card_w + 3, cy),
                         arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["muted"], lw=2.4))
 
-    nm.card(ax, x0, 140, (x0 + 4 * card_w + 3 * gap) - x0, 100, edge=nm.COLORS["rose"], lw=2.6, radius=24)
-    ax.text((2 * x0 + 4 * card_w + 3 * gap) / 2, 190, banner, ha="center", va="center",
+    nm.card(ax, x0, 140, total, 100, edge=nm.COLORS["rose"], lw=2.6, radius=24)
+    ax.text(x0 + total / 2, 190, banner, ha="center", va="center",
             fontsize=29, fontweight="bold", color=nm.COLORS["text"])
 
     nm.header(fig, text["title"], text["sub"])
