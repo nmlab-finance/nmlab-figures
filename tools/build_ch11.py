@@ -452,18 +452,18 @@ LABELS = {
         ylab="profits après impôt, % du PIB",
         pre="moyenne {a}-1999 : {v} %",
         post="moyenne depuis 2000 : {v} %",
-        record="record : {v} %",
+        record="record : {v} % (T{q} {y})",
         note="Toute la mécanique de la dilution suppose cette part STABLE. Elle est passée d'environ 6 % à 9 % en\\n"
-             "moyenne depuis 2000, record fin 2025. Source : BEA via FRED (CPATAX — IVA et CCAdj inclus ; GDP)."),
+             "moyenne depuis 2000. Source : BEA via FRED (CPATAX — IVA et CCAdj inclus ; GDP)."),
     "en": dict(
         title="The assumption that no longer holds",
         sub="U.S. after-tax corporate profit share of GDP",
         ylab="after-tax profits, % of GDP",
         pre="average {a}-1999: {v}%",
         post="average since 2000: {v}%",
-        record="record: {v}%",
+        record="record: {v}% (Q{q} {y})",
         note="The whole dilution mechanism assumes this share is STABLE. It rose from about 6% to 9% on average\\n"
-             "since 2000, a record in late 2025. Source: BEA via FRED (CPATAX — incl. IVA and CCAdj; GDP)."),
+             "since 2000. Source: BEA via FRED (CPATAX — incl. IVA and CCAdj; GDP)."),
 }
 
 def num(value: float, lang: str, dec: int = 1) -> str:
@@ -483,7 +483,7 @@ def build_figure(share: Series, lang: str) -> Figure:
             color=nm.COLORS["text"], linestyle=(0, (7, 5)), linewidth=2.4)
     ax.plot([split, share.index[-1]], [post.mean(), post.mean()],
             color=nm.COLORS["rose"], linestyle=(0, (7, 5)), linewidth=2.4)
-    ax.set_ylim(2, 12.6)
+    ax.set_ylim(2, max(12.6, share.max() + 1.5))
     ax.set_yticks(range(2, 13, 2))
     ax.set_ylabel(text["ylab"])
     ax.margins(x=0.01)
@@ -494,11 +494,11 @@ def build_figure(share: Series, lang: str) -> Figure:
     ax.text(0.03, 0.865, text["post"].format(v=num(post.mean(), lang)),
             transform=ax.transAxes, fontsize=23, fontweight="bold", color=nm.COLORS["rose"], va="top")
     last_x, last_y = share.idxmax(), share.max()          # record, pas dernier point / record, not latest
-    ax.annotate(text["record"].format(v=num(last_y, lang, 2)),
-                xy=(last_x, last_y), xytext=(-260, 30), textcoords="offset points",
+    ax.annotate(text["record"].format(v=num(last_y, lang, 2), q=(last_x.month + 2) // 3, y=last_x.year),
+                xy=(last_x, last_y), xytext=(-420, 34), textcoords="offset points",
                 ha="left", va="center", fontsize=25, fontweight="bold", color=nm.COLORS["amber"],
-                arrowprops=dict(arrowstyle="->", color=nm.COLORS["amber"], lw=1.8,
-                                connectionstyle="arc3,rad=-0.3"))
+                arrowprops=dict(arrowstyle="->", color=nm.COLORS["amber"], lw=1.8, relpos=(1, 0.5),
+                                connectionstyle="arc3,rad=-0.15"))
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
