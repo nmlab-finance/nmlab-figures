@@ -304,12 +304,12 @@ DATA_5 = '''def cost_estimates(lang: str) -> list[tuple[str, float, str]]:
     Horizons et bases NON comparables. Kotz 2024 rétracté en décembre 2025.
     Climate income/GDP-loss estimates (libellé, value %, kind); non-comparable."""
     if lang == "fr":
-        labels = ["Nordhaus (DICE), à +3 °C", "Kotz et al. 2024, d'ici 2049",
+        labels = ["Nordhaus (DICE-2023), à +3 °C", "Kotz et al. 2024, d'ici 2049",
                   "Burke et al., d'ici 2100", "NGFS, d'ici 2100"]
     else:
-        labels = ["Nordhaus (DICE), at +3 °C", "Kotz et al. 2024, by 2049",
+        labels = ["Nordhaus (DICE-2023), at +3 °C", "Kotz et al. 2024, by 2049",
                   "Burke et al., by 2100", "NGFS, by 2100"]
-    values = [2.1, 19.0, 23.0, 30.0]
+    values = [3.1, 19.0, 23.0, 30.0]
     kinds = ["blue", "retracted", "amber", "built_on"]
     return list(zip(labels, values, kinds))'''
 
@@ -323,7 +323,7 @@ LABELS = {
         retracted="RÉTRACTÉ", built_on="REPREND KOTZ",
         fmt=lambda v: f"{v:.1f} %".replace(".", ","),
         note="Ces chiffres ne se comparent pas terme à terme (horizons et références différents) : c'est le problème.\\n"
-             "Kotz (−19 %) a été RÉTRACTÉ en décembre 2025 ; le NGFS reprenait son calcul. Sources : Nordhaus, Burke et al., NGFS."),
+             "Kotz (−19 %) a été RÉTRACTÉ en décembre 2025 ; le NGFS reprenait son calcul. Sources : Barrage et Nordhaus, Burke et al., NGFS."),
     "en": dict(
         title="The cost of climate: a tenfold spread",
         sub="Estimates of income or GDP loss — NON-comparable horizons and baselines",
@@ -331,7 +331,7 @@ LABELS = {
         retracted="RETRACTED", built_on="BUILT ON KOTZ",
         fmt=lambda v: f"{v:.1f}%",
         note="These figures don't compare term for term (different horizons and baselines): that is the problem.\\n"
-             "Kotz (−19%) was RETRACTED in December 2025; the NGFS used its damage function. Sources: Nordhaus, Burke et al., NGFS."),
+             "Kotz (−19%) was RETRACTED in December 2025; the NGFS used its damage function. Sources: Barrage & Nordhaus, Burke et al., NGFS."),
 }
 
 def build_figure(rows: list[tuple[str, float, str]], lang: str) -> Figure:
