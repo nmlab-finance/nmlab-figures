@@ -243,68 +243,92 @@ def build_figure(okun: "DataFrame", lang: str) -> Figure:
 build_figure(okun, LANG)'''
 
 
-# ── Figure 04 — la révision du potentiel par le CBO (données embarquées) ──────
+# ── Figure 04 — la révision du potentiel par le CBO (archives ALFRED) ───────
 
-DATA_4 = '''def cbo_potential_2017() -> list[float]:
-    """PIB potentiel projeté pour 2017 (base 100) selon les millésimes CBO de 2007 et 2014 :
-    une révision à la baisse de 7,3 %. / CBO's projection of 2017 potential GDP, indexed to 100,
-    in the 2007 and 2014 vintages: a 7.3% downward revision.
-    Source : CBO, « Revisions to CBO's Projection of Potential Output Since 2007 » (2014)."""
-    return [100.0, 92.7]
+DATA_4 = '''import pandas as pd
+from pandas import Series
 
-values = cbo_potential_2017()'''
+VINTAGES = ("2007-03-30", "2014-03-31", "2026-07-16")
 
-FIG_4 = '''from matplotlib.figure import Figure
+def load_vintage(series_id: str, day: str) -> Series:
+    """Une série FRED telle qu'elle était publiée à la date donnée (archives ALFRED).
+    A FRED series as it stood on a given day (ALFRED archives)."""
+    url = f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={series_id}&vintage_date={day}"
+    return pd.read_csv(url, index_col=0, parse_dates=True, na_values=".").iloc[:, 0].dropna()
+
+def load_gaps() -> dict[str, Series]:
+    """Écart de production, en % du potentiel, 2003-2007, vu à trois dates.
+    Output gap, % of potential, 2003-2007, as seen on three dates."""
+    gaps = {}
+    for day in VINTAGES:
+        gap = (load_vintage("GDPC1", day) / load_vintage("GDPPOT", day) - 1) * 100
+        gaps[day] = gap.dropna().loc["2003":"2007"]
+    return gaps
+
+gaps = load_gaps()'''
+
+FIG_4 = '''import matplotlib.dates as mdates
+from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Sept points de « vitesse de croisière » évaporés",
-        sub="Estimations successives du CBO pour le PIB potentiel de 2017",
-        ylab="PIB potentiel projeté pour 2017 (base 100)",
-        cats=["projection\\nde 2007", "projection\\nde 2014"],
-        value_labels=["100", "92,7"], delta="−7,3 %",
-        note="Entre 2007 et 2014, le CBO abaisse de 7,3 % son estimation du potentiel de 2017 — l'essentiel dû à une\\n"
-             "réévaluation des tendances d'AVANT-crise. La ligne qu'on croyait connaître était déjà fausse. Source : CBO (2014)."),
+        title="Une même année, trois verdicts",
+        sub="Écart de production américain de 2003 à 2007, estimé à trois dates",
+        ylab="écart au PIB potentiel, en %",
+        seen=["vu de mars 2007", "vu de mars 2014", "vu de juillet 2026"],
+        zero="potentiel", year="2006", head="Écart moyen en 2006",
+        note="En 2007, l'économie de 2006 semblait un peu sous son potentiel ; vue de 2026, elle le dépassait nettement.\\n"
+             "Source : BEA et CBO, archives ALFRED de la Fed de Saint-Louis (GDPC1, GDPPOT) ; calculs NMLab."),
     "en": dict(
-        title="Seven points of “cruising speed” evaporated",
-        sub="Successive CBO estimates of 2017 potential GDP",
-        ylab="projected 2017 potential GDP (base 100)",
-        cats=["2007\\nprojection", "2014\\nprojection"],
-        value_labels=["100", "92.7"], delta="−7.3%",
-        note="Between 2007 and 2014, the CBO cut its estimate of 2017 potential by 7.3% — mostly due to a re-evaluation\\n"
-             "of pre-crisis trends. The line we thought we knew was already wrong. Source: CBO (2014)."),
+        title="One year, three verdicts",
+        sub="U.S. output gap from 2003 to 2007, estimated on three dates",
+        ylab="gap to potential GDP, %",
+        seen=["seen from March 2007", "seen from March 2014", "seen from July 2026"],
+        zero="potential", year="2006", head="Average gap in 2006",
+        note="In 2007, the economy of 2006 looked slightly below potential; seen from 2026, it was clearly above it.\\n"
+             "Source: BEA and CBO, St. Louis Fed ALFRED archives (GDPC1, GDPPOT); NMLab calculations."),
 }
 
-def build_figure(values: list[float], lang: str) -> Figure:
-    """Deux barres : le potentiel 2017 vu en 2007 (100) puis en 2014 (92,7)."""
+def _signed(value: float, lang: str) -> str:
+    """Valeur signée : « +1,3 % » en français, « +1.3% » en anglais."""
+    number = f"{abs(value):.1f}"
+    sign = "−" if value < 0 else "+"
+    return f"{sign}{number.replace('.', ',')} %" if lang == "fr" else f"{sign}{number}%"
+
+def build_figure(gaps: dict[str, Series], lang: str) -> Figure:
+    """Trois courbes, une par date d'estimation ; l'année 2006 est mise en avant."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1083)
-    ax = nm.axes(fig, left=0.092, bottom=0.185)
-    ax.grid(axis="x", visible=False)
-    positions = range(len(values))
-    ax.bar(positions, values, width=0.62, color=["#c9d4e7", nm.COLORS["blue"]], zorder=3)
-    ax.set_ylim(0, 108)
-    ax.set_yticks(range(0, 101, 20))
+    ax = nm.axes(fig, left=0.078, right=0.70)
+    ax.axvspan(pd.Timestamp("2006-01-01"), pd.Timestamp("2006-12-31"),
+               color=nm.COLORS["edge"], alpha=0.45, linewidth=0, zorder=0)
+    ax.axhline(0, color=nm.COLORS["muted"], linewidth=2.0, zorder=1)
+    colors = [nm.COLORS["muted"], nm.COLORS["amber"], nm.COLORS["blue"]]
+    heights = [0.27, 0.45, 0.63]
+    fig.text(0.735, 0.745, text["head"], fontsize=21.5, color=nm.COLORS["muted"], ha="left", va="center")
+    for (day, gap), color, name, height in zip(gaps.items(), colors, text["seen"], heights):
+        middle = gap.index + pd.Timedelta(days=45)
+        ax.plot(middle, gap, color=color, linewidth=3.4, marker="o", markersize=8, zorder=3)
+        mean = float(gap.loc["2006"].mean())
+        fig.text(0.735, height + 0.012, "●", fontsize=22, color=color, ha="left", va="center")
+        fig.text(0.758, height + 0.012, name, fontsize=21.5, color=nm.COLORS["text"], ha="left", va="center")
+        fig.text(0.758, height - 0.048, _signed(mean, lang), fontsize=36, fontweight="bold",
+                 color=nm.COLORS["text"], ha="left", va="center")
+    ax.text(pd.Timestamp("2003-02-01"), 0.09, text["zero"], fontsize=19, color=nm.COLORS["muted"],
+            ha="left", va="bottom")
+    ax.set_ylim(-3.6, 2.2)
+    ax.set_yticks(range(-3, 3))
+    ax.text(pd.Timestamp("2006-07-01"), -3.42, text["year"], fontsize=19, color=nm.COLORS["text"],
+            ha="center", va="bottom")
     ax.set_ylabel(text["ylab"])
-    ax.set_xlim(-0.6, 2.9)
-    ax.set_xticks(list(positions))
-    ax.set_xticklabels(text["cats"], fontsize=21.5, color=nm.COLORS["muted"], linespacing=1.5)
-    ax.tick_params(axis="x", length=0)
-    for pos, value, label in zip(positions, values, text["value_labels"]):
-        ax.annotate(label, (pos, value), xytext=(0, -18), textcoords="offset points",
-                    ha="center", va="top", fontsize=36, fontweight="bold", color=nm.COLORS["bg"], zorder=5)
-    # Repère au niveau 100 et flèche de révision.
-    ax.plot([0.31, 1.62], [100, 100], color=nm.COLORS["muted"], linestyle=(0, (6, 4)),
-            linewidth=2.0, zorder=2)
-    ax.annotate("", xy=(1.55, 92.7), xytext=(1.55, 100.4), zorder=4,
-                arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["rose"], lw=2.6))
-    ax.text(1.68, 94.6, text["delta"], ha="left", va="center", fontsize=30,
-            fontweight="bold", color=nm.COLORS["rose"])
+    ax.set_xlim(pd.Timestamp("2002-12-15"), pd.Timestamp("2008-01-15"))
+    ax.xaxis.set_major_locator(mdates.YearLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
 
-build_figure(values, LANG)'''
+build_figure(gaps, LANG)'''
 
 
 # ── Figure 05 — trois « étoiles », une même brume (schéma) ────────────────────
@@ -316,12 +340,12 @@ DATA_5 = '''def stars(lang: str) -> list[tuple[str, list[str]]]:
         return [
             ("y*  —  potentiel", ["le niveau de production", "soutenable"]),
             ("u*  —  NAIRU", ["le chômage sans", "tension inflationniste"]),
-            ("r*  —  taux naturel", ["le taux qui suit", "la croissance tendancielle"]),
+            ("r*  —  taux naturel", ["le taux réel", "d'équilibre"]),
         ]
     return [
         ("y*  —  potential", ["the level of output", "that is sustainable"]),
         ("u*  —  NAIRU", ["unemployment with no", "inflationary pressure"]),
-        ("r*  —  natural rate", ["the rate that tracks", "trend growth"]),
+        ("r*  —  natural rate", ["the equilibrium", "real rate"]),
     ]'''
 
 FIG_5 = '''from matplotlib.figure import Figure
@@ -391,8 +415,8 @@ FIGURES = [
          fig_en="Above and below: the pulse of the cycle", live=True, data=DATA_2, fig=FIG_2),
     dict(name="fig03-loi-okun", fig_fr="La loi d'Okun : chômage et croissance",
          fig_en="Okun's law: unemployment and growth", live=True, data=DATA_3, fig=FIG_3),
-    dict(name="fig04-revision-potentiel", fig_fr="Sept points de « vitesse de croisière » évaporés",
-         fig_en="Seven points of « cruising speed » evaporated", live=False, data=DATA_4, fig=FIG_4),
+    dict(name="fig04-revision-potentiel", fig_fr="Une même année, trois verdicts",
+         fig_en="One year, three verdicts", live=True, data=DATA_4, fig=FIG_4),
     dict(name="fig05-trois-etoiles", fig_fr="Trois étoiles, une même brume",
          fig_en="Three stars, one same fog", live=False, data=DATA_5, fig=FIG_5),
 ]
