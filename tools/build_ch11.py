@@ -42,8 +42,8 @@ LABELS = {
         krach="krach de\\n1989-1990",
         peak="1995 : 73,8 %",
         trough="2024 : 14,3 %",
-        note="Le Japon culmine à près des trois quarts de l'économie américaine en 1995 — cinq ans après\\n"
-             "l'éclatement de sa bulle. La croissance passée ne dit rien de la suivante. Source : Banque mondiale (NY.GDP.MKTP.CD)."),
+        note="Le Japon culmine à près des trois quarts de l'économie américaine en 1995 — cinq ans après l'éclatement de sa bulle.\\n"
+             "À prix et change de 1995, sa part serait encore de 44 % en 2024. Source : Banque mondiale (NY.GDP.MKTP.CD et KD)."),
     "en": dict(
         title="The country that was meant to overtake America",
         sub="Japan's GDP relative to that of the United States, in current dollars",
@@ -52,7 +52,7 @@ LABELS = {
         peak="1995: 73.8%",
         trough="2024: 14.3%",
         note="Japan peaks at nearly three-quarters of the U.S. economy in 1995 — five years after\\n"
-             "its bubble burst. Past growth says nothing about the next. Source: World Bank (NY.GDP.MKTP.CD)."),
+             "its bubble burst. At 1995 prices and exchange rates, its share would still be 44% in 2024. Source: World Bank (NY.GDP.MKTP.CD and KD)."),
 }
 
 def build_figure(years: list[int], share: list[float], lang: str) -> Figure:
