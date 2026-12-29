@@ -335,7 +335,7 @@ DATA_05 = '''def studies(lang: str) -> list[tuple[str, str, str]]:
     effet agrégé. The six works: (name, dot color, one-line finding), localized."""
     if lang == "fr":
         return [
-            ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−16 % relatif (6 % brut) — n'établit pas la causalité"),
+            ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19 % face aux métiers peu exposés — un indice, pas une cause"),
             ("Yale Budget Lab", nm.COLORS["blue"], "aucun impact visible — mais « trop peu puissant »"),
             ("Réserve fédérale", nm.COLORS["blue"], "aucune baisse des offres là où l'IA est adoptée"),
             ("NBER (≈750 dirigeants)", nm.COLORS["blue"], "peu de preuves d'un déclin agrégé — réallocation"),
@@ -343,7 +343,7 @@ DATA_05 = '''def studies(lang: str) -> list[tuple[str, str, str]]:
             ("Google / EIG", nm.COLORS["rose"], "les offres reculent avant ChatGPT"),
         ]
     return [
-        ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−16% relative (6% raw) — does not establish causality"),
+        ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−19% against less-exposed jobs — a clue, not a cause"),
         ("Yale Budget Lab", nm.COLORS["blue"], "no visible impact — but “underpowered”"),
         ("Federal Reserve", nm.COLORS["blue"], "no drop in postings where AI is adopted"),
         ("NBER (≈750 executives)", nm.COLORS["blue"], "little evidence of an aggregate decline — reallocation"),
