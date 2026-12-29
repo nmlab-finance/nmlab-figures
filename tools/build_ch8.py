@@ -17,8 +17,8 @@ META = dict(
     num="8",
     title_fr="Un exemple réel : de la COVID au choc de 2026",
     title_en="A Real Example: From COVID to the 2026 Shock",
-    slug_fr="de-la-covid-au-soft-landing-2020-2025",
-    slug_en="from-covid-to-the-soft-landing-2020-2025",
+    slug_fr="exemple-covid-choc-2026",
+    slug_en="example-covid-2026-shock",
 )
 DIR = "macro/08-covid-soft-landing"
 
@@ -403,7 +403,7 @@ LABELS = {
         fed_peak="juil. 2023 : 5,25-5,50 %",
         ecb_peak="sept. 2023 :\\ndépôt à 4,00 %",
         cuts="premières baisses :\\nBCE juin, Fed sept. 2024",
-        again="2026 : les taux\nremontent",
+        again="2026 : les taux\\nremontent",
         end_fed="4,00-4,25 %", end_ecb="2,75 %",
         note="Sources : Réserve fédérale (borne haute des fed funds) et BCE (facilité de dépôt), via FRED, quotidien.\\n"
              "Fed : +525 pb en 16 mois, BCE : +450 pb en 14 mois. Les dates sont les prises d'effet des décisions."),
@@ -415,7 +415,7 @@ LABELS = {
         fed_peak="Jul. 2023: 5.25-5.50%",
         ecb_peak="Sept. 2023:\\ndeposit at 4.00%",
         cuts="first cuts:\\nECB June, Fed Sept. 2024",
-        again="2026: rates\nrise again",
+        again="2026: rates\\nrise again",
         end_fed="4.00-4.25%", end_ecb="2.75%",
         note="Sources: Federal Reserve (top of the fed funds range) and ECB (deposit facility), via FRED, daily.\\n"
              "Fed: +525 bp in 16 months, ECB: +450 bp in 14 months. Dates are the effective dates of the decisions."),
@@ -495,7 +495,7 @@ LABELS = {
         title="Le prix de l'argent : le rendement américain à 10 ans",
         peak="oct. 2023 : 5 % frôlés,\\nplus haut depuis 2007",
         pivot="déc. 2023 : la Fed pivote,\\nle 10 ans reflue",
-        end="oct. 2026 : 5,31 %,\nplus haut depuis 2002",
+        end="oct. 2026 : 5,31 %,\\nplus haut depuis 2002",
         floor="4 août 2020 : 0,52 %",
         note="Source : Réserve fédérale via FRED (DGS10), rendement du Treasury à 10 ans, quotidien, 2019-2026.\\n"
              "Plancher : 0,52 % le 4 août 2020 ; sommets : 4,98 % le 19 oct. 2023 et 5,31 % le 5 oct. 2026, en clôture."),
@@ -503,7 +503,7 @@ LABELS = {
         title="The price of money: the U.S. 10-year yield",
         peak="Oct. 2023: 5% brushed,\\nhighest since 2007",
         pivot="Dec. 2023: the Fed pivots,\\nthe 10-year eases",
-        end="Oct. 2026: 5.31%,\nhighest since 2002",
+        end="Oct. 2026: 5.31%,\\nhighest since 2002",
         floor="Aug. 4, 2020: 0.52%",
         note="Source: Federal Reserve via FRED (DGS10), 10-year Treasury yield, daily, 2019-2026.\\n"
              "Floor: 0.52% on Aug. 4, 2020; peaks: 4.98% on Oct. 19, 2023 and 5.31% on Oct. 5, 2026, at close."),
@@ -569,7 +569,7 @@ LABELS = {
     "fr": dict(
         title="Le chômage américain : une flambée en 2020, puis le calme",
         peak="avr. 2020 : 14,8 % — record\\nde la série d'après-guerre",
-        start="févr. 2020 :\n3,5 %",
+        start="févr. 2020 :\\n3,5 %",
         low="avr. 2023 : 3,4 %,\\nplus bas depuis 1969",
         sahm="été 2024 : la règle de Sahm\\ns'allume — fausse alerte",
         end="nov. 2026 : 4,0 %",
@@ -578,7 +578,7 @@ LABELS = {
     "en": dict(
         title="U.S. unemployment: a spike in 2020, then calm",
         peak="Apr. 2020: 14.8% — record\\nof the postwar series",
-        start="Feb. 2020:\n3.5%",
+        start="Feb. 2020:\\n3.5%",
         low="Apr. 2023: 3.4%,\\nlowest since 1969",
         sahm="Summer 2024: the Sahm rule\\ntriggers — false alarm",
         end="Nov. 2026: 4.0%",
@@ -654,8 +654,8 @@ FIGURES = [
          fig_en="Overheating in one number: job openings per unemployed person",
          live=True, data=DATA_4, fig=FIG_4),
     dict(name="fig05-taux",
-         fig_fr="L'escalier des taux : montée éclair, descente prudente",
-         fig_en="The rate staircase: lightning climb, cautious descent",
+         fig_fr="Les taux : montée éclair, descente, puis nouvelle hausse",
+         fig_en="Rates: lightning climb, descent, then a new rise",
          live=True, data=DATA_5, fig=FIG_5),
     dict(name="fig06-10ans",
          fig_fr="Le prix de l'argent : le rendement américain à 10 ans",

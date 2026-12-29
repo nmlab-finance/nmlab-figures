@@ -10,6 +10,7 @@ en direct, ou points embarqués pour un schéma) et ``build_figure(...) -> Figur
 construit la figure. Le module partagé ``nmlab_style`` porte le design system.
 """
 
+import nb_kit
 import json
 import os
 import sys
@@ -1188,7 +1189,7 @@ def build():
                 "language_info": {"name": "python"},
             },
             "cells": [as_cell("markdown", intro),
-                      as_cell("code", "\n\n\n".join(codes))],   # une seule cellule code
+                      as_cell("code", nb_kit.single_display("\n\n\n".join(codes)))],   # une seule cellule code
         }
         with open(path, "w", encoding="utf-8") as f:
             json.dump(nb, f, ensure_ascii=False, indent=1)
