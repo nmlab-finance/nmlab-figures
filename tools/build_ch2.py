@@ -499,7 +499,7 @@ DATA_6 = '''def behavior_gap(lang: str) -> dict:
             buy="you buy\\n(euphoria)", sell="you sell\\n(panic)",
             r_place="+8.2% / yr", r_invest="+7.0% / yr",
             place_lab="The funds'\\nreturn", invest_lab="The investor's\\nreturn",
-            gap="behavior gap", gap_val="\\u22121.2 point / yr")
+            gap="behavior gap", gap_val="\\u22121.2 points / yr")
     return common'''
 
 FIG_6 = '''import numpy as np
@@ -688,7 +688,7 @@ FIG_8 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="Se préparer plutôt que prévoir",
-        sub="Cartographier les mondes plausibles au lieu d'en parier un seul",
+        sub="Cartographier les mondes plausibles au lieu de parier sur un seul",
         note="La bonne question n'est plus \\u00ab que va-t-il se passer ? \\u00bb mais \\u00ab si le régime X survient,\\n"
              "suis-je ruiné ou seulement mal à l'aise ? \\u00bb \\u2014 un raisonnement par scénarios."),
     "en": dict(

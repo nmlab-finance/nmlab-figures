@@ -227,8 +227,8 @@ DATA_3 = '''def producers(lang: str) -> dict:
                  items=["ISM · industry PMI (1930s)", "S&P Global · PMI, dozens of countries",
                         "Conf. Board, U. Michigan · confidence"]),
         ],
-        legend=[("blue", "realized activity — « hard » data"),
-                ("rose", "opinion survey — « soft » data"),
+        legend=[("blue", "realized activity — “hard” data"),
+                ("rose", "opinion survey — “soft” data"),
                 ("muted", "comparisons & standards")],
     )'''
 
@@ -288,7 +288,7 @@ def build_figure(data: dict, lang: str) -> Figure:
                 fontsize=21, fontstyle="italic", color=nm.COLORS["muted"])
         ax.plot([rx + 50, rx + rw - 45], [rtop - 126, rtop - 126], color=nm.COLORS[card["dot"]],
                 linewidth=2.0, alpha=0.9)
-        _bullets(ax, rx + 70, rx + 106, rtop - 170, card["items"], nm.COLORS[card["dot"]], step=45, fs=22)
+        _bullets(ax, rx + 70, rx + 106, rtop - 160, card["items"], nm.COLORS[card["dot"]], step=38, fs=20)
 
     # Légende en bas.
     lx0 = [60, 700, 1330]
@@ -522,7 +522,7 @@ LABELS = {
         xlabels=["end of the\\nperiod", "+15 d", "+30 d", "+60 d", "+90 d"],
         before="published BEFORE the end\\nof the measured period",
         after="published after the end of the period",
-        block_hi="rich but moving: the big « hard » numbers\\nare published fast... then revised for years",
+        block_hi="rich but moving: the big “hard” numbers\\nare published fast... then revised for years",
         block_lo="fast and stable: administrative counters\\nand surveys — but the former are narrow,\\nthe latter measure only a feeling",
         note="Stylized positions, to read as orders of magnitude. Raw CPI is almost never revised; GDP and\\n"
              "employment are revised for years. Blue: realized activity. Red: opinion surveys."),
@@ -551,11 +551,11 @@ def build_figure(points: list[tuple[float, float, str]], lang: str) -> Figure:
     ax.set_yticklabels(text["ylabels"], linespacing=1.2)
     ax.tick_params(length=0)
     # Repères des deux moitiés (avant / après la fin de période).
-    ax.text(-9, 3.45, text["before"], ha="center", va="center", fontsize=20,
+    ax.text(-1.2, 3.45, text["before"], ha="right", va="center", fontsize=15.5,
             fontstyle="italic", color=nm.COLORS["muted"], linespacing=1.25)
-    ax.text(6, 3.52, text["after"], ha="left", va="center", fontsize=20,
+    ax.text(1.6, 3.52, text["after"], ha="left", va="center", fontsize=17,
             fontstyle="italic", color=nm.COLORS["muted"])
-    ax.text(55, 2.72, text["block_hi"], ha="center", va="center", fontsize=21,
+    ax.text(62, 2.62, text["block_hi"], ha="center", va="center", fontsize=21,
             color=nm.COLORS["muted"], linespacing=1.35)
     ax.text(60, 0.72, text["block_lo"], ha="center", va="center", fontsize=21,
             color=nm.COLORS["muted"], linespacing=1.35)
@@ -608,11 +608,11 @@ LABELS = {
         above="above zero: the economy grows", below="below: it contracts",
         zero="0%", ann_t1="Sept. 2023: Q1\\nsinks to −2.0%", lab_t1="Q1 at −1.0%",
         ann_t2="Sept. 2024: Q2 climbs\\nBACK ABOVE zero", read26="2026 reading:\\nQ2 at +0.6%",
-        head="summer 2022: two negative quarters in the headlines\\n— the famous « technical recession »",
+        head="summer 2022: two negative quarters in the headlines\\n— the famous “technical recession”",
         xlab="date on which the data are read",
         xticks=["mid-2022", "2023", "2024", "2025", "2026", "mid-2026"],
         note="Real vintage data: Bureau of Economic Analysis, via ALFRED (series A191RL1Q225SBEA).\\n"
-             "Successive revisions: the 2022 « technical recession » ended up vanishing from the data."),
+             "Successive revisions: the 2022 “technical recession” ended up vanishing from the data."),
 }
 
 def build_figure(vintages: dict, lang: str) -> Figure:
@@ -628,15 +628,15 @@ def build_figure(vintages: dict, lang: str) -> Figure:
     ax.step(x2, y2, where="post", color=nm.COLORS["rose"], linewidth=3.0, label=text["leg_t2"], zorder=4)
     ax.scatter(x2, y2, s=90, color=nm.COLORS["rose"], zorder=5)
     ax.set_xlim(pd.Timestamp("2022-06-01"), pd.Timestamp("2026-07-20"))
-    ax.set_ylim(-2.25, 1.2)
+    ax.set_ylim(-2.75, 1.2)
     ax.set_yticks([-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0])
     fmt = (lambda v, _: f"{v:+.1f} %".replace(".", ",").replace("+0,0 %", "0,0 %")) if lang == "fr" \\
         else (lambda v, _: f"{v:+.1f}%".replace("+0.0%", "0.0%"))
     ax.yaxis.set_major_formatter(FuncFormatter(fmt))
     xt = [pd.Timestamp(d) for d in ("2022-07-01", "2023-01-01", "2024-01-01", "2025-01-01",
-                                    "2026-01-01", "2026-07-01")]
+                                    "2026-01-01")]
     ax.set_xticks(xt)
-    ax.set_xticklabels(text["xticks"])
+    ax.set_xticklabels(text["xticks"][:5])
     ax.set_xlabel(text["xlab"])
     ax.grid(True, color=nm.COLORS["grid"], linewidth=1.0)
     # Repères et annotations.
@@ -646,9 +646,9 @@ def build_figure(vintages: dict, lang: str) -> Figure:
             fontsize=21, color=nm.COLORS["muted"])
     ax.text(pd.Timestamp("2026-06-20"), 0.06, text["zero"], ha="right", va="bottom",
             fontsize=24, color=nm.COLORS["text"])
-    ax.text(pd.Timestamp("2023-01-15"), -1.28, text["ann_t1"], ha="left", va="center",
+    ax.text(pd.Timestamp("2023-10-20"), -1.62, text["ann_t1"], ha="left", va="center",
             fontsize=22, fontweight="bold", color=nm.COLORS["blue"], linespacing=1.35)
-    ax.text(pd.Timestamp("2025-02-01"), -0.86, text["lab_t1"], ha="left", va="center",
+    ax.text(pd.Timestamp("2025-02-01"), -1.18, text["lab_t1"], ha="left", va="center",
             fontsize=23, fontweight="bold", color=nm.COLORS["blue"])
     ax.annotate(text["ann_t2"], xy=(pd.Timestamp("2024-09-26"), 0.3),
                 xytext=(pd.Timestamp("2025-01-01"), -0.62), ha="left", va="center",
@@ -656,7 +656,7 @@ def build_figure(vintages: dict, lang: str) -> Figure:
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8))
     ax.text(pd.Timestamp("2024-11-01"), 0.92, text["read26"], ha="left", va="center",
             fontsize=22, fontweight="bold", color=nm.COLORS["rose"], linespacing=1.35)
-    ax.text(pd.Timestamp("2022-07-10"), -1.9, text["head"], ha="left", va="top",
+    ax.text(pd.Timestamp("2022-07-10"), -2.2, text["head"], ha="left", va="top",
             fontsize=22, fontweight="bold", color=nm.COLORS["text"], linespacing=1.35)
     legend = ax.legend(loc="upper left", fontsize=21, frameon=True, handlelength=1.8,
                        borderpad=0.9, labelspacing=0.6, bbox_to_anchor=(0.015, 0.98))
@@ -769,7 +769,7 @@ DATA_9 = '''def trust_continuum(lang: str) -> list[tuple[str, str, list[str]]]:
           "to be a good measure —", "a watched number is one", "worth working"]),
         ("Numbers under influence", "rose",
          ["Greece 2009: deficit 3.7%", "→ 15.4% of GDP;",
-          "Argentina: IMF censure", "(2013); « man-made »", "Chinese provincial GDP"]),
+          "Argentina: IMF censure", "(2013); “man-made”", "Chinese provincial GDP"]),
     ]'''
 
 FIG_9 = '''from matplotlib.figure import Figure
@@ -800,11 +800,11 @@ def build_figure(cards: list[tuple[str, str, list[str]]], lang: str) -> Figure:
     for i, (name, color_key, lines) in enumerate(cards):
         x = x0 + i * (card_w + gap)
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS[color_key], lw=2.6, radius=26)
-        ax.text(x + 52, top - 62, name, ha="left", va="center",
-                fontsize=30, fontweight="bold", color=nm.COLORS["text"])
+        ax.text(x + 40, top - 62, name, ha="left", va="center",
+                fontsize=25, fontweight="bold", color=nm.COLORS["text"])
         for j, line in enumerate(lines):
-            ax.text(x + 52, top - 158 - j * 66, line, ha="left", va="center",
-                    fontsize=24, color=nm.COLORS["muted"])
+            ax.text(x + 40, top - 158 - j * 66, line, ha="left", va="center",
+                    fontsize=19, color=nm.COLORS["muted"])
 
     ax.annotate("", xy=(1620, 250), xytext=(280, 250),
                 arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["muted"], lw=2.4))

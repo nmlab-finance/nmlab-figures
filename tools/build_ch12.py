@@ -132,7 +132,7 @@ LABELS = {
               "2nd slowdown\\n2005-19", "Recovery?\\n2019-25"],
         labor_labels=["2.8%", "1.4%", "3.0%", "1.5%", "2.2%"],
         tfp_labels=["1.88%", "0.30%", "1.51%", "0.53%", "1.04%"],
-        note="TFP (pure efficiency) collapses to 0.3%/yr in 1973-95: the « Solow paradox », computers everywhere\\n"
+        note="TFP (pure efficiency) collapses to 0.3%/yr in 1973-95: the “Solow paradox”, computers everywhere\\n"
              "but in the numbers. Then the 1995-2005 rebound. Source: BLS via FRED (OPHNFB, MFPNFBS)."),
 }
 
@@ -164,6 +164,8 @@ def build_figure(labor: list[float], tfp: list[float], lang: str) -> Figure:
     ax.legend(loc="upper right", frameon=False, fontsize=22, labelcolor=nm.COLORS["text"],
               handlelength=1.1, handleheight=1.1, borderaxespad=0.8)
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 
@@ -209,7 +211,7 @@ LABELS = {
         mult_slow="× 1.43",
         gap="+ 39%\\nin income",
         note="A gap of 1.4 points of annual growth — the price of the slowdown — leaves a generation\\n"
-             "28% poorer. That is why productivity is « almost everything » (Krugman)."),
+             "28% poorer. That is why productivity is “almost everything” (Krugman)."),
 }
 
 def build_figure(years: list[int], golden: list[float], slow: list[float], lang: str) -> Figure:
@@ -236,7 +238,7 @@ def build_figure(years: list[int], golden: list[float], slow: list[float], lang:
                 fontweight="bold", color=nm.COLORS["blue"])
     ax.annotate("", xy=(25, golden[-1]), xytext=(25, slow[-1]),
                 arrowprops=dict(arrowstyle="<->", color=nm.COLORS["text"], lw=1.8))
-    ax.text(21.3, (golden[-1] + slow[-1]) / 2, text["gap"], ha="center", va="center",
+    ax.text(22.0, (golden[-1] + slow[-1]) / 2 - 10, text["gap"], ha="center", va="center",
             fontsize=24, fontweight="bold", color=nm.COLORS["text"], linespacing=1.5)
     ax.legend(loc="upper left", frameon=False, fontsize=22, labelcolor=nm.COLORS["text"],
               handlelength=1.6, borderaxespad=1.0)
@@ -265,19 +267,19 @@ LABELS = {
         sub="Il a fallu quarante ans pour que l'électricité paie",
         ylab="part de la force motrice des usines électrifiée, %",
         cats=["1899", "années 1920"],
-        value_labels=["< 5 %", "53 %"],
+        value_labels=["< 5 %", "> 50 %"],
         span="≈ 40 ans après Edison (1882)",
         note="La première centrale d'Edison ouvre en 1882 ; il faut attendre les années 1920 pour que la moitié de la force\\n"
-             "motrice des usines soit électrique — et que la productivité décolle. Source : Paul David (1990)."),
+             "motrice des usines soit électrique — et que la productivité décolle. Sources : Paul David (1990), Warren Devine (1983)."),
     "en": dict(
         title="The lesson of the dynamo",
         sub="It took forty years for electricity to pay off",
         ylab="share of factory mechanical drive electrified, %",
         cats=["1899", "1920s"],
-        value_labels=["< 5%", "53%"],
+        value_labels=["< 5%", "> 50%"],
         span="≈ 40 years after Edison (1882)",
         note="Edison's first power station opens in 1882; it takes until the 1920s for half of factory power to be\\n"
-             "electric — and for productivity to take off. Source: Paul David (1990)."),
+             "electric — and for productivity to take off. Sources: Paul David (1990), Warren Devine (1983)."),
 }
 
 def build_figure(values: list[float], lang: str) -> Figure:
@@ -357,6 +359,8 @@ def build_figure(values: list[float], lang: str) -> Figure:
         ax.annotate(label, (pos, value), xytext=(0, 14), textcoords="offset points",
                     ha="center", va="bottom", fontsize=34, fontweight="bold", color=nm.COLORS["text"])
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 

@@ -260,7 +260,7 @@ def build_figure(us: Series, eu: Series, lang: str) -> Figure:
     ax.set_ylim(84, 117)
     ax.set_yticks(range(85, 116, 5))
     ax.set_xlim(T("2019-01-01"), T("2026-01-01"))
-    ax.xaxis.set_major_locator(mdates.YearLocator())
+    ax.set_xticks([T(f"{y}-01-01") for y in range(2019, 2026)])
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
     ax.text(T("2019-02-01"), 100.7, text["base"], fontsize=20, color=nm.COLORS["muted"], va="bottom")
@@ -284,7 +284,7 @@ def build_figure(us: Series, eu: Series, lang: str) -> Figure:
     ax.annotate(text["end_us"], xy=(us.index[-1], us.iloc[-1]), xytext=(0, 20),
                 textcoords="offset points", fontsize=25, fontweight="bold",
                 color=nm.COLORS["blue2"], va="bottom", ha="right")
-    ax.annotate(text["end_eu"], xy=(eu.index[-1], eu.iloc[-1]), xytext=(0, -22),
+    ax.annotate(text["end_eu"], xy=(eu.index[-1], eu.iloc[-1]), xytext=(0, -36),
                 textcoords="offset points", fontsize=25, fontweight="bold",
                 color=nm.COLORS["rose"], va="top", ha="right")
 
@@ -364,6 +364,8 @@ def build_figure(ratio: Series, lang: str) -> Figure:
                 fontsize=21.5, color=nm.COLORS["text"], va="center", ha="left",
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.4))
     nm.header(fig, text["title"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 
@@ -431,26 +433,26 @@ def build_figure(fed: Series, ecb: Series, lang: str) -> Figure:
     ax.scatter([ecb_cut], [ecb.loc[ecb_cut]], s=130, facecolors="none",
                edgecolors=nm.COLORS["rose"], linewidths=2.4, zorder=6)
 
-    ax.set_ylim(-1.35, 6.4)
+    ax.set_ylim(-2.1, 6.4)
     ax.set_yticks(range(-1, 7))
     ax.yaxis.set_major_formatter(pct)
     ax.set_xlim(T("2019-01-01"), T("2026-01-01"))
-    ax.xaxis.set_major_locator(mdates.YearLocator())
+    ax.set_xticks([T(f"{y}-01-01") for y in range(2019, 2026)])
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
     ax.annotate(text["fed_zero"], xy=(T("2020-03-16"), 0.25), xytext=(T("2020-06-01"), 1.55),
                 fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5,
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.4))
-    ax.annotate(text["ecb_exit"], xy=(T("2022-07-27"), -0.5), xytext=(T("2020-08-01"), -0.75),
+    ax.annotate(text["ecb_exit"], xy=(T("2022-07-27"), -0.5), xytext=(T("2020-06-01"), -1.35),
                 fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5,
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.4))
     ax.text(T("2022-08-01"), 5.85, text["fed_peak"], fontsize=21, color=nm.COLORS["text"], va="center", ha="left")
-    ax.text(T("2023-07-01"), 3.15, text["ecb_peak"], fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5)
-    ax.text(T("2023-10-01"), 1.55, text["cuts"], fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5)
+    ax.text(T("2023-08-20"), 3.05, text["ecb_peak"], fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5)
+    ax.text(T("2023-07-25"), 1.2, text["cuts"], fontsize=21, color=nm.COLORS["text"], va="center", ha="left", linespacing=1.5)
 
-    ax.text(T("2024-08-01"), 3.35, text["end_fed"], fontsize=24, fontweight="bold",
+    ax.text(T("2024-12-20"), 4.95, text["end_fed"], fontsize=24, fontweight="bold",
             color=nm.COLORS["blue2"], va="center", ha="left")
-    ax.text(T("2025-03-01"), 1.75, text["end_ecb"], fontsize=24, fontweight="bold",
+    ax.text(T("2025-03-20"), 1.55, text["end_ecb"], fontsize=24, fontweight="bold",
             color=nm.COLORS["rose"], va="center", ha="left")
 
     leg = ax.legend(loc="upper left", bbox_to_anchor=(0.015, 0.97), fontsize=21,

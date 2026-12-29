@@ -140,9 +140,9 @@ LABELS = {
              "réels. Et ce sont des ANNONCES, avec la raison DÉCLARÉE par l'employeur. Sources : Challenger ; BLS (JOLTS)."),
     "en": dict(
         title="The alarming figure, put back to scale",
-        sub="Announced cuts « because of AI » and layoffs actually recorded",
+        sub="Announced cuts “because of AI” and layoffs actually recorded",
         ylab="number of jobs (log scale)",
-        cats=["Announcements\\n« attributed to AI »\\n(per month, H1 2026)", "REAL layoffs\\n(per month, May 2026)"],
+        cats=["Announcements\\n“attributed to AI”\\n(per month, H1 2026)", "REAL layoffs\\n(per month, May 2026)"],
         value_labels=["16,957", "1,700,000"],
         ratio="about 1%",
         note="The 101,743 cuts attributed to AI in the first half of 2026 weigh about 1% of real layoffs. And these\\n"
@@ -323,15 +323,15 @@ DATA_05 = '''def studies(lang: str) -> list[tuple[str, str, str]]:
             ("Réserve fédérale", nm.COLORS["blue"], "aucune baisse des offres là où l'IA est adoptée"),
             ("NBER (≈750 dirigeants)", nm.COLORS["blue"], "peu de preuves d'un déclin agrégé — réallocation"),
             ("Anthropic", nm.COLORS["blue"], "aucune hausse du chômage des exposés"),
-            ("Google / EIG", nm.COLORS["rose"], "le déclin des juniors commence avant ChatGPT"),
+            ("Google / EIG", nm.COLORS["rose"], "les offres reculent avant ChatGPT"),
         ]
     return [
         ("Stanford (Brynjolfsson)", nm.COLORS["amber"], "−16% relative (6% raw) — does not establish causality"),
-        ("Yale Budget Lab", nm.COLORS["blue"], "no visible impact — but « underpowered »"),
+        ("Yale Budget Lab", nm.COLORS["blue"], "no visible impact — but “underpowered”"),
         ("Federal Reserve", nm.COLORS["blue"], "no drop in postings where AI is adopted"),
         ("NBER (≈750 executives)", nm.COLORS["blue"], "little evidence of an aggregate decline — reallocation"),
         ("Anthropic", nm.COLORS["blue"], "no rise in unemployment among the exposed"),
-        ("Google / EIG", nm.COLORS["rose"], "the junior decline starts before ChatGPT"),
+        ("Google / EIG", nm.COLORS["rose"], "job postings fall before ChatGPT"),
     ]'''
 
 FIG_05 = '''from matplotlib.figure import Figure

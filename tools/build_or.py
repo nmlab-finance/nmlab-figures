@@ -650,7 +650,7 @@ LABELS = {
     "en": dict(
         title="Four blocks that add up to exactly 100%",
         sub="Accounting decomposition of the dollar gold price, 1999 Q1 to 2026 Q1 (×17.00).",
-        fx="Relative\\ndollar", cpi="Local prices", money="Broad money\\nbeyond prices",
+        fx="Dollar", cpi="Local prices", money="Broad money\\nbeyond prices",
         residual="Residual",
         legend=["Dollar against the seven other currencies",
                 "Rise in the eight consumer price indices",

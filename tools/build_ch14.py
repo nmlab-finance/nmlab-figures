@@ -76,9 +76,9 @@ def caption(peak_val: float, latest_val: float, lang: str) -> str:
     if lang == "fr":
         value = f"{decline:.1f}".replace(".", ",")
         return ("La population en âge de travailler culmine en 1995 (moyenne annuelle), TREIZE ANS avant la population totale,\\n"
-                f"et a reculé de {value} % depuis. La « stagnation » japonaise est d'abord un fait démographique. Source : Banque du Japon, FRED.")
+                f"et a reculé de {value} % depuis. La « stagnation » japonaise est d'abord un fait démographique. Source : OCDE, via FRED.")
     return ("The working-age population peaks in 1995 (annual average), THIRTEEN YEARS before the total population,\\n"
-            f"and has fallen {decline:.1f}% since. Japan's « stagnation » is first a demographic fact. Source: Bank of Japan, FRED.")
+            f"and has fallen {decline:.1f}% since. Japan's “stagnation” is first a demographic fact. Source: OECD, via FRED.")
 
 def build_figure(pop: Series, lang: str) -> Figure:
     """Population en âge de travailler du Japon, avec le pic de 1995 et le dernier point."""
@@ -268,6 +268,8 @@ def build_figure(japan: list[float], usa: list[float], lang: str) -> Figure:
 
     ax.legend(loc="upper left", fontsize=21, frameon=False, labelcolor=nm.COLORS["text"], handlelength=1.3)
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 
@@ -282,7 +284,7 @@ DATA_4 = '''def load_dividend() -> tuple[list[float], list[float]]:
     Demographic boost and achieved GDP-per-capita growth: East Asia vs Latin America
     (Bloom & Williamson 1998 ; Bloom, Canning & Sevilla 2003)."""
     boost = [1.6, 1.1]
-    growth = [6.11, 0.7]
+    growth = [6.8, 0.7]
     return boost, growth
 
 boost, growth = load_dividend()'''
@@ -297,20 +299,20 @@ LABELS = {
         ylab="points de croissance annuelle",
         cats=["Asie de l'Est", "Amérique latine"],
         boost="coup de pouce démographique", growth="croissance du PIB par habitant",
-        boost_labels=["1,6 pt", "1,1 pt"], growth_labels=["6,1 %", "0,7 %"],
-        note="L'Amérique latine a reçu un coup de pouce démographique proche de celui de l'Asie — et a crû huit fois\\n"
-             "moins vite. La démographie ouvre une fenêtre ; elle ne la traverse pas à votre place. Sources : Bloom &\\n"
-             "Williamson (1998) ; Bloom, Canning & Sevilla (2003)."),
+        boost_labels=["1,6 pt", "1,1 pt"], growth_labels=["6,8 %", "0,7 %"],
+        note="L'Amérique latine a reçu un coup de pouce démographique proche de celui de l'Asie — et a crû près de dix\\n"
+             "fois moins vite. Coup de pouce : 1965-1990 (Amérique du Sud pour la seconde barre) ; croissance : 1975-1995.\\n"
+             "Sources : Bloom & Williamson (1998) ; Bloom, Canning & Sevilla (2003)."),
     "en": dict(
         title="The same gift, two destinies",
         sub="The demographic boost and the growth actually obtained",
         ylab="points of annual growth",
         cats=["East Asia", "Latin America"],
         boost="demographic boost", growth="GDP-per-capita growth",
-        boost_labels=["1.6 pt", "1.1 pt"], growth_labels=["6.1%", "0.7%"],
-        note="Latin America got a demographic boost close to Asia's — and grew eight times more slowly. Demography\\n"
-             "opens a window; it does not climb through it for you. Sources: Bloom & Williamson (1998); Bloom,\\n"
-             "Canning & Sevilla (2003)."),
+        boost_labels=["1.6 pt", "1.1 pt"], growth_labels=["6.8%", "0.7%"],
+        note="Latin America got a demographic boost close to Asia's — and grew nearly ten times more slowly.\\n"
+             "Boost: 1965-1990 (South America for the second bar); growth: 1975-1995.\\n"
+             "Sources: Bloom & Williamson (1998); Bloom, Canning & Sevilla (2003)."),
 }
 
 def build_figure(boost: list[float], growth: list[float], lang: str) -> Figure:

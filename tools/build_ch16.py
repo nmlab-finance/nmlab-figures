@@ -120,7 +120,7 @@ LABELS = {
         ylab="saving rate, % of disposable income",
         cats=["Top 1%", "Next 9%", "51st-90th\\npercentile", "Bottom 50%"],
         value_labels=[">40%", "20%", "12%", "≈ 0%"],
-        note="The richest 1% save more than 40% of their income; the bottom half, nothing. This « glut of the rich »,\\n"
+        note="The richest 1% save more than 40% of their income; the bottom half, nothing. This “glut of the rich”,\\n"
              "as large as the global glut, financed the middle's debt — not investment. Source: Mian, Straub & Sufi (2025)."),
 }
 

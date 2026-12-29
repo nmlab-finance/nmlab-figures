@@ -280,7 +280,7 @@ LABELS = {
         title="Le paradoxe de l'épargne",
         sub="Épargner enrichit un ménage. Mais si tous épargnent en même temps, la dépense de l'un étant le revenu de l'autre,\\n"
             "les revenus reculent — et l'épargne totale n'augmente pas ; elle peut même diminuer.",
-        note="À gauche, la vérité micro : pour un ménage isolé, épargner, c'est s'enrichir. À droite, la vérité macro : quand tous serrent la ceinture\\n"
+        note="À gauche, la vérité micro : pour un ménage isolé, épargner, c'est s'enrichir. À droite, la vérité macro : quand tous se serrent la ceinture\\n"
              "ensemble, les revenus baissent et l'effort d'épargne se sabote lui-même. C'est pourquoi l'économie n'est pas un ménage."),
     "en": dict(
         title="The paradox of thrift",
@@ -412,16 +412,16 @@ def build_figure(t: dict, lang: str) -> Figure:
     ax.plot([230, 640], [270, 520], color=nm.COLORS["blue"], lw=3.0)       # offre
     ax.plot([230, 640], [520, 270], color=nm.COLORS["rose"], lw=3.0)       # demande
     ax.scatter([435], [395], s=110, color=nm.COLORS["text"], zorder=4, edgecolors="none")
-    ax.text(410, 445, t["eq"], ha="right", va="center", fontsize=21,
+    ax.text(435, 478, t["eq"], ha="center", va="center", fontsize=21,
             fontstyle="italic", color=nm.COLORS["text"])
-    ax.text(655, 520, t["supply"], ha="left", va="center", fontsize=22,
+    ax.text(745, 556, t["supply"], ha="right", va="center", fontsize=22,
             fontweight="bold", color=nm.COLORS["blue"])
-    ax.text(655, 268, t["demand"], ha="left", va="center", fontsize=22,
+    ax.text(745, 322, t["demand"], ha="right", va="center", fontsize=22,
             fontweight="bold", color=nm.COLORS["rose"])
     ax.text(ox - 22, 555, t["price"], ha="center", va="top", rotation=90,
             fontsize=20, color=nm.COLORS["muted"])
     ax.text(690, oy - 26, t["qty"], ha="right", va="top", fontsize=20, color=nm.COLORS["muted"])
-    ax.text(455, 300, t["ceteris"], ha="center", va="center", fontsize=20,
+    ax.text(435, 288, t["ceteris"], ha="center", va="center", fontsize=17,
             fontstyle="italic", color=nm.COLORS["muted"], linespacing=1.4)
 
     # ── volet macro : quatre secteurs en boucle ──────────────────────────────
@@ -445,7 +445,7 @@ def build_figure(t: dict, lang: str) -> Figure:
     _arrow(ax, (1200, 250), (1400, 250), nm.COLORS["blue"], -0.35)     # état -> banques
     _arrow(ax, (1400, 210), (1200, 210), mauve, -0.35)                 # banques -> état
     nm.card(ax, 1170, 336, 260, 100, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], lw=1.8, radius=14)
-    ax.text(1300, 386, t["center"], ha="center", va="center", fontsize=19,
+    ax.text(1300, 386, t["center"], ha="center", va="center", fontsize=16.5,
             fontstyle="italic", color=nm.COLORS["muted"], linespacing=1.4)
 
     nm.header(fig, text["title"], text["sub"])
@@ -513,19 +513,19 @@ def build_figure(years: list[int], rate: list[float], lang: str) -> Figure:
     ax.grid(axis="x", visible=False)
 
     ax.scatter([1933], [24.9], s=120, color=nm.COLORS["rose"], zorder=5)
-    ax.annotate(text["peak"], xy=(1933, 24.9), xytext=(1935.2, 28.4), ha="left", va="center",
+    ax.annotate(text["peak"], xy=(1933, 24.9), xytext=(1935.2, 29.4), ha="left", va="center",
                 fontsize=21, fontweight="bold", color=nm.COLORS["text"], linespacing=1.4,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8),
                 bbox=dict(boxstyle="round,pad=0.5", facecolor="#3a1e28",
                           edgecolor=nm.COLORS["rose"], linewidth=2.0))
-    ax.annotate(text["keynes"], xy=(1936, 20.5), xytext=(1936.9, 22.8), ha="left", va="center",
+    ax.annotate(text["keynes"], xy=(1936, 20.5), xytext=(1936.9, 22.4), ha="left", va="center",
                 fontsize=20, fontweight="bold", color=nm.COLORS["text"], linespacing=1.4,
                 bbox=dict(boxstyle="round,pad=0.5", facecolor=nm.COLORS["card"],
                           edgecolor=nm.COLORS["blue"], linewidth=2.0))
     ax.annotate(text["crash"], xy=(1929, 3.2), xytext=(1927.3, 10.5), ha="center", va="bottom",
                 fontsize=21, fontweight="bold", color=nm.COLORS["text"],
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["muted"], lw=1.6))
-    ax.annotate(text["war"], xy=(1942.4, 3.4), xytext=(1941.6, 9.3), ha="center", va="bottom",
+    ax.annotate(text["war"], xy=(1942.4, 3.4), xytext=(1943.7, 9.3), ha="center", va="bottom",
                 fontsize=20, fontstyle="italic", color=nm.COLORS["muted"], linespacing=1.4,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["muted"], lw=1.5))
 

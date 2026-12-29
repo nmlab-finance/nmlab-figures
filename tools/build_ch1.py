@@ -68,7 +68,7 @@ def pct(decimals: int, lang: str) -> FuncFormatter:
     """Formateur d'axe en pourcentage, virgule décimale en français."""
     def fmt(v, _):
         s = f"{v:.{decimals}f} %"
-        return s.replace(".", ",") if lang == "fr" else s
+        return s.replace(".", ",") if lang == "fr" else s.replace(" %", "%")
     return FuncFormatter(fmt)
 
 def build_figure(series: list[tuple], lang: str) -> Figure:
@@ -463,7 +463,7 @@ LABELS = {
 
 def pct(lang: str) -> FuncFormatter:
     """Formateur d'axe : « 4 % » (virgule décimale non nécessaire ici)."""
-    return FuncFormatter(lambda v, _: f"{v:.0f} %")
+    return FuncFormatter(lambda v, _: f"{v:.0f} %" if lang == "fr" else f"{v:.0f}%")
 
 def build_figure(jan22: list[float], dec22: list[float], lang: str) -> Figure:
     """Deux courbes de taux (janv. bleu, déc. rose), écart de +2,6 pts marqué à 5 ans."""
@@ -491,7 +491,7 @@ def build_figure(jan22: list[float], dec22: list[float], lang: str) -> Figure:
                 arrowprops=dict(arrowstyle="<->", color=nm.COLORS["muted"], lw=1.8))
     ax.text(6.28, 2.22, text["gap"], ha="left", va="center", fontsize=24, fontweight="bold",
             color=nm.COLORS["text"], linespacing=1.4)
-    ax.text(6.0, 4.15, text["rise"], ha="left", va="bottom", fontsize=22, fontweight="bold",
+    ax.text(6.0, 4.30, text["rise"], ha="left", va="bottom", fontsize=22, fontweight="bold",
             color=nm.COLORS["rose"], linespacing=1.4)
     ax.text(8.35, 3.3, text["invert"], ha="center", va="center", fontsize=18,
             color=nm.COLORS["muted"], style="italic", linespacing=1.4)
@@ -547,7 +547,7 @@ def pct(lang: str) -> FuncFormatter:
     """Formateur d'axe en pourcentage à une décimale (virgule en français)."""
     def fmt(v, _):
         s = f"{v:.1f} %"
-        return s.replace(".", ",") if lang == "fr" else s
+        return s.replace(".", ",") if lang == "fr" else s.replace(" %", "%")
     return FuncFormatter(fmt)
 
 def build_figure(xpts, veille, revise, lang: str) -> Figure:

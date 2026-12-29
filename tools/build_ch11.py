@@ -94,7 +94,9 @@ DATA_02 = '''from pandas import Series
 def load_gdp_per_capita() -> Series:
     """PIB réel par habitant des États-Unis (A939RX0Q048SBEA), en direct depuis FRED.
     U.S. real GDP per capita, live from FRED (chained 2017 dollars)."""
-    return nm.load_fred("A939RX0Q048SBEA")
+    quarterly = nm.load_fred("A939RX0Q048SBEA")
+    yearly = quarterly.resample("YS").agg(["mean", "count"])       # années complètes / full years
+    return yearly.loc[yearly["count"] == 4, "mean"].loc[:"2025"]
 
 gdppc = load_gdp_per_capita()'''
 
@@ -242,7 +244,7 @@ LABELS = {
         cats=["Dividendes\\nversés", "Croissance réelle\\ndes bénéfices", "Ré-évaluation\\ndu multiple"],
         value_labels=["4,03 pt", "1,94 pt", "0,37 pt"],
         note="Près des deux tiers du rendement viennent du dividende — pas de la croissance. Le multiple\\n"
-             "(PER 15,0 → 23,7 en 124 ans) n'apporte que 0,37 point. Source : données de Robert Shiller."),
+             "(PER moyen : ≈ 15 en 1899, ≈ 24 en 2023) n'apporte que 0,37 point. Source : données de Robert Shiller."),
     "en": dict(
         title="Where the return on stocks really comes from",
         sub="Decomposition of the U.S. real annual equity return, 1900-2024",
@@ -250,7 +252,7 @@ LABELS = {
         cats=["Dividends\\npaid", "Real earnings\\ngrowth", "Multiple\\nre-rating"],
         value_labels=["4.03 pt", "1.94 pt", "0.37 pt"],
         note="Nearly two-thirds of the return comes from the dividend — not from growth. The multiple\\n"
-             "(P/E 15.0 → 23.7 over 124 years) adds only 0.37 point. Source: Robert Shiller's data."),
+             "(average P/E: ≈ 15 in 1899, ≈ 24 in 2023) adds only 0.37 point. Source: Robert Shiller's data."),
 }
 
 def build_figure(components: list[float], lang: str) -> Figure:
@@ -287,7 +289,7 @@ DATA_05 = '''def dilution_gap() -> list[float]:
     """Croissance réelle annuelle 1929-2023 : PIB réel (l'économie) vs bénéfice réel
     par action (l'actionnaire), en % — l'écart est la dilution.
     Real annual growth 1929-2023: real GDP vs real earnings per share (%)."""
-    return [3.19, 2.22]
+    return [3.19, 2.06]
 
 bars = dilution_gap()'''
 
@@ -299,8 +301,8 @@ LABELS = {
         sub="Croissance de l'économie et croissance du bénéfice par action, 1929-2023",
         ylab="croissance réelle, %/an",
         cats=["PIB réel\\n(l'économie)", "Bénéfices réels par action\\n(l'actionnaire)"],
-        value_labels=["3,19 %/an", "2,22 %/an"],
-        gap="dilution\\n0,96 point/an",
+        value_labels=["3,19 %/an", "2,06 %/an"],
+        gap="dilution\\n1,13 point/an",
         note="L'économie a crû d'un point de plus par an que le bénéfice par action : l'écart part aux entreprises\\n"
              "nouvelles et aux actions nouvellement émises. Sources : BEA, données de Robert Shiller."),
     "en": dict(
@@ -308,8 +310,8 @@ LABELS = {
         sub="Growth of the economy and growth of earnings per share, 1929-2023",
         ylab="real growth, %/yr",
         cats=["Real GDP\\n(the economy)", "Real earnings per share\\n(the shareholder)"],
-        value_labels=["3.19%/yr", "2.22%/yr"],
-        gap="dilution\\n0.96 point/yr",
+        value_labels=["3.19%/yr", "2.06%/yr"],
+        gap="dilution\\n1.13 points/yr",
         note="The economy grew a point a year more than earnings per share: the gap goes to new firms\\n"
              "and newly issued shares. Sources: BEA, Robert Shiller's data."),
 }
@@ -338,6 +340,8 @@ def build_figure(bars: list[float], lang: str) -> Figure:
     ax.text(1.62, (bars[0] + bars[1]) / 2, text["gap"], ha="left", va="center",
             fontsize=25, fontweight="bold", color=nm.COLORS["amber"], linespacing=1.45)
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 
@@ -398,7 +402,7 @@ def build_figure(points: list, lang: str) -> Figure:
     ax.axhline(0, color=nm.COLORS["muted"], linestyle=(0, (1, 4)), linewidth=1.6, alpha=0.9)
     ax.scatter(x, y, s=340, color=nm.COLORS["blue"], zorder=3, linewidths=0)
     for name, gx, ry, dx, dy in points:
-        ax.text(gx + dx, ry + dy, name, ha="center", va="center", fontsize=23,
+        ax.text(gx + dx, ry + dy, name if lang == "en" else "années " + name[:4], ha="center", va="center", fontsize=23 if lang == "en" else 17,
                 fontweight="bold", color=nm.COLORS["text"])
     slope, intercept = np.polyfit(x, y, 1)
     line_x = np.array([0.6, 6.0])
@@ -413,6 +417,8 @@ def build_figure(points: list, lang: str) -> Figure:
     ax.legend(loc="lower right", fontsize=23, labelcolor=nm.COLORS["text"], frameon=True,
               facecolor=nm.COLORS["card"], edgecolor=nm.COLORS["edge"], borderpad=0.8, handlelength=2.2)
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 

@@ -61,16 +61,16 @@ LABELS = {
         ylab="anomalie de température, °C (vs 1951-1980)",
         paris="≈ seuil de Paris : +1,5 °C vs préindustriel",
         peak="2024 : +1,28 °C\\n(année la plus chaude)",
-        note="La base est 1951-1980 ; par rapport au préindustriel (1850-1900), ajoutez ≈ 0,3 °C — 2024 fut donc entre\\n"
-             "+1,55 °C (OMM) et +1,60 °C (Copernicus). Source : NASA GISTEMP v4."),
+        note="La base est 1951-1980 ; par rapport au préindustriel (1850-1900), ajoutez ≈ 0,2 °C : 2024 vaut\\n"
+             "+1,47 °C pour la NASA (+1,55 °C pour l'OMM, +1,60 °C pour Copernicus). Source : NASA GISTEMP v4."),
     "en": dict(
         title="The physical fact, plainly",
         sub="Global mean temperature, deviation from the 1951-1980 average",
         ylab="temperature anomaly, °C (vs 1951-1980)",
         paris="≈ Paris threshold: +1.5 °C vs pre-industrial",
         peak="2024: +1.28 °C\\n(warmest year on record)",
-        note="The baseline is 1951-1980; versus pre-industrial (1850-1900), add ≈ 0.3 °C — so 2024 was between\\n"
-             "+1.55 °C (WMO) and +1.60 °C (Copernicus). Source: NASA GISTEMP v4."),
+        note="The baseline is 1951-1980; versus pre-industrial (1850-1900), add ≈ 0.2 °C: 2024 stands at\\n"
+             "+1.47 °C for NASA (+1.55 °C for the WMO, +1.60 °C for Copernicus). Source: NASA GISTEMP v4."),
 }
 
 def build_figure(years: list[int], anomaly: list[float], lang: str) -> Figure:
@@ -82,7 +82,7 @@ def build_figure(years: list[int], anomaly: list[float], lang: str) -> Figure:
     ax = nm.axes(fig, left=0.112)
     ax.fill_between(yr, an, 0, where=an > 0, color=nm.COLORS["rose"], alpha=0.13, interpolate=True)
     ax.axhline(0, color=nm.COLORS["muted"], linewidth=1.5, alpha=0.85)
-    ax.axhline(1.2, color=nm.COLORS["amber"], linestyle=(0, (7, 5)), linewidth=2.8)
+    ax.axhline(1.31, color=nm.COLORS["amber"], linestyle=(0, (7, 5)), linewidth=2.8)
     ax.plot(yr, an, color=nm.COLORS["rose"], linewidth=2.6)
     ax.scatter([yr[-1]], [an[-1]], s=90, color=nm.COLORS["rose"], zorder=5)
     ax.set_ylim(-0.55, 1.62)
@@ -91,12 +91,14 @@ def build_figure(years: list[int], anomaly: list[float], lang: str) -> Figure:
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(1878, 2028)
     ax.set_xticks(range(1880, 2021, 20))
-    ax.text(1892, 1.30, text["paris"], fontsize=21.5, fontweight="bold",
+    ax.text(1892, 1.41, text["paris"], fontsize=21.5, fontweight="bold",
             color=nm.COLORS["amber"], va="center")
-    ax.annotate(text["peak"], xy=(yr[-1], an[-1]), xytext=(2000, 1.46),
+    ax.annotate(text["peak"], xy=(yr[-1], an[-1]), xytext=(1990, 1.10),
                 ha="center", va="center", fontsize=21.5, color=nm.COLORS["text"], linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["muted"], lw=1.6))
     nm.header(fig, text["title"], text["sub"])
+    if lang == "fr":                                 # virgule décimale
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.2f}".replace(".", ",").replace("-", "−"))
     nm.footer(fig, text["note"])
     return fig
 
@@ -120,18 +122,18 @@ LABELS = {
         title="La facture arrive déjà",
         sub="Pertes assurées des catastrophes naturelles, corrigées de l'inflation",
         ylab="pertes assurées mondiales, milliards de dollars",
-        cats=["années 1980\\n(moy./an)", "années 2000\\n(moy./an)", "2024"],
+        cats=["années 1980\\n(moy./an)", "≈ 2005-2014\\n(moy./an)", "2024"],
         value_labels=["10 Md$", "50 Md$", "137 Md$"],
         note="De 10 à 137 milliards par an en une génération. 2024 fut la 5ᵉ année d'affilée au-dessus de 100 milliards.\\n"
-             "Sources : Munich Re (repère 1980s-2000s, via Carney 2015) ; Swiss Re Institute (2024)."),
+             "Sources : Munich Re (années 1980 et ≈ 2005-2014, via Carney 2015) ; Swiss Re Institute (2024)."),
     "en": dict(
         title="The bill is already coming due",
         sub="Insured losses from natural catastrophes, adjusted for inflation",
         ylab="global insured losses, billions of dollars",
-        cats=["1980s\\n(avg./yr)", "2000s\\n(avg./yr)", "2024"],
+        cats=["1980s\\n(avg./yr)", "≈ 2005-2014\\n(avg./yr)", "2024"],
         value_labels=["$10bn", "$50bn", "$137bn"],
         note="From $10 to $137 billion a year in one generation. 2024 was the 5th straight year above $100 billion.\\n"
-             "Sources: Munich Re (1980s-2000s benchmark, via Carney 2015); Swiss Re Institute (2024)."),
+             "Sources: Munich Re (1980s and ≈ 2005-2014, via Carney 2015); Swiss Re Institute (2024)."),
 }
 
 def build_figure(losses: list[float], lang: str) -> Figure:
@@ -265,7 +267,7 @@ LABELS = {
         title="Three risks, not two",
         sub="Mark Carney's framework (Bank of England, 2015)",
         punch="The third — liability risk — is almost always forgotten.",
-        quote="« Once climate change becomes a defining issue for financial stability,\\nit may already be too late. »"),
+        quote="“Once climate change becomes a defining issue for financial stability,\\nit may already be too late.”"),
 }
 
 def build_figure(cards: list[tuple[str, str, list[str]]], lang: str) -> Figure:

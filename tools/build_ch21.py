@@ -51,10 +51,10 @@ LABELS = {
     "en": dict(
         title="Six and a half months without banks — the economy holds",
         sub="Ireland, 1970: the four main clearing banks close; cheques circulate on reputation.",
-        left_date="1 May 1970", left_sub="Closure",
-        right_date="17 Nov. 1970", right_sub="Reopening",
+        left_date="May 1, 1970", left_sub="Closure",
+        right_date="Nov. 17, 1970", right_sub="Reopening",
         pill="≈ 200 days",
-        note="Four banks stay closed for 200 days: money is not the « banknote » object but an\\n"
+        note="Four banks stay closed for 200 days: money is not the “banknote” object but an\\n"
              "architecture of accounts, promises and trust."),
 }
 
@@ -69,8 +69,8 @@ def build_figure(cards: list[tuple[str, str]], lang: str) -> Figure:
     ax.plot([205, 1540], [y, y], color=nm.COLORS["edge"], linewidth=3, zorder=1)
     ax.scatter([178], [y], s=300, color=nm.COLORS["rose"], zorder=3, clip_on=False)
     ax.scatter([1568], [y], s=300, color=nm.COLORS["blue"], zorder=3, clip_on=False)
-    nm.card(ax, 758, y - 39, 232, 78, edge=nm.COLORS["blue"], radius=39, lw=2.4)
-    ax.text(874, y, text["pill"], ha="center", va="center", fontsize=30,
+    nm.card(ax, 744, y - 39, 260, 78, edge=nm.COLORS["blue"], radius=39, lw=2.4)
+    ax.text(874, y, text["pill"], ha="center", va="center", fontsize=25,
             fontweight="bold", color=nm.COLORS["blue"], zorder=4)
     ax.text(90, y + 62, text["left_date"], ha="left", va="center", fontsize=28,
             fontweight="bold", color=nm.COLORS["text"])
@@ -85,9 +85,9 @@ def build_figure(cards: list[tuple[str, str]], lang: str) -> Figure:
     for i, (title, body) in enumerate(cards):
         x = x0 + i * (card_w + gap)
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS["edge"], lw=2.2, radius=22)
-        ax.text(x + 42, top - 56, title, ha="left", va="center", fontsize=30,
+        ax.text(x + 42, top - 56, title, ha="left", va="center", fontsize=24,
                 fontweight="bold", color=nm.COLORS["text"])
-        ax.text(x + 42, top - 150, body, ha="left", va="top", fontsize=24,
+        ax.text(x + 42, top - 122, body, ha="left", va="top", fontsize=20,
                 color=nm.COLORS["muted"], linespacing=1.5)
 
     nm.header(fig, text["title"], text["sub"])
@@ -198,22 +198,22 @@ DATA_3 = '''def milestones(lang: str) -> list[tuple[str, str, str, str]]:
     The four milestones: (badge, color, title, body), localized."""
     if lang == "fr":
         return [
-            ("COMPTER", nm.COLORS["blue"], "Comptes d'Uruk",
+            ("COMPTER", nm.COLORS["blue"], "Comptes de\\nMésopotamie",
              "Rations, loyers et\\ndettes comptabilisés en\\nunités de céréales ou\\nd'argent, bien avant la\\npièce."),
             ("PROMETTRE", nm.COLORS["teal"], "Prêt de 3 kg\\nd'argent",
              "Marchands assyriens,\\nAnatolie : crédit et\\npaiement différé\\nsur tablette d'argile."),
             ("STANDARDISER", nm.COLORS["amber"], "Pièces lydiennes",
-             "Électrum, ouest de\\nl'Anatolie, vers la fin\\ndu VIIᵉ s. av. J.-C. :\\npoids et marque\\nauthentifiés."),
+             "Électrum, ouest de\\nl'Anatolie, seconde moitié\\ndu VIIᵉ s. av. J.-C. :\\npoids et marque\\nauthentifiés."),
             ("TRANSFÉRER", nm.COLORS["rose"], "Jiaozi (Song du\\nNord)",
              "XIᵉ siècle : les jiaozi\\nprivés précèdent la\\npremière monnaie de\\npapier publique."),
         ]
     return [
-        ("COUNT", nm.COLORS["blue"], "Uruk accounts",
+        ("COUNT", nm.COLORS["blue"], "Mesopotamian\\naccounts",
          "Rations, rents and\\ndebts recorded in units\\nof grain or silver, long\\nbefore the coin."),
         ("PROMISE", nm.COLORS["teal"], "3 kg silver loan",
          "Assyrian merchants,\\nAnatolia: credit and\\ndeferred payment\\non a clay tablet."),
         ("STANDARDIZE", nm.COLORS["amber"], "Lydian coins",
-         "Electrum, western\\nAnatolia, around the\\nend of the 7th c. BCE:\\nweight and mark\\nauthenticated."),
+         "Electrum, western\\nAnatolia, second half\\nof the 7th c. BCE:\\nweight and mark\\nauthenticated."),
         ("TRANSFER", nm.COLORS["rose"], "Jiaozi (Northern\\nSong)",
          "11th century: private\\njiaozi precede the first\\npublic paper money."),
     ]'''
@@ -536,7 +536,7 @@ LABELS = {
         title="Le prêt crée le dépôt — pas la richesse",
         sub="Un crédit de 100 000 € inscrit d'un même geste un actif et un passif ; le remboursement les efface.",
         asset="Actif", liab="Passif",
-        note="La comptabilité explique le dépôt, pas sa richesse : l'actif monétaire de l'emprunteur est\\n"
+        note="La comptabilité explique le dépôt, pas une richesse : l'actif monétaire de l'emprunteur est\\n"
              "compensé par sa dette, et rembourser le principal détruit la monnaie créée."),
     "en": dict(
         title="The loan creates the deposit — not wealth",
@@ -574,9 +574,9 @@ def build_figure(stages: list[dict], lang: str) -> Figure:
         al, av, ac = s["al"]
         pl, pv, pc = s["pl"]
         ax.text(cx - 105, top - 302, al, ha="center", va="center", fontsize=23, color=nm.COLORS["muted"])
-        ax.text(cx - 105, top - 348, av, ha="center", va="center", fontsize=25, fontweight="bold", color=ac)
+        ax.text(cx - 105, top - 348, av, ha="center", va="center", fontsize=19, fontweight="bold", color=ac)
         ax.text(cx + 105, top - 302, pl, ha="center", va="center", fontsize=23, color=nm.COLORS["muted"])
-        ax.text(cx + 105, top - 348, pv, ha="center", va="center", fontsize=25, fontweight="bold", color=pc)
+        ax.text(cx + 105, top - 348, pv, ha="center", va="center", fontsize=19, fontweight="bold", color=pc)
         cap, cap_color = s["caption"]
         ax.text(cx, top - 460, cap, ha="center", va="center", fontsize=25,
                 fontweight="bold", color=cap_color, linespacing=1.4)
@@ -620,7 +620,7 @@ DATA_8 = '''def aggregates(lang: str) -> tuple[list[dict], list[tuple[str, str]]
     ]
     timeline = [
         ("2023", "Preparation\\nphase"), ("Oct. 2025", "End of\\npreparation"),
-        ("14 Jul. 2026", "Pilot: 36 PSPs\\nselected"), ("H2 2027", "Controlled\\nbeta test"),
+        ("Jul. 14, 2026", "Pilot: 36 PSPs\\nselected"), ("H2 2027", "Controlled\\nbeta test"),
         ("2029", "Possible\\nissuance"),
     ]
     return bars, timeline'''

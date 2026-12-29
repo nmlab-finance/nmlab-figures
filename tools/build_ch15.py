@@ -53,7 +53,7 @@ LABELS = {
         ylab="billions of 2017 dollars (log scale)",
         real="real GDP", potential="potential GDP (CBO)",
         gfc="2009", covid="COVID\\n2020",
-        note="Potential GDP (the sustainable « line ») is not measured: it is estimated, and revised. Real GDP oscillates\\n"
+        note="Potential GDP (the sustainable “line”) is not measured: it is estimated, and revised. Real GDP oscillates\\n"
              "around it — below it in recessions. Source: BEA and CBO via FRED (GDPC1, GDPPOT)."),
 }
 
@@ -78,8 +78,7 @@ def build_figure(real: Series, potential: Series, lang: str) -> Figure:
     ax.set_ylim(2000, 33000)
     ax.set_yticks([2000, 5000, 10000, 20000])
     ax.yaxis.set_major_formatter(nm.thousands(lang))
-    ax.set_yticks([3000, 4000, 6000, 30000], minor=True)
-    ax.yaxis.set_minor_formatter(FuncFormatter(_sci))
+    ax.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
     ax.tick_params(axis="y", which="minor", labelsize=20, labelcolor=nm.COLORS["muted"])
     ax.grid(which="minor", visible=False)
     ax.set_ylabel(text["ylab"])
@@ -213,7 +212,7 @@ LABELS = {
         ylab="real GDP growth, %",
         slope="slope ≈ −1.5", l1="1 point of unemployment", l2="≈ 1.5 point of GDP",
         note="When unemployment rises, growth weakens — by about 1.5 points of GDP per point of unemployment. A robust\\n"
-             "regularity, but not a « law »: the coefficient varies. Source: BEA and BLS via FRED (GDPC1, UNRATE)."),
+             "regularity, but not a “law”: the coefficient varies. Source: BEA and BLS via FRED (GDPC1, UNRATE)."),
 }
 
 def build_figure(okun: "DataFrame", lang: str) -> Figure:
@@ -226,17 +225,17 @@ def build_figure(okun: "DataFrame", lang: str) -> Figure:
     ax.axvline(0, color=nm.COLORS["muted"], linewidth=1.6, alpha=0.78)
     ax.scatter(x, y, s=70, color=nm.COLORS["blue"], alpha=0.8, linewidths=0, zorder=3)
     slope, intercept = np.polyfit(x, y, 1)
-    line_x = np.array([-1.7, 3.2])
+    line_x = np.array([-3.0, 4.8])
     ax.plot(line_x, intercept + slope * line_x, color=nm.COLORS["amber"], linewidth=4.0, zorder=4)
-    ax.set_xlim(-1.7, 3.2)
-    ax.set_xticks(range(-1, 4))
+    ax.set_xlim(-3.0, 4.8)
+    ax.set_xticks(range(-3, 5))
     ax.set_ylim(-4.3, 9.2)
     ax.set_yticks(range(-4, 9, 2))
     ax.set_xlabel(text["xlab"])
     ax.set_ylabel(text["ylab"])
-    ax.text(1.55, 6.15, text["slope"], ha="center", fontsize=27, fontweight="bold", color=nm.COLORS["amber"])
-    ax.text(1.55, 5.2, text["l1"], ha="center", fontsize=22, color=nm.COLORS["muted"])
-    ax.text(1.55, 4.45, text["l2"], ha="center", fontsize=22, color=nm.COLORS["muted"])
+    ax.text(2.3, 6.15, text["slope"], ha="center", fontsize=27, fontweight="bold", color=nm.COLORS["amber"])
+    ax.text(2.3, 5.2, text["l1"], ha="center", fontsize=22, color=nm.COLORS["muted"])
+    ax.text(2.3, 4.45, text["l2"], ha="center", fontsize=22, color=nm.COLORS["muted"])
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
@@ -267,7 +266,7 @@ LABELS = {
         note="Entre 2007 et 2014, le CBO abaisse de 7,3 % son estimation du potentiel de 2017 — l'essentiel dû à une\\n"
              "réévaluation des tendances d'AVANT-crise. La ligne qu'on croyait connaître était déjà fausse. Source : CBO (2014)."),
     "en": dict(
-        title="Seven points of « cruising speed » evaporated",
+        title="Seven points of “cruising speed” evaporated",
         sub="Successive CBO estimates of 2017 potential GDP",
         ylab="projected 2017 potential GDP (base 100)",
         cats=["2007\\nprojection", "2014\\nprojection"],
@@ -292,13 +291,14 @@ def build_figure(values: list[float], lang: str) -> Figure:
     ax.set_xticklabels(text["cats"], fontsize=21.5, color=nm.COLORS["muted"], linespacing=1.5)
     ax.tick_params(axis="x", length=0)
     for pos, value, label in zip(positions, values, text["value_labels"]):
-        ax.annotate(label, (pos, value), xytext=(0, 15), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=36, fontweight="bold", color=nm.COLORS["text"])
+        ax.annotate(label, (pos, value), xytext=(0, -18), textcoords="offset points",
+                    ha="center", va="top", fontsize=36, fontweight="bold", color=nm.COLORS["bg"], zorder=5)
     # Repère au niveau 100 et flèche de révision.
-    ax.plot([0.31, 2.4], [100, 100], color=nm.COLORS["muted"], linestyle=(0, (6, 4)),
+    ax.plot([0.31, 1.62], [100, 100], color=nm.COLORS["muted"], linestyle=(0, (6, 4)),
             linewidth=2.0, zorder=2)
-    ax.plot([2.0], [96], marker="*", color=nm.COLORS["rose"], markersize=17, zorder=4)
-    ax.text(2.28, 95.5, text["delta"], ha="left", va="center", fontsize=30,
+    ax.annotate("", xy=(1.55, 92.7), xytext=(1.55, 100.4), zorder=4,
+                arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["rose"], lw=2.6))
+    ax.text(1.68, 94.6, text["delta"], ha="left", va="center", fontsize=30,
             fontweight="bold", color=nm.COLORS["rose"])
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
@@ -334,7 +334,7 @@ LABELS = {
         muted="Réviser l'une force à réviser les autres : un même brouillard les enveloppe."),
     "en": dict(
         title="Three stars, one same fog",
-        sub="The « starred » quantities the Fed must estimate without ever seeing them",
+        sub="The “starred” quantities the Fed must estimate without ever seeing them",
         bold="Estimated together, in the same models.",
         muted="Revising one forces revising the others: one same fog envelops them."),
 }

@@ -131,7 +131,7 @@ LABELS = {
         note="Le chiffre nominal additionne les volumes et les prix : il peut habiller une stagnation,\\n"
              "ou masquer une récession. Seule la décomposition dit laquelle. Exemple stylisé."),
     "en": dict(
-        title="One « +5% nominal », three different economies",
+        title="One “+5% nominal”, three different economies",
         sub="Nominal growth ≈ volume growth + price rise",
         ylab="growth points",
         legend_vol="volumes (real growth)",
@@ -318,7 +318,7 @@ LABELS = {
         note="Deux bases, deux réponses : l'indice chaîné tranche en re-basant chaque année, puis en\\n"
              "enchaînant les maillons. Les États-Unis chaînent depuis 1996, l'Europe depuis les années 2000."),
     "en": dict(
-        title="« In volume », yes — but at which year's prices?",
+        title="“In volume”, yes — but at which year's prices?",
         sub="Two-good toy economy: the answer depends on which year's prices you freeze",
         note="Two bases, two answers: the chained index settles it by re-basing every year, then\\n"
              "linking the segments. The U.S. has chained since 1996, Europe since the 2000s."),
@@ -567,7 +567,7 @@ LABELS = {
         legend_i5="purchasing power, 5% inflation",
         legend_i8="purchasing power, 8% inflation",
         base="starting stake: €100",
-        note="At 8% inflation, an investment that « pays » 6% makes you poorer: €63 of purchasing power\\n"
+        note="At 8% inflation, an investment that “pays” 6% makes you poorer: €63 of purchasing power\\n"
              "after 25 years. Real return ≈ nominal return minus inflation."),
 }
 
@@ -584,7 +584,7 @@ def build_figure(savings: dict, lang: str) -> Figure:
     ax = nm.axes(fig, left=0.075, bottom=0.155)
 
     ax.axhline(100, color=nm.COLORS["muted"], linestyle=":", lw=1.6, zorder=1)
-    ax.text(13, 108, text["base"], ha="center", va="bottom", fontsize=20, color=nm.COLORS["muted"])
+    ax.text(24.8, 88, text["base"], ha="right", va="center", fontsize=20, color=nm.COLORS["muted"])
 
     ax.plot(years, nominal, color=nm.COLORS["blue"], lw=3.4, zorder=6, label=text["legend_nom"])
     ax.plot(years, real[0.02], color=nm.COLORS["text"], lw=3.0, dashes=(6, 4), zorder=4, label=text["legend_i2"])
@@ -634,14 +634,14 @@ DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
         ]
     return [
         ("Headline growth numbers are real",
-         "levels (« 30,762 billion ») and ratios (debt/GDP), though, are nominal", nm.COLORS["blue"]),
+         "levels (“30,762 billion”) and ratios (debt/GDP), though, are nominal", nm.COLORS["blue"]),
         ("Under high inflation, the nominal says nothing",
          "Turkey 2022: +106% nominal, +5.4% in volume — all the rest is prices", nm.COLORS["rose"]),
         ("Comparing two dates means comparing in real terms",
          "or deflate yourself: nominal value divided by a price index", nm.COLORS["blue"]),
         ("Your returns are nominal too",
          "subtract inflation before celebrating — 6% under 8% inflation impoverishes", nm.COLORS["rose"]),
-        ("A « real » depends on its deflator",
+        ("A “real” depends on its deflator",
          "GDP, CPI, PCE: different baskets, different answers", nm.COLORS["blue"]),
     ]
 

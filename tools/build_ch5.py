@@ -28,10 +28,10 @@ DATA_1 = '''def jargon(lang: str) -> tuple[str, list[str]]:
         words = ["statu quo ?", "hawkish ?", "courbe aplatie ?", "intégré (priced in) ?",
                  "pivot ?", "taux terminal ?", "atterrissage en douceur ?"]
         return quote, words
-    quote = ("« The Fed opted for a hold, but a statement judged hawkish\\n"
+    quote = ("“The Fed opted for a hold, but a statement judged hawkish\\n"
              "flattened the curve; the markets, which had already priced in the pivot,\\n"
              "raise their terminal-rate expectations, and the consensus\\n"
-             "now bets on a soft landing. »")
+             "now bets on a soft landing.”")
     words = ["a hold?", "hawkish?", "flattened curve?", "priced in?",
              "pivot?", "terminal rate?", "soft landing?"]
     return quote, words
@@ -94,7 +94,7 @@ DATA_2 = '''def mechanism(lang: str) -> tuple[str, str, str, list[str]]:
                 ["les taux courts dépassent les taux longs…",
                  "…parce que le marché anticipe des baisses…",
                  "…parce qu'il redoute un ralentissement"])
-    return ("« Curve\\ninversion »", "the phrase: two words", "the mechanism",
+    return ("“Curve\\ninversion”", "the phrase: two words", "the mechanism",
             ["short rates rise above long rates…",
              "…because the market expects cuts…",
              "…because it fears a slowdown"])
@@ -153,7 +153,7 @@ DATA_3 = '''from pandas import Series
 def load_prices() -> tuple[Series, Series]:
     """Indice des prix (CPIAUCSL) depuis 2018 et son glissement annuel — l'inflation — depuis 2019.
     Live from FRED: CPI level since 2018 and its year-over-year change (inflation) since 2019."""
-    cpi = nm.load_fred("CPIAUCSL").loc["2018":]
+    cpi = nm.load_fred("CPIAUCSL").loc["2018":"2025"]
     inflation = ((cpi / cpi.shift(12) - 1) * 100).loc["2019":]
     return cpi, inflation
 
@@ -174,7 +174,7 @@ LABELS = {
         note="Source : Bureau of Labor Statistics, via FRED (série CPIAUCSL). Zone grisée : la désinflation de 2022-2025 —\\n"
              "la courbe de droite descend, celle de gauche ne revient pas en arrière."),
     "en": dict(
-        title="« Inflation is slowing » does not mean « prices are falling »",
+        title="“Inflation is slowing” does not mean “prices are falling”",
         sub="United States, 2018-2025 — the same price index, read two ways",
         lvl="The level: the price index (CPI)", chg="The change: inflation year over year",
         lvl_ann="prices keep\\nrising…", chg_ann="…while inflation\\nfalls back:\\ndisinflation",
@@ -206,7 +206,7 @@ def build_figure(cpi: Series, inflation: Series, lang: str) -> Figure:
     right.scatter([peak], [inflation.max()], s=70, color=nm.COLORS["rose"], zorder=5)
     right.set_ylim(0, 10.5)
     right.set_yticks(range(0, 11, 2))
-    right.set_yticklabels([f"{v} %" for v in range(0, 11, 2)])
+    right.set_yticklabels([f"{v} %" if lang == "fr" else f"{v}%" for v in range(0, 11, 2)])
     right.set_title(text["chg"], loc="left", color=nm.COLORS["text"], fontsize=23, fontweight="bold", pad=12)
     right.annotate(text["peak"], xy=(peak, inflation.max()), xytext=(14, 2),
                    textcoords="offset points", ha="left", va="center", fontsize=20, color=nm.COLORS["text"])
@@ -412,7 +412,7 @@ LABELS = {
         expansion="expansion", pic="peak", contraction="contraction", creux="trough",
         reprise="recovery", surchauffe="overheating", recession="recession",
         soft="soft landing", hard="hard landing", ylab="activity",
-        note="« Technical » recession: two consecutive quarters of decline; the NBER requires a significant, diffuse,\\n"
+        note="“Technical” recession: two consecutive quarters of decline; the NBER requires a significant, diffuse,\\n"
              "lasting decline — in 2022 the two verdicts diverged. Stagflation: stagnation + inflation."),
 }
 
@@ -449,16 +449,16 @@ def build_figure(curve: dict, lang: str) -> Figure:
     ax.set_ylim(0, 0.9)
 
     white = nm.COLORS["text"]
-    ax.text(0.8, 0.40, text["expansion"], ha="center", fontsize=27, color=white)
+    ax.text(1.58, 0.42, text["expansion"], ha="center", fontsize=27, color=white)
     ax.text(1.55, 0.655, text["pic"], ha="center", fontsize=27, color=white)
-    ax.text(2.72, 0.335, text["contraction"], ha="center", fontsize=27, color=white)
-    ax.text(3.2, 0.075, text["creux"], ha="center", fontsize=27, color=white)
-    ax.text(4.55, 0.40, text["reprise"], ha="center", fontsize=27, color=white)
-    ax.text(5.4, 0.72, text["surchauffe"], ha="center", fontsize=27, color=white)
+    ax.text(2.62, 0.40, text["contraction"], ha="left", fontsize=27, color=white)
+    ax.text(3.2, 0.105, text["creux"], ha="center", fontsize=27, color=white)
+    ax.text(5.35, 0.42, text["reprise"], ha="center", fontsize=27, color=white)
+    ax.text(5.4, 0.74, text["surchauffe"], ha="center", fontsize=27, color=white)
     ax.text(3.12, 0.03, text["recession"], ha="center", va="bottom", fontsize=22,
             fontstyle="italic", color=nm.COLORS["muted"])
     ax.text(7.15, 0.665, text["soft"], ha="center", fontsize=24, fontweight="bold", color=nm.COLORS["blue"])
-    ax.text(7.75, 0.135, text["hard"], ha="center", fontsize=24, fontweight="bold", color=nm.COLORS["rose"])
+    ax.text(7.75, 0.095, text["hard"], ha="center", fontsize=24, fontweight="bold", color=nm.COLORS["rose"])
 
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
@@ -569,7 +569,7 @@ LABELS = {
                     "c'est ainsi qu'un adjectif déplace des milliers de milliards. Le pivot : le cap qui s'inverse."),
     "en": dict(title="The central bank's aviary",
                sub="Hawks, doves — and a three-tool box",
-               note="A statement is « hawkish » or « dovish » depending on the side it tilts expectations toward —\\n"
+               note="A statement is “hawkish” or “dovish” depending on the side it tilts expectations toward —\\n"
                     "that is how one adjective moves trillions. The pivot: the course reversing."),
 }
 
@@ -798,7 +798,7 @@ LABELS = {
                     "l'euro flotte, il se déprécie. La nuance dit qui agit — le marché ou un gouvernement."),
     "en": dict(title="The State and the world",
                sub="The economy's second pilot — and the precise words of the outside",
-               note="Saying « the euro was devalued » because it slips against the dollar is a misuse:\\n"
+               note="Saying “the euro was devalued” because it slips against the dollar is a misuse:\\n"
                     "the euro floats, it depreciates. The nuance says who acts — the market or a government."),
 }
 
@@ -847,12 +847,12 @@ DATA_12 = '''def dispatch_rows(lang: str) -> list[tuple[str, str]]:
                  "le sommet attendu du cycle de hausses\\nest revu vers le haut"),
                 ("« le consensus table sur un atterrissage\\nen douceur »",
                  "prévision moyenne : l'inflation revient\\nà la cible sans récession")]
-    return [("« The Fed opted for a hold »", "the policy rate did not move"),
-            ("« a hawkish statement flattened the curve »",
+    return [("“The Fed opted for a hold”", "the policy rate did not move"),
+            ("“a hawkish statement flattened the curve”",
              "a firmer tone: short rates rise\\ntoward long rates"),
-            ("« already priced in the pivot… terminal rate lifted »",
+            ("“already priced in the pivot… terminal rate lifted”",
              "the expected summit of the hiking\\ncycle is revised upward"),
-            ("« the consensus bets on a soft\\nlanding »",
+            ("“the consensus bets on a soft\\nlanding”",
              "average forecast: inflation returns\\nto target without a recession")]
 
 rows = dispatch_rows(LANG)'''
@@ -879,11 +879,11 @@ def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
         top = top0 - i * (h + gap)
         cy = top - h / 2
         nm.card(ax, x, top - h, w, h, edge=nm.COLORS["edge"], lw=2.2, radius=18)
-        ax.text(x + 45, cy, quote, ha="left", va="center", fontsize=24, fontweight="bold",
+        ax.text(x + 45, cy, quote, ha="left", va="center", fontsize=22, fontweight="bold",
                 color=nm.COLORS["rose"], linespacing=1.35)
         ax.annotate("", xy=(x + 935, cy), xytext=(x + 860, cy),
                     arrowprops=dict(arrowstyle="->", color=nm.COLORS["muted"], lw=2.4))
-        ax.text(x + 965, cy, expl, ha="left", va="center", fontsize=23,
+        ax.text(x + 965, cy, expl, ha="left", va="center", fontsize=19.5,
                 color=nm.COLORS["muted"], linespacing=1.35)
 
     nm.header(fig, text["title"], text["sub"])

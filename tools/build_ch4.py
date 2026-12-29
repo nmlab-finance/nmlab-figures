@@ -43,12 +43,12 @@ LABELS = {
         title="« Les bonnes nouvelles sont de mauvaises nouvelles »",
         sub="Le raisonnement que le marché déroule en quelques secondes",
         note="La vigueur de l'économie réelle compte moins que ce qu'elle implique pour le loyer de l'argent :\\n"
-             "scène rejouée presque chaque mois en 2022-2023."),
+             "scène rejouée plusieurs fois en 2022-2023."),
     "en": dict(
-        title="« Good news is bad news »",
+        title="“Good news is bad news”",
         sub="The chain of reasoning the market unspools in seconds",
         note="The vigor of the real economy counts less than what it implies for the rent of money:\\n"
-             "a scene replayed almost every month in 2022-2023."),
+             "a scene replayed several times in 2022-2023."),
 }
 
 def build_figure(steps: list[str], lang: str) -> Figure:
@@ -358,7 +358,7 @@ LABELS = {
         value_labels=["\\u22122%", "\\u22128%", "\\u221215 to \\u221220%"],
         growth="large, not\\nquantifiable",
         note="The further off the promised income, the more its present value bends under the discounting rate:\\n"
-             "that is duration, the « exposure to the wind » of rates. Orders of magnitude."),
+             "that is duration, the “exposure to the wind” of rates. Orders of magnitude."),
 }
 
 def build_figure(impacts: list[float], lang: str) -> Figure:
@@ -451,7 +451,7 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
     fmt = " %" if lang == "fr" else "%"
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}{fmt}"))
     ax.set_xlim(pd.Timestamp("2019-01-01"), pd.Timestamp("2026-01-01"))
-    ax.xaxis.set_major_locator(mdates.YearLocator(1))
+    ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in range(2019, 2026)])
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
     ax.text(pd.Timestamp("2019-02-01"), 7.6, text["infl"], fontsize=21.5, fontweight="bold",
@@ -668,7 +668,7 @@ LABELS = {
                     "banque centrale. Ce sont les combinaisons qui font le climat \\u2014 Goldilocks ou stagflation."),
     "en": dict(title="No dial is read alone", sub="The loop that ties the domestic variables together; exchange rates and oil act from outside",
                center="one mechanism,\\nsix angles of view",
-               note="« Growth is accelerating » is neither good nor bad in itself: everything depends on inflation, hence\\n"
+               note="“Growth is accelerating” is neither good nor bad in itself: everything depends on inflation, hence\\n"
                     "on the central bank. It is the combinations that make the climate \\u2014 Goldilocks or stagflation."),
 }
 
@@ -721,7 +721,7 @@ DATA_10 = '''def surprise_panels(lang: str) -> list[dict]:
         ]
     else:
         panels = [
-            dict(title="Report A \\u2014 a « good » number that disappoints",
+            dict(title="Report A \\u2014 a “good” number that disappoints",
                  subtitle="250,000 jobs created: solid in absolute terms\\u2026",
                  cons_label="consensus\\n300k", pub_label="published\\n250k",
                  concl="below expectations \\u2192 the price FALLS"),

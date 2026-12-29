@@ -46,7 +46,7 @@ DATA_01 = '''def two_mondays(lang: str) -> dict:
                 ["quinze minutes, l'onglet se ferme"]]))
     return dict(
         left=("7:04 — the deluge", [
-            ["three alerts, a social feed,", "a « hawkish repricing » note"],
+            ["three alerts, a social feed,", "a “hawkish repricing” note"],
             ["forty minutes, a higher pulse"],
             ["nothing usable in mind"],
             ["to be done again tonight"]]),
@@ -66,7 +66,7 @@ LABELS = {
                     "en y ayant passé cinq fois moins de temps."),
     "en": dict(title="Two Mondays",
                sub="The same figures, free, at the same hours — two methods",
-               note="After a year, the first will have « followed the markets »; the second will know where things stand —\\n"
+               note="After a year, the first will have “followed the markets”; the second will know where things stand —\\n"
                     "having spent five times less time on it."),
 }
 
@@ -137,7 +137,7 @@ LABELS = {
         ylab="Probability of observing a gain (%)",
         cats=["1 second", "1 minute", "1 hour", "1 day", "1 month", "1 quarter", "1 year"],
         note="Probability that a glance shows a gain — 15%/yr expected return, 10%/yr volatility (Taleb, 2001).\\n"
-             "Red line: 50% = coin flip. Normal law; « 1 day » = one trading session."),
+             "Red line: 50% = coin flip. Normal law; “1 day” = one trading session."),
 }
 
 def _fmt(value: float, lang: str) -> str:
@@ -203,19 +203,19 @@ DATA_03 = '''def clocks(lang: str) -> list[dict]:
         ]
     return [
         dict(color=nm.COLORS["blue"], heading="EVERY DAY", time="15 minutes",
-             question="« What has changed? »", items=[
+             question="“What has changed?”", items=[
                  "Today's calendar: releases, times, consensus",
                  "The dials: a handful of prices, always the same",
                  "The surprise: the gap to consensus, never the number alone",
                  "The notebook: one line — date, fact, reading"]),
         dict(color=nm.COLORS["rose"], heading="EVERY WEEK", time="1 hour",
-             question="« What does the week say? »", items=[
+             question="“What does the week say?”", items=[
                  "Reread the notebook: from dots to a slope",
                  "Update the dashboard",
                  "One contrary view, chosen on purpose",
                  "Next week's agenda, consensus noted"]),
         dict(color=nm.COLORS["muted"], heading="EVERY MONTH", time="2 to 3 hours",
-             question="« Does my reading still hold? »", items=[
+             question="“Does my reading still hold?”", items=[
                  "Levels and trends: inflation, jobs, rates, nowcast",
                  "Revisions: does the two-month-old number still exist?",
                  "Regime thesis in three sentences, alert thresholds written",
@@ -259,7 +259,7 @@ def build_figure(rows: list[dict], lang: str) -> Figure:
         for j, item in enumerate(row["items"]):
             y = c_top - 70 - j * 56
             ax.text(bx, y, "•", ha="left", va="center", fontsize=24, color=row["color"])
-            ax.text(bx + 34, y, item, ha="left", va="center", fontsize=25, color=nm.COLORS["text"])
+            ax.text(bx + 34, y, item, ha="left", va="center", fontsize=21, color=nm.COLORS["text"])
 
     nm.header(fig, text["title"])
     nm.footer(fig, text["note"], signature=False)
@@ -437,7 +437,7 @@ LABELS = {
     "en": dict(title="The monthly review",
                sub="Two to three hours to bring the map up to date",
                note="The pre-written threshold will decide in the cold, the day you would have decided in the heat —\\n"
-                    "it is the operational version of « prepare rather than predict »."),
+                    "it is the operational version of “prepare rather than predict”."),
 }
 
 def build_figure(rows: list[tuple[str, str, str]], lang: str) -> Figure:
@@ -509,7 +509,7 @@ LABELS = {
                note="À tenir dans un simple tableur ; ajoutez à la main « dernier relevé », « précédent » et « tendance 3-6 mois ».\\n"
                     "Règle d'or : une ligne dont vous ne savez plus pourquoi elle est là se supprime."),
     "en": dict(title="The minimal dashboard: eight lines",
-               note="Keep it in a simple spreadsheet; add by hand « last reading », « previous » and « 3-6 month trend ».\\n"
+               note="Keep it in a simple spreadsheet; add by hand “last reading”, “previous” and “3-6 month trend”.\\n"
                     "Golden rule: a line you no longer know why you track gets deleted."),
 }
 CONTINUOUS = {"en continu", "continuous"}
@@ -539,13 +539,13 @@ def build_figure(content: tuple, lang: str) -> Figure:
                 fontsize=28, fontweight="bold", color=nm.COLORS["text"])
         ax.text(col_x[0], cy - 30, sub, ha="left", va="center",
                 fontsize=21, color=nm.COLORS["muted"])
-        badge_w = 150 + 12.5 * len(dial)
+        badge_w = 70 + 13 * len(dial)
         nm.card(ax, badge_cx - badge_w / 2, cy - 31, badge_w, 62,
                 edge=nm.COLORS["blue"], lw=2.0, radius=14)
         ax.text(badge_cx, cy, dial, ha="center", va="center",
-                fontsize=23, color=nm.COLORS["text"])
+                fontsize=20, color=nm.COLORS["text"])
         italic = rdv in CONTINUOUS
-        ax.text(col_x[2], cy, rdv, ha="left", va="center", fontsize=21,
+        ax.text(col_x[2], cy, rdv, ha="left", va="center", fontsize=18.5,
                 color=nm.COLORS["muted"] if italic else nm.COLORS["text"],
                 fontstyle="italic" if italic else "normal")
         ax.text(col_x[3], cy, why, ha="left", va="center",
