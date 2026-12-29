@@ -391,7 +391,7 @@ LABELS = {
         legend=["brûlable (< 2 °C)", "à laisser sous terre"],
         fracs=["1/3", "1/2", "> 80 %"],
         note="Pour une chance de rester sous 2 °C : un tiers du pétrole, la moitié du gaz, plus de 80 % du charbon doivent\\n"
-             "rester sous terre — des réserves comptées à pleine valeur dans les bilans. Source : McGlade & Ekins, Nature 2015."),
+             "rester sous terre — des réserves que la Bourse ne décote encore qu'en partie. Source : McGlade & Ekins, Nature 2015."),
     "en": dict(
         title="Unburnable carbon",
         sub="Share of fossil reserves to leave underground to stay below 2 °C",
@@ -400,7 +400,7 @@ LABELS = {
         legend=["burnable (< 2 °C)", "leave underground"],
         fracs=["1/3", "1/2", "> 80%"],
         note="For a chance to stay below 2 °C: a third of oil, half of gas, over 80% of coal must stay\\n"
-             "underground — reserves carried at full value on balance sheets. Source: McGlade & Ekins, Nature 2015."),
+             "underground — reserves the stock market discounts only in part. Source: McGlade & Ekins, Nature 2015."),
 }
 
 def build_figure(burnable: list[float], underground: list[float], lang: str) -> Figure:
