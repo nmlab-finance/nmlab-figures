@@ -323,21 +323,21 @@ FIG_5 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Les idées deviennent plus dures à trouver",
+        title="Les idées deviennent-elles plus dures à trouver ?",
         sub="Le nombre de chercheurs pour tenir le doublement des puces",
         ylab="chercheurs nécessaires pour maintenir\\nla loi de Moore (base 1970 = 1)",
         cats=["début\\ndes années 1970", "aujourd'hui"],
         value_labels=["× 1", "× 18"],
-        note="Pour maintenir la loi de Moore, il faut dix-huit fois plus de chercheurs qu'au début des années 1970. À l'échelle\\n"
-             "de l'économie, la productivité de la recherche baisse de 5,3 %/an. Source : Bloom, Jones, Van Reenen & Webb (2020)."),
+        note="Pour maintenir la loi de Moore, il faut dix-huit fois plus de chercheurs qu'au début des années 1970. Pour l'économie\\n"
+             "entière, le diagnostic est contesté (Fort et al., 2026). Source : Bloom, Jones, Van Reenen & Webb (2020)."),
     "en": dict(
-        title="Ideas are getting harder to find",
+        title="Are ideas getting harder to find?",
         sub="The number of researchers needed to sustain the doubling of chips",
         ylab="researchers needed to sustain\\nMoore's Law (base 1970 = 1)",
         cats=["early\\n1970s", "today"],
         value_labels=["× 1", "× 18"],
-        note="To sustain Moore's Law, it takes eighteen times more researchers than in the early 1970s. Across the\\n"
-             "economy, research productivity falls by 5.3%/yr. Source: Bloom, Jones, Van Reenen & Webb (2020)."),
+        note="To sustain Moore's Law, it takes eighteen times more researchers than in the early 1970s. For the whole\\n"
+             "economy, the diagnosis is disputed (Fort et al., 2026). Source: Bloom, Jones, Van Reenen & Webb (2020)."),
 }
 
 def build_figure(values: list[float], lang: str) -> Figure:
@@ -440,8 +440,8 @@ FIGURES = [
          fig_en="Why 1.4 points change a life", live=False, data=DATA_3, fig=FIG_3),
     dict(name="fig04-dynamo", fig_fr="La leçon de la dynamo",
          fig_en="The lesson of the dynamo", live=False, data=DATA_4, fig=FIG_4),
-    dict(name="fig05-idees-dures", fig_fr="Les idées deviennent plus dures à trouver",
-         fig_en="Ideas are getting harder to find", live=False, data=DATA_5, fig=FIG_5),
+    dict(name="fig05-idees-dures", fig_fr="Les idées deviennent-elles plus dures à trouver ?",
+         fig_en="Are ideas getting harder to find?", live=False, data=DATA_5, fig=FIG_5),
     dict(name="fig06-qui-recolte", fig_fr="Qui récolte les gains de l'innovation",
          fig_en="Who reaps the gains of innovation", live=False, data=DATA_6, fig=FIG_6),
 ]
