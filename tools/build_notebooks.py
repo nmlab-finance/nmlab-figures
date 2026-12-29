@@ -858,7 +858,7 @@ LABELS = {
         xlab="CAPE au départ (valorisation)",
         ylab="rendement réel des 10 années suivantes, %/an",
         today="mi-2026\\n≈ 40",
-        expect="rendement réel attendu :\\nnul ou négatif",
+        expect="droite prolongée :\\nrendement réel nul ou négatif",
         corr="corrélation ≈ −0,5",
         note="Chaque point : un mois depuis 1881. La valorisation de départ « explique » environ un quart du rendement\\n"
              "à dix ans — modeste, mais le signe est sans appel. Source : données de Robert Shiller (CAPE)."),
@@ -868,7 +868,7 @@ LABELS = {
         xlab="starting CAPE (valuation)",
         ylab="real return over the next 10 years, %/yr",
         today="mid-2026\\n≈ 40",
-        expect="expected real return:\\nzero or negative",
+        expect="line extended:\\nzero or negative real return",
         corr="correlation ≈ −0.5",
         note="Each dot: one month since 1881. The starting valuation “explains” about a quarter of the ten-year\\n"
              "return — modest, but the sign is unmistakable. Source: Robert Shiller's data (CAPE)."),
