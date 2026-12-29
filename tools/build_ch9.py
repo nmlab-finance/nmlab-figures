@@ -43,14 +43,14 @@ LABELS = {
         ylab="milliards de dollars courants (échelle log)",
         kuznets="1934 — le Sénat reçoit\\nle rapport Kuznets",
         note="Source : BEA via FRED, série GDPA (dollars courants) — millésime du 15 juillet 2026.\\n"
-             "Dollars courants : l'inflation explique une large part de la pente — voir le chapitre 10."),
+             "Dollars courants : l'inflation explique une large part de la pente."),
     "en": dict(
         title="A century in one curve",
         sub="U.S. nominal GDP, {a}-{b} — log scale",
         ylab="billions of current dollars (log scale)",
         kuznets="1934 — the Senate receives\\nthe Kuznets report",
         note="Source: BEA via FRED, GDPA series (current dollars) — vintage of July 15, 2026.\\n"
-             "Current dollars: inflation accounts for much of the slope — see chapter 10."),
+             "Current dollars: inflation accounts for much of the slope."),
 }
 
 def build_figure(gdp: Series, lang: str) -> Figure:
