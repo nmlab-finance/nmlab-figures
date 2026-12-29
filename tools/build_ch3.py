@@ -31,7 +31,7 @@ DATA_1 = '''def factory_town(lang: str) -> list[tuple[str, str, str]]:
         return [
             (blue, "La rumeur d'un plan social court", "chaque ménage voit l'orage venir"),
             (blue, "Chacun fait le geste juste", "moins de dépenses, plus d'épargne"),
-            (rose, "Ma dépense est ton revenu", "les ventes reculent partout"),
+            (rose, "Ma dépense est votre revenu", "les ventes reculent partout"),
             (rose, "Les entreprises réduisent la voilure", "licenciements"),
             (rose, "La récession redoutée arrive", "l'ouvrier prévoyant perd son emploi"),
         ]
@@ -213,7 +213,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
     heads, rows = content
     pale_blue, pale_rose = "#a9bcda", "#e6a7b4"
     fill_blue, fill_rose = "#14293a", "#3a1e28"
-    fig = nm.figure(height_px=1291)
+    fig = nm.figure(height_px=1216)
     ax = nm.blank_axes(fig)
 
     act_x = 78
@@ -221,14 +221,14 @@ def build_figure(content: tuple, lang: str) -> Figure:
     right_x, right_w = 1150, 500                       # carte « pour tous »
     mid_cx, right_cx = mid_x + mid_w / 2, right_x + right_w / 2
 
-    ax.text(act_x + 175, 1015, heads[0], ha="center", va="center",
+    ax.text(act_x + 175, 988, heads[0], ha="center", va="center",
             fontsize=20, fontweight="bold", color=nm.COLORS["muted"])
-    ax.text(mid_cx, 1015, heads[1], ha="center", va="center",
+    ax.text(mid_cx, 988, heads[1], ha="center", va="center",
             fontsize=23, fontweight="bold", color=pale_blue)
-    ax.text(right_cx, 1015, heads[2], ha="center", va="center",
+    ax.text(right_cx, 988, heads[2], ha="center", va="center",
             fontsize=23, fontweight="bold", color=pale_rose)
 
-    top, card_h, pitch = 885, 118, 155
+    top, card_h, pitch = 880, 118, 155
     for i, (act, single, allof) in enumerate(rows):
         cy = top - i * pitch
         ax.text(act_x, cy, act, ha="left", va="center", fontsize=24,
@@ -258,15 +258,14 @@ build_figure(composition_rows(LANG), LANG)'''
 DATA_4 = '''def thrift_paradox(lang: str) -> tuple[dict, list[str], str]:
     """Le volet micro (deux barres + carte) et le volet macro (chaîne de cinq maillons),
     localisés. The micro side (two bars + card) and the macro side (five-link chain)."""
-    bars = [100.0, 62.0]                               # revenu (repère) et épargne (relatif)
     if lang == "fr":
-        left = dict(head="Un seul ménage épargne plus", cats=["revenu", "épargne"],
+        left = dict(head="Un seul ménage épargne plus", cats=["avant", "après"],
                     card="son patrimoine\\ns'accroît", caption="le reste de l'économie\\nsert de décor fixe")
-        chain = ["Chacun dépense moins", "Or ma dépense = ton revenu", "Les revenus reculent",
+        chain = ["Chacun dépense moins", "Or ma dépense = votre revenu", "Les revenus reculent",
                  "Ventes et emploi en baisse", "Épargne totale : inchangée,\\nvoire plus faible"]
         head_right = "Tous les ménages épargnent plus, ensemble"
         return left, chain, head_right
-    left = dict(head="One household saves more", cats=["income", "saving"],
+    left = dict(head="One household saves more", cats=["before", "after"],
                 card="its wealth\\ngrows", caption="the rest of the economy\\nstays put")
     chain = ["Each one spends less", "But my spending = your income", "Incomes fall",
              "Sales and jobs decline", "Total saving: unchanged,\\neven lower"]
@@ -302,17 +301,17 @@ def build_figure(content: tuple, lang: str) -> Figure:
     ax.text(360, 880, left["head"], ha="center", va="center", fontsize=27,
             fontweight="bold", color="#8fb8e6")
     base, bar_w = 430, 118
-    xs, bar_h = [235, 445], [335, 208]
+    xs, bar_h = [235, 445], [180, 290]                 # même grandeur avant/après : pas de ratio trompeur
     colors = ["#7f92b8", nm.COLORS["blue"]]
     for x, h, c in zip(xs, bar_h, colors):
         ax.add_patch(Rectangle((x, base), bar_w, h, facecolor=c, edgecolor="none", zorder=2))
     ax.plot([150, 610], [base, base], color=nm.COLORS["muted"], lw=1.6)
-    ax.annotate("", xy=(xs[1] + bar_w / 2, base + 208 + 92), xytext=(xs[1] + bar_w / 2, base + 208),
+    ax.annotate("", xy=(xs[1] + bar_w / 2, base + bar_h[1] + 92), xytext=(xs[1] + bar_w / 2, base + bar_h[1]),
                 arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["blue"], lw=3.2))
     ax.text(xs[0] + bar_w / 2, base - 40, left["cats"][0], ha="center", va="top",
-            fontsize=24, color=nm.COLORS["muted"])
+            fontsize=24, color=nm.COLORS["muted"], linespacing=1.35)
     ax.text(xs[1] + bar_w / 2, base - 40, left["cats"][1], ha="center", va="top",
-            fontsize=24, fontweight="bold", color=nm.COLORS["text"])
+            fontsize=24, fontweight="bold", color=nm.COLORS["text"], linespacing=1.35)
     nm.card(ax, 232, 208, 258, 96, edge=nm.COLORS["blue"], fill="#14293a", lw=2.2, radius=16)
     ax.text(361, 256, left["card"], ha="center", va="center", fontsize=23,
             fontweight="bold", color=nm.COLORS["text"], linespacing=1.35)
@@ -439,13 +438,13 @@ def build_figure(t: dict, lang: str) -> Figure:
                 fontweight="bold", color=nm.COLORS["text"], linespacing=1.2)
     # boucle : bleu dans le sens direct, mauve en retour
     _arrow(ax, (1140, 560), (1460, 560), nm.COLORS["blue"], -0.35)     # ménages -> entreprises
-    _arrow(ax, (1450, 500), (1150, 500), mauve, -0.18)                 # entreprises -> ménages
+    _arrow(ax, (1396, 500), (1204, 500), mauve, -0.18)                 # entreprises -> ménages
     _arrow(ax, (1560, 462), (1560, 300), nm.COLORS["blue"], -0.35)     # entreprises -> banques
     _arrow(ax, (1075, 300), (1075, 462), mauve, -0.30)                 # état -> ménages (retour)
     _arrow(ax, (1010, 462), (1010, 300), nm.COLORS["blue"], -0.30)     # ménages -> état
     _arrow(ax, (1200, 250), (1400, 250), nm.COLORS["blue"], -0.35)     # état -> banques
     _arrow(ax, (1400, 210), (1200, 210), mauve, -0.35)                 # banques -> état
-    nm.card(ax, 1210, 340, 180, 92, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], lw=1.8, radius=14)
+    nm.card(ax, 1170, 336, 260, 100, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], lw=1.8, radius=14)
     ax.text(1300, 386, t["center"], ha="center", va="center", fontsize=19,
             fontstyle="italic", color=nm.COLORS["muted"], linespacing=1.4)
 
@@ -479,7 +478,7 @@ LABELS = {
         ylab="Taux de chômage aux États-Unis (%)",
         crash="Krach de 1929",
         peak="1933 : près d'un actif\\nsur quatre sans emploi (~25 %)",
-        keynes="1936 — Keynes, la « Théorie générale » :\\nla macroéconomie devient une discipline",
+        keynes="1936 — Keynes, la « Théorie générale »",
         war="l'effort de guerre\\nrésorbe le chômage",
         note="Estimations historiques du chômage américain (entre-deux-guerres, ordres de grandeur).\\n"
              "Aucune décision individuelle rationnelle n'expliquait un tel chômage : il fallait raisonner sur l'ensemble."),
@@ -490,7 +489,7 @@ LABELS = {
         ylab="U.S. unemployment rate (%)",
         crash="The 1929 crash",
         peak="1933: nearly one worker\\nin four unemployed (~25%)",
-        keynes="1936 — Keynes's General Theory:\\nmacroeconomics becomes a discipline",
+        keynes="1936 — Keynes's General Theory",
         war="the war effort\\nabsorbs unemployment",
         note="Historical estimates of U.S. unemployment (interwar years, orders of magnitude).\\n"
              "No sum of rational individual decisions could explain it: one had to reason about the economy as a whole."),
@@ -506,7 +505,7 @@ def build_figure(years: list[int], rate: list[float], lang: str) -> Figure:
             markersize=8, clip_on=False, zorder=3)
     ax.axvline(1929, color=nm.COLORS["muted"], linestyle=(0, (6, 5)), linewidth=1.8, alpha=0.8)
     ax.axvline(1936, color=nm.COLORS["blue"], linestyle=(0, (6, 5)), linewidth=1.8, alpha=0.9)
-    ax.set_ylim(0, 28)
+    ax.set_ylim(0, 30)                                 # marge haute : les deux encarts ne se chevauchent pas
     ax.set_yticks(range(0, 26, 5))
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(1924, 1946)
@@ -514,12 +513,12 @@ def build_figure(years: list[int], rate: list[float], lang: str) -> Figure:
     ax.grid(axis="x", visible=False)
 
     ax.scatter([1933], [24.9], s=120, color=nm.COLORS["rose"], zorder=5)
-    ax.annotate(text["peak"], xy=(1933, 24.9), xytext=(1935.4, 27.4), ha="left", va="center",
+    ax.annotate(text["peak"], xy=(1933, 24.9), xytext=(1935.2, 28.4), ha="left", va="center",
                 fontsize=21, fontweight="bold", color=nm.COLORS["text"], linespacing=1.4,
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8),
                 bbox=dict(boxstyle="round,pad=0.5", facecolor="#3a1e28",
                           edgecolor=nm.COLORS["rose"], linewidth=2.0))
-    ax.annotate(text["keynes"], xy=(1936, 20.5), xytext=(1937, 21.8), ha="left", va="center",
+    ax.annotate(text["keynes"], xy=(1936, 20.5), xytext=(1936.9, 22.8), ha="left", va="center",
                 fontsize=20, fontweight="bold", color=nm.COLORS["text"], linespacing=1.4,
                 bbox=dict(boxstyle="round,pad=0.5", facecolor=nm.COLORS["card"],
                           edgecolor=nm.COLORS["blue"], linewidth=2.0))
@@ -547,7 +546,7 @@ DATA_7 = '''def bridge_part_whole(lang: str) -> dict:
             whole_t="LE TOUT", whole_s="les agrégats : PIB, inflation, chômage",
             part_t="LA PARTIE", part_s="un agent : ménage, entreprise",
             bridge_t="le pont : les microfondations",
-            bridge_s="fécond, mais l'« agent représentatif »\\nefface les interactions —\\non bâtit le pont, pas sans la rivière",
+            bridge_s="fécond, mais l'« agent représentatif »\\nefface les interactions —\\nle pont ne supprime pas la rivière",
             left_t="sophisme de\\ncomposition", left_s="généraliser au tout\\nle geste individuel",
             right_t="sophisme de\\ndivision", right_s="imputer la moyenne\\nà chacun (croissance\\n+3 % ≠ vous +3 %)")
     return dict(
@@ -656,11 +655,11 @@ LABELS = {
 def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
     """Schéma : trois cartes numérotées, un garde-fou par carte."""
     text = LABELS[lang]
-    fig = nm.figure(height_px=1064)
+    fig = nm.figure(height_px=960)
     ax = nm.blank_axes(fig)
 
     x, w = 100, 1550
-    card_h, gap, top = 130, 42, 780
+    card_h, gap, top = 130, 42, 676
     for i, (title, gloss) in enumerate(rows):
         card_top = top - i * (card_h + gap)
         nm.card(ax, x, card_top - card_h, w, card_h, edge=nm.COLORS["edge"], lw=2.0, radius=20)

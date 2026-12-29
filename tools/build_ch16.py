@@ -167,17 +167,17 @@ LABELS = {
         title="Le prix du temps s'est effondré",
         sub="De combien le taux d'intérêt naturel a baissé en une génération",
         ylab="baisse du taux neutre sur une génération, points de base",
-        cats=["taux neutre\\n(observé)", "composante privée\\nseule"],
+        cats=["taux neutre\\n(estimé)", "composante privée\\nseule"],
         value_labels=["au moins\\n−300 pb", "jusqu'à\\n−700 pb"],
-        note="Le taux neutre observé a baissé d'au moins 300 points de base ; en retirant l'effet des dettes publiques et\\n"
+        note="Le taux neutre estimé a baissé d'au moins 300 points de base ; en retirant l'effet des dettes publiques et\\n"
              "des retraites, la composante privée chute jusqu'à 700 points. Source : Rachel & Summers (2019)."),
     "en": dict(
         title="The price of time collapsed",
         sub="How much the natural rate of interest fell in one generation",
         ylab="fall of the neutral rate over a generation, basis points",
-        cats=["neutral rate\\n(observed)", "private component\\nalone"],
+        cats=["neutral rate\\n(estimated)", "private component\\nalone"],
         value_labels=["at least\\n−300 bp", "up to\\n−700 bp"],
-        note="The observed neutral rate fell by at least 300 basis points; stripping out the effect of public debts and\\n"
+        note="The estimated neutral rate fell by at least 300 basis points; stripping out the effect of public debts and\\n"
              "pensions, the private component drops by up to 700 points. Source: Rachel & Summers (2019)."),
 }
 

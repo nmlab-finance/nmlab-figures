@@ -55,6 +55,21 @@ Companion notebook to chapter **{meta['num']}. {meta['title_en']}** — [read th
 Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
 
 
+def single_display(src):
+    """Assigne le résultat du dernier appel : ``build_figure(…)`` → ``fig = build_figure(…)``.
+
+    Laissée en expression, la dernière ligne fait afficher la figure DEUX fois dans
+    Colab : une fois par le backend inline (toutes les figures ouvertes en fin de
+    cellule) et une fois par le repr riche de l'objet ``Figure`` renvoyé.
+    """
+    lines = src.rstrip().splitlines()
+    last = lines[-1]
+    if last.startswith(("fig = ", "_ = ")) or "=" in last.split("(")[0] or "(" not in last:
+        return src
+    lines[-1] = f"fig = {last}"
+    return "\n".join(lines)
+
+
 def _as_cell(kind, src):
     cell = {"cell_type": kind, "metadata": {}, "source": src.splitlines(keepends=True)}
     if kind == "code":
@@ -76,7 +91,7 @@ def build_all(meta, dir_rel, figures):
                          "kernelspec": {"name": "python3", "display_name": "Python 3"},
                          "language_info": {"name": "python"}},
             "cells": [_as_cell("markdown", intro),
-                      _as_cell("code", "\n\n\n".join([SETUP, f["data"], f["fig"]]))],
+                      _as_cell("code", single_display("\n\n\n".join([SETUP, f["data"], f["fig"]])))],
         }
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(nb, fh, ensure_ascii=False, indent=1)

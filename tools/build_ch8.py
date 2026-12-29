@@ -325,7 +325,7 @@ LABELS = {
         peak="mars 2022 : 2 postes vacants\\npar chômeur",
         trough="avr. 2020 : 0,2",
         end="fin 2025 : 0,9",
-        note="Sources : BLS via FRED — offres d'emploi JOLTS (JTSJOL) rapportées au nombre de chômeurs (UNEMPLOY). Mensuel, 2019-2025.\\n"
+        note="Source : BLS via FRED — offres d'emploi (JTSJOL) par chômeur (UNEMPLOY), données mensuelles, 2019-2025.\\n"
              "Pic de mars 2022 : 2,0. La détente de 2022 à 2025 est passée par les offres, pas par les licenciements."),
     "en": dict(
         title="Overheating in one number: job openings per unemployed",
@@ -333,7 +333,7 @@ LABELS = {
         peak="Mar. 2022: 2 job openings\\nper unemployed",
         trough="Apr. 2020: 0.2",
         end="end 2025: 0.9",
-        note="Sources: BLS via FRED — JOLTS job openings (JTSJOL) over the number of unemployed (UNEMPLOY). Monthly, 2019-2025.\\n"
+        note="Source: BLS via FRED — job openings (JTSJOL) per unemployed worker (UNEMPLOY), monthly, 2019-2025.\\n"
              "March 2022 peak: 2.0. The 2022-2025 easing came through openings, not layoffs."),
 }
 

@@ -61,16 +61,16 @@ LABELS = {
         ylab="anomalie de température, °C (vs 1951-1980)",
         paris="≈ seuil de Paris : +1,5 °C vs préindustriel",
         peak="2024 : +1,28 °C\\n(année la plus chaude)",
-        note="La base est 1951-1980 ; par rapport au préindustriel (1850-1900), ajoutez ≈ 0,3 °C — 2024 fut donc à\\n"
-             "≈ +1,58 °C (OMM, Copernicus). Source : NASA GISTEMP v4."),
+        note="La base est 1951-1980 ; par rapport au préindustriel (1850-1900), ajoutez ≈ 0,3 °C — 2024 fut donc entre\\n"
+             "+1,55 °C (OMM) et +1,60 °C (Copernicus). Source : NASA GISTEMP v4."),
     "en": dict(
         title="The physical fact, plainly",
         sub="Global mean temperature, deviation from the 1951-1980 average",
         ylab="temperature anomaly, °C (vs 1951-1980)",
         paris="≈ Paris threshold: +1.5 °C vs pre-industrial",
         peak="2024: +1.28 °C\\n(warmest year on record)",
-        note="The baseline is 1951-1980; versus pre-industrial (1850-1900), add ≈ 0.3 °C — so 2024 was\\n"
-             "≈ +1.58 °C (WMO, Copernicus). Source: NASA GISTEMP v4."),
+        note="The baseline is 1951-1980; versus pre-industrial (1850-1900), add ≈ 0.3 °C — so 2024 was between\\n"
+             "+1.55 °C (WMO) and +1.60 °C (Copernicus). Source: NASA GISTEMP v4."),
 }
 
 def build_figure(years: list[int], anomaly: list[float], lang: str) -> Figure:
@@ -260,12 +260,12 @@ LABELS = {
         title="Trois risques, pas deux",
         sub="La grille de lecture de Mark Carney (Banque d'Angleterre, 2015)",
         punch="Le troisième — le risque de responsabilité — est presque toujours oublié.",
-        quote="« Une fois le climat devenu un enjeu de stabilité financière, il pourrait déjà être trop tard. »"),
+        quote="« Une fois que le changement climatique sera devenu un enjeu déterminant\\npour la stabilité financière, il pourrait déjà être trop tard. »"),
     "en": dict(
         title="Three risks, not two",
         sub="Mark Carney's framework (Bank of England, 2015)",
         punch="The third — liability risk — is almost always forgotten.",
-        quote="« Once climate becomes a financial-stability issue, it may already be too late. »"),
+        quote="« Once climate change becomes a defining issue for financial stability,\\nit may already be too late. »"),
 }
 
 def build_figure(cards: list[tuple[str, str, list[str]]], lang: str) -> Figure:
@@ -308,7 +308,7 @@ DATA_5 = '''def cost_estimates(lang: str) -> list[tuple[str, float, str]]:
         labels = ["Nordhaus (DICE), at +3 °C", "Kotz et al. 2024, by 2049",
                   "Burke et al., by 2100", "NGFS, by 2100"]
     values = [2.1, 19.0, 23.0, 30.0]
-    kinds = ["blue", "retracted", "amber", "rose"]
+    kinds = ["blue", "retracted", "amber", "built_on"]
     return list(zip(labels, values, kinds))'''
 
 FIG_5 = '''from matplotlib.figure import Figure
@@ -318,22 +318,22 @@ LABELS = {
         title="Le coût du climat : un facteur dix d'écart",
         sub="Estimations de perte de revenu ou de PIB — horizons et bases NON comparables",
         xlab="perte de revenu / PIB estimée, %",
-        retracted="RÉTRACTÉ",
+        retracted="RÉTRACTÉ", built_on="REPREND KOTZ",
         fmt=lambda v: f"{v:.1f} %".replace(".", ","),
-        note="Ces chiffres ne se comparent pas terme à terme (horizons et références différents) : c'est justement le\\n"
-             "problème. Le plus cité (Kotz, −19 %) a été RÉTRACTÉ en décembre 2025. Sources : Nordhaus, Burke et al., NGFS."),
+        note="Ces chiffres ne se comparent pas terme à terme (horizons et références différents) : c'est le problème.\\n"
+             "Kotz (−19 %) a été RÉTRACTÉ en décembre 2025 ; le NGFS reprenait son calcul. Sources : Nordhaus, Burke et al., NGFS."),
     "en": dict(
         title="The cost of climate: a tenfold spread",
         sub="Estimates of income or GDP loss — NON-comparable horizons and baselines",
         xlab="estimated income / GDP loss, %",
-        retracted="RETRACTED",
+        retracted="RETRACTED", built_on="BUILT ON KOTZ",
         fmt=lambda v: f"{v:.1f}%",
-        note="These figures don't compare term for term (different horizons and baselines): that is exactly the\\n"
-             "problem. The most-cited (Kotz, −19%) was RETRACTED in December 2025. Sources: Nordhaus, Burke et al., NGFS."),
+        note="These figures don't compare term for term (different horizons and baselines): that is the problem.\\n"
+             "Kotz (−19%) was RETRACTED in December 2025; the NGFS used its damage function. Sources: Nordhaus, Burke et al., NGFS."),
 }
 
 def build_figure(rows: list[tuple[str, float, str]], lang: str) -> Figure:
-    """Barres horizontales : quatre estimations ; celle de Kotz, rétractée, est hachurée."""
+    """Barres horizontales : quatre estimations ; Kotz (rétractée) et le NGFS, qui la reprend, sont hachurés."""
     text = LABELS[lang]
     palette = {"blue": nm.COLORS["blue"], "amber": nm.COLORS["amber"], "rose": nm.COLORS["rose"]}
     fig = nm.figure(height_px=1102)
@@ -342,10 +342,10 @@ def build_figure(rows: list[tuple[str, float, str]], lang: str) -> Figure:
     n = len(rows)
     ypos = list(range(n - 1, -1, -1))                 # première ligne en haut
     for y, (label, value, kind) in zip(ypos, rows):
-        if kind == "retracted":
+        if kind in ("retracted", "built_on"):
             ax.barh(y, value, height=0.62, color=nm.COLORS["edge"], edgecolor=nm.COLORS["muted"],
                     hatch="///", linewidth=1.6, zorder=3)
-            ax.text(value / 2, y, text["retracted"], ha="center", va="center",
+            ax.text(value / 2, y, text[kind], ha="center", va="center",
                     fontsize=22, fontweight="bold", color=nm.COLORS["rose"], zorder=4)
         else:
             ax.barh(y, value, height=0.62, color=palette[kind], zorder=3)

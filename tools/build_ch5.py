@@ -90,11 +90,11 @@ DATA_2 = '''def mechanism(lang: str) -> tuple[str, str, str, list[str]]:
     """Le mot compressé, sa mesure, l'intitulé du mécanisme et ses trois temps, localisés.
     The compressed word, its measure, the mechanism title and its three steps, localized."""
     if lang == "fr":
-        return ("« Inversion\\nde la courbe »", "le mot : quatre syllabes", "le mécanisme",
+        return ("« Inversion\\nde la courbe »", "l'expression : quatre mots", "le mécanisme",
                 ["les taux courts dépassent les taux longs…",
                  "…parce que le marché anticipe des baisses…",
                  "…parce qu'il redoute un ralentissement"])
-    return ("« Curve\\ninversion »", "the word : two words", "the mechanism",
+    return ("« Curve\\ninversion »", "the phrase: two words", "the mechanism",
             ["short rates rise above long rates…",
              "…because the market expects cuts…",
              "…because it fears a slowdown"])
@@ -172,7 +172,7 @@ LABELS = {
         lvl_ann="les prix continuent\\nde monter…", chg_ann="…pendant que\\nl'inflation retombe :\\nla désinflation",
         peak="pic : ≈ 9 %", target="cible : 2 %",
         note="Source : Bureau of Labor Statistics, via FRED (série CPIAUCSL). Zone grisée : la désinflation de 2022-2025 —\\n"
-             "la courbe de droite descend, celle de gauche monte toujours."),
+             "la courbe de droite descend, celle de gauche ne revient pas en arrière."),
     "en": dict(
         title="« Inflation is slowing » does not mean « prices are falling »",
         sub="United States, 2018-2025 — the same price index, read two ways",
@@ -180,7 +180,7 @@ LABELS = {
         lvl_ann="prices keep\\nrising…", chg_ann="…while inflation\\nfalls back:\\ndisinflation",
         peak="peak: ≈ 9%", target="target: 2%",
         note="Source: Bureau of Labor Statistics, via FRED (CPIAUCSL series). Shaded zone: the 2022-2025 disinflation —\\n"
-             "the right curve falls, the left one still rises."),
+             "the right curve falls, the left one does not come back down."),
 }
 
 def build_figure(cpi: Series, inflation: Series, lang: str) -> Figure:
@@ -566,11 +566,11 @@ LABELS = {
     "fr": dict(title="La volière de la banque centrale",
                sub="Faucons, colombes — et une boîte à trois outils",
                note="Un communiqué est « hawkish » ou « dovish » selon le côté vers lequel il fait pencher les anticipations —\\n"
-                    "c'est ainsi qu'un adjectif déplace des milliards. Le pivot : le cap qui s'inverse."),
+                    "c'est ainsi qu'un adjectif déplace des milliers de milliards. Le pivot : le cap qui s'inverse."),
     "en": dict(title="The central bank's aviary",
                sub="Hawks, doves — and a three-tool box",
                note="A statement is « hawkish » or « dovish » depending on the side it tilts expectations toward —\\n"
-                    "that is how one adjective moves billions. The pivot: the course reversing."),
+                    "that is how one adjective moves trillions. The pivot: the course reversing."),
 }
 
 def draw_card(ax, x, w, top, bottom, side):

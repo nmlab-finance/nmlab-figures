@@ -24,7 +24,7 @@ SPEC = [
  ("ch14-06", "14", "fig06-equation-croissance", "L'équation la plus simple de la macroéconomie",
   "The simplest equation in macroeconomics", False),
  ("ch14-07", "14", "fig07-dependance-japon", "Le Japon vieillit : 1,3 adulte en âge de travailler par senior en 2050",
-  "Japan is ageing: 1.3 working-age adults per senior by 2050", False),
+  "Japan is aging: 1.3 working-age adults per senior by 2050", False),
  ("ch15-06", "15", "fig06-gap-inflation", "Le pont entre l'activité et les prix s'est affaissé",
   "The bridge between activity and prices has sagged", True),
  ("ch15-07", "15", "fig07-signe-du-gap", "Ce que dit le signe de l'écart",

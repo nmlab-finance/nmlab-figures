@@ -163,15 +163,15 @@ LABELS = {
         sub="Taux de chômage américain, avec les récessions du NBER — un graphique FRED type",
         ylab="taux de chômage, %",
         bands="bandes grises =\\nrécessions (NBER)",
-        note="Une série, une case « bandes de récession » à cocher, et l'histoire du cycle apparaît. Chaque pic de chômage\\n"
-             "épouse une bande grise. Source : BLS et NBER via FRED (UNRATE, USREC)."),
+        note="Une série, une case « bandes de récession » à cocher, et l'histoire du cycle apparaît. Chaque récession\\n"
+             "fait monter le chômage, dont le pic vient souvent après la bande. Source : BLS et NBER via FRED (UNRATE, USREC)."),
     "en": dict(
         title="What you'll be able to make in three clicks",
         sub="U.S. unemployment rate, with NBER recessions — a typical FRED chart",
         ylab="unemployment rate, %",
-        bands="grey bands =\\nrecessions (NBER)",
-        note="One series, one « recession bars » box to tick, and the history of the cycle appears. Every unemployment\\n"
-             "peak hugs a grey band. Source: BLS and NBER via FRED (UNRATE, USREC)."),
+        bands="gray bands =\\nrecessions (NBER)",
+        note="One series, one « recession bars » box to tick, and the history of the cycle appears. Every recession\\n"
+             "pushes unemployment up, and its peak often comes after the band. Source: BLS and NBER via FRED (UNRATE, USREC)."),
 }
 
 def build_figure(unemployment: Series, recessions: Series, lang: str) -> Figure:
@@ -232,7 +232,7 @@ LABELS = {
     "en": dict(
         title="The same series, two stories",
         sub="One dropdown turns a level into an inflation rate",
-        y1="« Level »", y2="« Change from year ago », %",
+        y1="« Level »", y2="« Percent change from year ago »",
         cpi_label="the price index (CPI)", target="2% target"),
 }
 
@@ -243,7 +243,7 @@ def caption(inflation: Series, lang: str) -> str:
         value = f"{latest:.1f}".replace(".", ",")
         return ("Le même indice des prix, vu comme « Niveau » (en haut) puis comme « Variation sur un an » (en bas) : c'est\\n"
                 f"ainsi qu'on lit l'inflation, à {value} % en {MONTHS_FR[when.month - 1]} {when.year} (dernier point). Source : BLS via FRED (CPIAUCSL).")
-    return ("The same price index, seen as « Level » (top) then as « Change from year ago » (bottom): that is how you\\n"
+    return ("The same price index, seen as « Level » (top) then as « Percent change from year ago » (bottom): that is how you\\n"
             f"read inflation, at {latest:.1f}% in {when:%B %Y} (latest point). Source: BLS via FRED (CPIAUCSL).")
 
 def build_figure(cpi: Series, inflation: Series, lang: str) -> Figure:

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Notebooks de l'enquête « L'or monte-t-il parce que les monnaies s'effondrent ? ».
 
-Quatre figures reproductibles à partir de sources publiques : trois graphiques
-en direct (or de la Banque mondiale + change H.10 de la Réserve fédérale + M2)
-et une décomposition comptable dont les parts sont celles publiées.
+Dix figures, numérotées comme dans l'article (le nom de fichier suit ce numéro) :
 
-Les figures 3 et 4 de l'article demandent les huit IPC et les huit agrégats de
-monnaie large locaux : leurs séries ne sont pas reconstructibles ici (voir le
-compte rendu de session) et ne sont donc pas incluses.
+- en direct depuis les sources publiques — 02 (or dans huit devises), 03 (part du
+  dollar), 05 (trois lectures), 07 (variations trimestrielles), 09 (or ÷ M2) ;
+- sur les valeurs publiées dans l'article — 04 (or après les prix, tableau 1),
+  06 (les deux contrôles), 08 (décomposition comptable) ;
+- schémas purs — 01 (le piège du numéraire), 10 (la chaîne de calcul).
+
+⚠️ Les figures en direct dépendent de FRED, qui renvoie par périodes des 502/504 ;
+``_fetch`` réessaie désormais sur 429 et 5xx, mais une panne longue bloque le rendu.
 """
 
 import sys
@@ -77,23 +80,29 @@ FX = {"EUR": ("DEXUSEU", True), "JPY": ("DEXJPUS", False), "GBP": ("DEXUSUK", Tr
 
 def _fetch(url: str, tries: int = 5, headers: dict | None = None,
            data: str | None = None) -> bytes:
-    """Télécharge une URL, avec reprises. Deux pièges de ces diffuseurs publics :
-    la connexion peut être coupée sans raison, et un quota (HTTP 429) peut s'appliquer
-    quand plusieurs personnes partagent la même adresse — d'où l'attente plus longue.
-    Download with retries: connections get dropped, and shared addresses can hit HTTP 429.
+    """Télécharge une URL, avec reprises. Trois pièges de ces diffuseurs publics :
+    la connexion peut être coupée sans raison, un quota (HTTP 429) peut s'appliquer quand
+    plusieurs personnes partagent la même adresse — d'où l'attente plus longue — et une
+    panne passagère (HTTP 5xx) se résout d'elle-même en quelques secondes.
+    Download with retries: dropped connections, HTTP 429 quotas on shared addresses, and
+    transient HTTP 5xx outages that clear on their own.
     """
     import time
     for attempt in range(tries):
         try:
-            request = urllib.request.Request(url, headers=headers or {},
+            # La Banque mondiale refuse l'en-tête par défaut de Python ; les autres l'acceptent.
+            # The World Bank rejects Python's default header; the other sources accept it.
+            agent = {"User-Agent": "python-notebook/1.0"} if "worldbank.org" in url else {}
+            request = urllib.request.Request(url, headers={**agent, **(headers or {})},
                                              data=data.encode() if data else None)
             return urllib.request.urlopen(request, timeout=120).read()
         except urllib.error.HTTPError as error:
-            if error.code != 429 or attempt == tries - 1:
+            if (error.code != 429 and error.code < 500) or attempt == tries - 1:
                 raise
-            print(f"[or] quota atteint chez le diffuseur, nouvelle tentative dans "
-                  f"{20 * (attempt + 1)} s…")
-            time.sleep(20 * (attempt + 1))
+            wait = (20 if error.code == 429 else 5) * (attempt + 1)
+            reason = "quota atteint" if error.code == 429 else f"panne passagère ({error.code})"
+            print(f"[or] {reason} chez le diffuseur, nouvelle tentative dans {wait} s…")
+            time.sleep(wait)
         except Exception:
             if attempt == tries - 1:
                 raise
@@ -499,14 +508,14 @@ from matplotlib.ticker import FixedLocator, FuncFormatter
 
 LABELS = {
     "fr": dict(
-        title="Ce qui reste de la hausse, dénominateur après dénominateur",
+        title="Ce qui reste de la hausse, selon le dénominateur",
         sub="Indice or effectif du panier de huit zones, base 100 au premier trimestre 1999 — échelle logarithmique.",
         raw="Indice or effectif", cpi="Après les huit IPC locaux",
         money="Après les huit agrégats de monnaie large",
         note="Diviser n'est pas expliquer : le rapport dit ce qui subsiste relativement à chaque dénominateur,\\n"
              "pas ce qui a causé la hausse. Sources : Banque mondiale, Réserve fédérale, OCDE, BCE, BoE, BNS, BoC, RBA, MOFCOM."),
     "en": dict(
-        title="What is left of the rise, denominator after denominator",
+        title="What is left of the rise, by denominator",
         sub="Effective gold index for the eight-zone basket, 1999 Q1 = 100 — logarithmic scale.",
         raw="Effective gold index", cpi="After the eight local CPIs",
         money="After the eight broad money aggregates",
@@ -777,22 +786,428 @@ def build_figure(ratio: Series, lang: str) -> Figure:
 build_figure(load_gold_over_m2(), LANG)'''
 
 
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 1 de l'article — le piège du numéraire (schéma)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_PIEGE = '''# Un schéma : rien à télécharger. Chaque scénario dit combien de paniers de biens
+# une once permet d'acheter aujourd'hui, et par combien les prix en dollars ont
+# été multipliés entre-temps. Ce sont les deux cas PURS ; un mouvement réel se
+# situe entre les deux, d'où le rail de mélange en bas de la figure.
+# A diagram: nothing to download. Each scenario says how many baskets of goods one
+# ounce buys today, and by how much dollar prices were multiplied. These are the two
+# PURE cases; a real move sits between them — hence the blend rail at the bottom.
+SCENARIOS = [("a", 2, 1.0), ("b", 1, 2.0)]'''
+
+FIG_PIEGE = '''from matplotlib.colors import to_rgb
+from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
+
+LABELS = {
+    "fr": dict(
+        title="Le même prix affiché, deux explications possibles",
+        sub="Deux cas purs : dans l'un et l'autre le prix de l'once double en dollars, mais ce qu'une once permet d'acheter diffère.",
+        a="Scénario A — l'or gagne en valeur",
+        b="Scénario B — le dollar perd en valeur",
+        start="AU DÉPART", now="AUJOURD'HUI",
+        ounce="1 once\\nd'or", basket="panier\\nde biens",
+        hint_a="Les prix des biens en dollars n'ont pas bougé.",
+        hint_b="Les prix des biens en dollars ont doublé.",
+        power_a="Pouvoir d'achat de l'or : ×2",
+        power_b="Pouvoir d'achat de l'or : inchangé",
+        price="Prix de l'or en dollars : ×2",
+        mix="En pratique, ce n'est ni tout l'un ni tout l'autre",
+        mix_left="tout vient de l'or", mix_mid="moitié-moitié",
+        mix_right="tout vient du dollar",
+        mix_note="Un mouvement réel se place quelque part sur cette ligne — et le prix affiché, seul, ne dit pas où.",
+        note="Un prix est un rapport : il bouge quand l'or bouge, mais aussi quand la monnaie bouge.\\n"
+             "D'où la méthode de l'enquête — changer de dénominateur pour estimer la position sur cette ligne."),
+    "en": dict(
+        title="The same quoted price, two possible explanations",
+        sub="Two pure cases: in both, the dollar price of an ounce doubles, but what one ounce buys differs.",
+        a="Scenario A — gold gains value",
+        b="Scenario B — the dollar loses value",
+        start="AT THE START", now="TODAY",
+        ounce="1 ounce\\nof gold", basket="basket\\nof goods",
+        hint_a="The dollar prices of goods have not moved.",
+        hint_b="The dollar prices of goods have doubled.",
+        power_a="Purchasing power of gold: ×2",
+        power_b="Purchasing power of gold: unchanged",
+        price="Gold price in dollars: ×2",
+        mix="In practice, it is neither one nor the other alone",
+        mix_left="all from gold", mix_mid="half and half",
+        mix_right="all from the dollar",
+        mix_note="A real move sits somewhere along this line — and the quoted price alone does not say where.",
+        note="A price is a ratio: it moves when gold moves, but also when money moves.\\n"
+             "Hence the method of this study — change the denominator to estimate the position along that line."),
+}
+
+
+def blend(start: str, middle: str, end: str, share: float) -> tuple[float, float, float]:
+    """Dégradé en deux temps (``share`` de 0 à 1), chaud vers froid via une teinte neutre.
+
+    Passer par le gris du thème évite le vert terne d'une interpolation directe
+    entre l'ambre et le bleu.
+    """
+    left, right = (start, middle) if share < 0.5 else (middle, end)
+    local = share * 2 if share < 0.5 else (share - 0.5) * 2
+    return tuple(a + (b - a) * local for a, b in zip(to_rgb(left), to_rgb(right)))
+
+
+def build_figure(scenarios: list[tuple[str, int, float]], lang: str) -> Figure:
+    """Deux cartes symétriques — les cas purs — puis le rail continu qui les relie."""
+    text = LABELS[lang]
+    colors = {"a": nm.COLORS["amber"], "b": nm.COLORS["blue"]}
+
+    fig = nm.figure(height_px=1350)
+    ax = nm.blank_axes(fig)
+
+    for (key, baskets_now, _), x0 in zip(scenarios, (82, 905)):
+        accent = colors[key]
+        nm.card(ax, x0, 440, 760, 740, edge=accent)
+        ax.text(x0 + 44, 1140, text[key], ha="left", va="top", fontsize=22,
+                fontweight="bold", color=accent)
+
+        for row, (moment, baskets) in enumerate(((text["start"], 1), (text["now"], baskets_now))):
+            y = 956 - row * 160
+            ax.text(x0 + 44, y + 96, moment, ha="left", va="bottom", fontsize=16.5,
+                    fontweight="bold", color=accent)
+            nm.card(ax, x0 + 44, y, 200, 78, edge=accent, fill=nm.COLORS["bg"], lw=2, radius=12)
+            ax.text(x0 + 144, y + 39, text["ounce"], ha="center", va="center", fontsize=19,
+                    fontweight="bold", color=nm.COLORS["text"], linespacing=1.3, zorder=4)
+            ax.text(x0 + 282, y + 39, "=", ha="center", va="center", fontsize=27,
+                    fontweight="bold", color=nm.COLORS["muted"], zorder=4)
+            for slot in range(baskets):                # une pastille par panier acheté
+                bx = x0 + 320 + slot * 176
+                nm.card(ax, bx, y, 160, 78, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"],
+                        lw=2, radius=12)
+                ax.text(bx + 80, y + 39, text["basket"], ha="center", va="center", fontsize=17,
+                        color=nm.COLORS["muted"], linespacing=1.3, zorder=4)
+
+        ax.text(x0 + 44, 768, text[f"hint_{key}"], ha="left", va="top", fontsize=17.5,
+                color=nm.COLORS["muted"], zorder=4)
+
+        nm.card(ax, x0 + 44, 624, 672, 86, edge=accent, fill=nm.COLORS["bg"], lw=2, radius=14)
+        ax.text(x0 + 380, 667, text[f"power_{key}"], ha="center", va="center", fontsize=20,
+                fontweight="bold", color=accent, zorder=4)
+        nm.card(ax, x0 + 44, 496, 672, 86, edge=accent, fill=accent, radius=14)
+        ax.text(x0 + 380, 539, text["price"], ha="center", va="center", fontsize=21,
+                fontweight="bold", color=nm.COLORS["bg"], zorder=4)
+
+    # Le rail : les deux cartes ne sont que les extrémités d'un continuum.
+    nm.card(ax, 82, 120, 1583, 270, edge=nm.COLORS["edge"])
+    ax.text(873, 366, text["mix"], ha="center", va="top", fontsize=21,
+            fontweight="bold", color=nm.COLORS["text"], zorder=4)
+    left, right, steps = 126, 1621, 160
+    width = (right - left) / steps
+    for step in range(steps):
+        ax.add_patch(Rectangle((left + step * width, 252), width * 1.02, 22, zorder=3,
+                               facecolor=blend(colors["a"], nm.COLORS["muted"], colors["b"], step / (steps - 1))))
+    ax.plot([873] * 2, [244, 282], color=nm.COLORS["text"], lw=2, ls=(0, (4, 3)), zorder=4)
+    for x, label, ha, color in ((left, text["mix_left"], "left", colors["a"]),
+                                (873, text["mix_mid"], "center", nm.COLORS["muted"]),
+                                (right, text["mix_right"], "right", colors["b"])):
+        ax.text(x, 232, label, ha=ha, va="top", fontsize=17.5, color=color, zorder=4)
+    ax.text(873, 182, text["mix_note"], ha="center", va="top", fontsize=18.5,
+            color=nm.COLORS["text"], zorder=4)
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+
+fig = build_figure(SCENARIOS, LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 4 de l'article — l'or après les prix, zone par zone
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_PRIX = '''import numpy as np
+import pandas as pd
+from pandas import DataFrame
+
+# Tableau 1 de l'article : facteurs de croissance cumulés de 1999 T1 à 2026 T1.
+# La troisième colonne est publiée telle quelle — elle vient des valeurs non
+# arrondies, d'où un écart possible de 0,01 avec le rapport des deux premières.
+# Article table 1: cumulative growth factors, 1999 Q1 to 2026 Q1; the third column
+# is published as computed on unrounded values.
+FACTORS = DataFrame(
+    [("US", 17.00, 1.99, 8.55), ("EA", 16.29, 1.76, 9.27),
+     ("JP", 22.89, 1.15, 19.90), ("UK", 20.59, 1.95, 10.58),
+     ("CH", 9.33, 1.18, 7.94), ("CA", 15.42, 1.81, 8.52),
+     ("AU", 15.50, 2.16, 7.17), ("CN", 14.21, 1.64, 8.69)],
+    columns=["zone", "gold", "cpi", "after"]).set_index("zone")
+
+# Facteurs du panier, tels que publiés (calculés sur les séries non arrondies).
+# La moyenne géométrique des huit facteurs ci-dessus, arrondis, donnerait ×15,92
+# et ×9,57 : l'écart de 0,01 vient de ces arrondis, pas d'une autre méthode.
+BASKET = {"gold": 15.93, "after": 9.57}'''
+
+FIG_PRIX = '''from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter
+
+LABELS = {
+    "fr": dict(
+        title="Les prix locaux ne retirent qu'un cinquième de la hausse",
+        sub="Facteur de croissance de l'or, 1999 T1 – 2026 T1 : brut, puis divisé par l'indice des prix de sa propre zone.",
+        gold="Or local, brut", after="Or après les prix de la même zone",
+        basket="Panier des huit zones",
+        zones=dict(US="États-Unis", EA="Zone euro", JP="Japon", UK="Royaume-Uni",
+                   CH="Suisse", CA="Canada", AU="Australie", CN="Chine"),
+        note="Chaque zone est comparée à son propre indice de prix : un prix en yens se déflate avec les données\\n"
+             "japonaises. Facteurs publiés dans le tableau 1 de l'enquête ; le panier est leur moyenne géométrique."),
+    "en": dict(
+        title="Local prices remove only a fifth of the rise",
+        sub="Gold growth factor, 1999 Q1 to 2026 Q1: raw, then divided by the price index of its own zone.",
+        gold="Local gold, raw", after="Gold after prices in the same zone",
+        basket="Eight-zone basket",
+        zones=dict(US="United States", EA="Euro area", JP="Japan", UK="United Kingdom",
+                   CH="Switzerland", CA="Canada", AU="Australia", CN="China"),
+        note="Each zone is compared with its own price index: a yen price is deflated with Japanese data.\\n"
+             "Factors as published in table 1 of the study; the basket is their geometric mean."),
+}
+
+
+def build_figure(table: DataFrame, basket: dict[str, float], lang: str) -> Figure:
+    """Deux barres par zone — facteur brut et facteur après les prix — plus les repères du panier."""
+    text = LABELS[lang]
+    table = table.sort_values("after")
+    factor = (lambda value: f"×{value:.2f}".replace(".", ",") if lang == "fr" else f"×{value:.2f}")
+
+    fig = nm.figure(height_px=1180)
+    ax = nm.axes(fig, left=0.118, right=0.982)
+    positions = np.arange(len(table))
+    for column, key, color, offset in (("gold", "gold", nm.COLORS["blue"], 0.21),
+                                       ("after", "after", nm.COLORS["teal"], -0.21)):
+        ax.barh(positions + offset, table[column], height=0.38, color=color,
+                label=text[key], zorder=3)
+        for y, value in zip(positions + offset, table[column]):
+            ax.text(value + 0.28, y, factor(value), va="center", ha="left",
+                    fontsize=18, color=color)
+
+    for column, color in (("gold", nm.COLORS["blue"]), ("after", nm.COLORS["teal"])):
+        ax.axvline(basket[column], color=color, lw=2, ls=(0, (5, 4)), alpha=0.65, zorder=2)
+        ax.text(basket[column], len(table) - 0.44, f"{text['basket']} {factor(basket[column])}",
+                ha="center", va="bottom", fontsize=17, color=color, alpha=0.95)
+
+    ax.set_yticks(positions, [text["zones"][zone] for zone in table.index], fontsize=21)
+    ax.set_xlim(0, max(table["gold"]) * 1.14)
+    ax.set_ylim(-0.62, len(table) - 0.12)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"×{v:.0f}"))
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.105), ncol=2, frameon=False,
+              fontsize=20.5, labelcolor="linecolor", handlelength=1.4, columnspacing=2.4)
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+
+build_figure(FACTORS, BASKET, LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 6 de l'article — les deux contrôles : composition du panier, puis dates
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_SENS = '''# Contrôles publiés dans l'article : part de la hausse de l'indice-or retirée par
+# la monnaie large. À gauche, le panier privé d'une zone ; à droite, quatre fenêtres.
+# Published robustness checks: share of the gold index rise removed by broad money.
+import numpy as np
+
+DROP_ONE = [("JP", 66.0), ("UK", 61.0), ("CH", 61.0), ("EA", 60.7),
+            ("US", 59.3), ("CA", 58.5), ("AU", 57.0), ("CN", 49.2)]
+WINDOWS = [(1999, 2024, 79.5), (1999, 2025, 69.1), (1999, 2026, 59.0), (2015, 2026, 39.3)]
+REFERENCE = 59.0                       # fenêtre principale, panier complet'''
+
+FIG_SENS = '''from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter
+
+LABELS = {
+    "fr": dict(
+        title="Robuste à la composition du panier, sensible aux dates",
+        sub="Part de la hausse de l'indice-or retirée par la monnaie large — les deux contrôles, à la même échelle.",
+        left="Une zone retirée du panier", right="Une autre fenêtre",
+        window="{a} T1 – {b} T1", reference="résultat publié : 59 %",
+        zones=dict(US="États-Unis", EA="Zone euro", JP="Japon", UK="Royaume-Uni",
+                   CH="Suisse", CA="Canada", AU="Australie", CN="Chine"),
+        note="Aucune exclusion ne ramène la part près de zéro ; changer la fenêtre la fait varier du simple au double.\\n"
+             "Le chiffre décrit donc la fenêtre annoncée : ce n'est ni un coefficient permanent, ni une part causale."),
+    "en": dict(
+        title="Robust to the basket's composition, sensitive to the dates",
+        sub="Share of the gold index rise removed by broad money — both checks, on the same scale.",
+        left="One zone dropped from the basket", right="A different window",
+        window="{a} Q1 – {b} Q1", reference="published result: 59%",
+        zones=dict(US="United States", EA="Euro area", JP="Japan", UK="United Kingdom",
+                   CH="Switzerland", CA="Canada", AU="Australia", CN="China"),
+        note="No exclusion brings the share near zero; changing the window can double it. The number\\n"
+             "describes the stated window: it is neither a permanent coefficient nor a causal share."),
+}
+
+
+def build_figure(drop_one: list, windows: list, reference: float, lang: str) -> Figure:
+    """Deux panneaux de barres horizontales partageant le même axe des abscisses."""
+    text = LABELS[lang]
+    percent = (lambda v: f"{v:.1f} %".replace(".", ",") if lang == "fr" else f"{v:.1f}%")
+    limit = 88
+
+    fig = nm.figure(height_px=1060)
+    left_ax = fig.add_axes([0.135, 0.175, 0.335, 0.545])
+    right_ax = fig.add_axes([0.612, 0.175, 0.352, 0.545])
+
+    left_labels = [text["zones"][zone] for zone, _ in drop_one][::-1]
+    left_values = [share for _, share in drop_one][::-1]
+    right_labels = [text["window"].format(a=a, b=b) for a, b, _ in windows][::-1]
+    right_values = [share for _, _, share in windows][::-1]
+
+    for ax, title, labels, values in ((left_ax, "left", left_labels, left_values),
+                                      (right_ax, "right", right_labels, right_values)):
+        positions = np.arange(len(values))
+        colors = [nm.COLORS["text"] if abs(value - reference) < 0.05 else nm.COLORS["amber"]
+                  for value in values]
+        ax.barh(positions, values, height=0.62 if len(values) > 5 else 0.44, color=colors, zorder=3)
+        for y, value, color in zip(positions, values, colors):
+            ax.text(value + 2.2, y, percent(value), va="center", ha="left", fontsize=18.5,
+                    color=color)
+        ax.axvline(reference, color=nm.COLORS["text"], lw=2, ls=(0, (5, 4)), alpha=0.7, zorder=4)
+        ax.set_yticks(positions, labels, fontsize=20)
+        ax.set_xlim(0, limit)
+        ax.set_ylim(-0.68, len(values) - 0.32)
+        ax.xaxis.set_major_formatter(FuncFormatter(
+            lambda v, _: f"{v:.0f} %".replace(".", ",") if lang == "fr" else f"{v:.0f}%"))
+        ax.grid(axis="y", visible=False)
+        ax.text(0.0, 1.055, text[title], transform=ax.transAxes, fontsize=23,
+                fontweight="bold", color=nm.COLORS["text"], va="bottom")
+
+    left_ax.text(reference + 2.4, -0.64, text["reference"], ha="left", va="bottom",
+                 fontsize=17, color=nm.COLORS["muted"])
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+
+build_figure(DROP_ONE, WINDOWS, REFERENCE, LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 10 de l'article — la chaîne de calcul de l'annexe A (schéma)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_CHAINE = '''# Un schéma : les six étapes de l'annexe A, dans l'ordre où elles s'appliquent.
+# A diagram: the six steps of appendix A, in the order they are applied.
+STEPS = ["monthly", "local", "quarterly", "average", "ratios", "share"]'''
+
+FIG_CHAINE = '''from matplotlib.figure import Figure
+from matplotlib.patches import FancyArrowPatch
+
+LABELS = {
+    "fr": dict(
+        title="La chaîne de calcul, de la série brute à la part retirée",
+        sub="Les six étapes de l'annexe A — les trois familles de séries suivent le même chemin.",
+        steps=dict(
+            monthly=("Moyennes mensuelles", "Or au fixing de Londres,\\nchange H.10 de la Réserve fédérale"),
+            local=("Prix locaux", "Or en dollars × taux de change,\\nzone par zone, mois par mois"),
+            quarterly=("Passage au trimestre", "Moyenne des trois mois ;\\naucune série n'est interpolée"),
+            average=("Base 100, puis moyenne", "1999 T1 = 100, puis moyenne\\ngéométrique, 1/8 par zone"),
+            ratios=("Deux rapports séparés", "Or ÷ prix, et or ÷ monnaie :\\nles divisions ne s'enchaînent pas"),
+            share=("Parts retirées", "ln(dénominateur) ÷ ln(indice-or),\\npour les prix puis la monnaie")),
+        note="Les trois familles de séries — or, prix à la consommation, monnaie large — parcourent la même chaîne\\n"
+             "avec les mêmes poids : c'est cette symétrie qui rend les divisions finales comparables."),
+    "en": dict(
+        title="The computation chain, from raw series to removed share",
+        sub="The six steps of appendix A — all three families of series follow the same path.",
+        steps=dict(
+            monthly=("Monthly averages", "Gold at the London fixing,\\nFederal Reserve H.10 exchange rates"),
+            local=("Local prices", "Dollar gold × exchange rate,\\nzone by zone, month by month"),
+            quarterly=("Move to quarters", "Average of the three months;\\nno series is interpolated"),
+            average=("Rebase, then average", "1999 Q1 = 100, then geometric\\nmean, 1/8 weight per zone"),
+            ratios=("Two separate ratios", "Gold ÷ prices, and gold ÷ money:\\nthe divisions are not chained"),
+            share=("Removed shares", "ln(denominator) ÷ ln(gold index),\\nfor prices then money")),
+        note="All three families of series — gold, consumer prices, broad money — run through the same chain with\\n"
+             "the same weights: that symmetry is what makes the final divisions comparable."),
+}
+
+
+def build_figure(steps: list[str], lang: str) -> Figure:
+    """Six cartes numérotées en serpentin, reliées par des flèches dans l'ordre de lecture."""
+    text = LABELS[lang]
+    palette = [nm.COLORS["blue"], nm.COLORS["blue"], nm.COLORS["blue"],
+               nm.COLORS["teal"], nm.COLORS["teal"], nm.COLORS["amber"]]
+    width, height, gap = 480, 250, 71
+    columns = [82, 82 + width + gap, 82 + 2 * (width + gap)]
+    rows = [500, 145]
+
+    fig = nm.figure(height_px=940)
+    ax = nm.blank_axes(fig)
+
+    boxes = []
+    for rank, key in enumerate(steps):
+        row, column = divmod(rank, 3)
+        x = columns[column if row == 0 else 2 - column]
+        y = rows[row]
+        boxes.append((x, y))
+        color = palette[rank]
+        nm.card(ax, x, y, width, height, edge=color)
+        ax.text(x + 34, y + height - 34, str(rank + 1), ha="left", va="top", fontsize=30,
+                fontweight="bold", color=color)
+        title, detail = text["steps"][key]
+        ax.text(x + 92, y + height - 40, title, ha="left", va="top", fontsize=22.5,
+                fontweight="bold", color=nm.COLORS["text"])
+        ax.text(x + 34, y + 34, detail, ha="left", va="bottom", fontsize=18,
+                color=nm.COLORS["muted"], linespacing=1.5)
+
+    for rank in range(len(boxes) - 1):
+        (x0, y0), (x1, y1) = boxes[rank], boxes[rank + 1]
+        if y0 == y1 and x1 > x0:                      # voisines, sens de lecture
+            start = (x0 + width + 12, y0 + height / 2)
+            end = (x1 - 12, y1 + height / 2)
+        elif y0 == y1:                                # rangée du bas, parcourue en sens inverse
+            start = (x0 - 12, y0 + height / 2)
+            end = (x1 + width + 12, y1 + height / 2)
+        else:                                         # descente en bout de ligne
+            start = (x0 + width / 2, y0 - 12)
+            end = (x1 + width / 2, y1 + height + 12)
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=24,
+                                     color=nm.COLORS["edge"], lw=2.4, shrinkA=0, shrinkB=0))
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+
+build_figure(STEPS, LANG)'''
+
+
+# Les noms de fichiers suivent la numérotation des figures dans l'article.
 FIGURES = [
-    dict(name="fig01-or-huit-devises", data=DATA_1, fig=FIG_1, live=True,
+    dict(name="fig01-piege-du-numeraire", data=DATA_PIEGE, fig=FIG_PIEGE, live=False,
+         fig_fr="Le piège du numéraire", fig_en="The numeraire trap"),
+    dict(name="fig02-or-huit-devises", data=DATA_1, fig=FIG_1, live=True,
          fig_fr="L'or dans huit devises", fig_en="Gold in eight currencies"),
-    dict(name="fig02-composante-dollar", data=DATA_2, fig=FIG_2, live=True,
+    dict(name="fig03-composante-dollar", data=DATA_2, fig=FIG_2, live=True,
          fig_fr="La part du dollar dans la hausse", fig_en="The dollar's share of the rise"),
-    dict(name="fig03-trois-lectures", data=DATA_3, fig=FIG_3, live=True,
+    dict(name="fig04-or-apres-les-prix", data=DATA_PRIX, fig=FIG_PRIX, live=False,
+         fig_fr="L'or après les prix, zone par zone",
+         fig_en="Gold after prices, zone by zone"),
+    dict(name="fig05-trois-lectures", data=DATA_3, fig=FIG_3, live=True,
          fig_fr="Trois lectures du même panier", fig_en="Three readings of the same basket"),
-    dict(name="fig04-variations-trimestrielles", data=DATA_4, fig=FIG_4, live=True,
+    dict(name="fig06-sensibilite", data=DATA_SENS, fig=FIG_SENS, live=False,
+         fig_fr="Les deux contrôles : les zones, puis les dates",
+         fig_en="The two checks: zones, then dates"),
+    dict(name="fig07-variations-trimestrielles", data=DATA_4, fig=FIG_4, live=True,
          fig_fr="La forme du mouvement, trimestre par trimestre",
          fig_en="The shape of the move, quarter by quarter"),
-    dict(name="fig05-decomposition-comptable", data=DATA_5, fig=FIG_5, live=False,
+    dict(name="fig08-decomposition-comptable", data=DATA_5, fig=FIG_5, live=False,
          fig_fr="La décomposition comptable en quatre blocs",
          fig_en="The four-block accounting decomposition"),
-    dict(name="fig06-or-sur-m2", data=DATA_6, fig=FIG_6, live=True,
+    dict(name="fig09-or-sur-m2", data=DATA_6, fig=FIG_6, live=True,
          fig_fr="Le rapport de l'or à la monnaie aux États-Unis",
          fig_en="US gold relative to money"),
+    dict(name="fig10-chaine-de-calcul", data=DATA_CHAINE, fig=FIG_CHAINE, live=False,
+         fig_fr="La chaîne de calcul de l'annexe A",
+         fig_en="The computation chain of appendix A"),
 ]
 
 if __name__ == "__main__":

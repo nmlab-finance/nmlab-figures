@@ -52,6 +52,21 @@ def push(rel):
         sys.exit(1)
 
 
+def delete(rel):
+    """Supprime un fichier du dépôt distant (le sha courant est exigé par l'API)."""
+    status, existing = call("GET", API + rel + "?ref=main")
+    if status == 404:
+        print(f"  = {rel} (déjà absent)")
+        return
+    status, resp = call("DELETE", API + rel,
+                        {"message": f"Suppression de {rel}", "sha": existing["sha"], "branch": "main"})
+    if status == 200:
+        print(f"  ✗ {rel} supprimé → {resp['commit']['sha'][:9]}")
+    else:
+        print(f"  ! {rel} → HTTP {status}: {resp.get('message')}")
+        sys.exit(1)
+
+
 def default_files():
     for root, _, names in os.walk(REPO_DIR):
         for n in sorted(names):
@@ -59,7 +74,13 @@ def default_files():
 
 
 if __name__ == "__main__":
-    files = sys.argv[1:] or list(default_files())
+    args = sys.argv[1:]
+    if args and args[0] == "--delete":            # push_to_github.py --delete chemin…
+        print(f"Suppression de {len(args) - 1} fichier(s) dans nmlab-finance/nmlab-figures@main :")
+        for rel in args[1:]:
+            delete(rel.replace(os.sep, "/"))
+        sys.exit(0)
+    files = args or list(default_files())
     print(f"Envoi de {len(files)} fichier(s) vers nmlab-finance/nmlab-figures@main :")
     for rel in files:
         push(rel.replace(os.sep, "/"))

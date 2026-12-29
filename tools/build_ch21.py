@@ -118,7 +118,7 @@ LABELS = {
         sep="La vente et l'achat\\nsont séparés",
         box1="Vendre son pain → monnaie", box2="Monnaie → acheter plus tard",
         accepted="Un actif accepté parce que\\nd'autres l'accepteront.",
-        infl="Inflation zone euro", date="oct. 2022", later="un an plus tard",
+        infl="Inflation zone euro", date="oct. 2021 - oct. 2022", later="en un an",
         before="100 €", after="≈ 90 €",
         note="Dix biens exigent 45 prix bilatéraux, dix avec une unité monétaire ; l'inflation érode\\n"
              "ensuite le pouvoir d'achat conservé."),
@@ -129,7 +129,7 @@ LABELS = {
         sep="Sale and purchase\\nare separated",
         box1="Sell your bread → money", box2="Money → buy later",
         accepted="An asset accepted because\\nothers will accept it.",
-        infl="Euro-area inflation", date="Oct. 2022", later="a year later",
+        infl="Euro-area inflation", date="Oct. 2021 - Oct. 2022", later="in one year",
         before="€100", after="≈ €90",
         note="Ten goods require 45 bilateral prices, ten with a monetary unit; inflation then\\n"
              "erodes the purchasing power stored."),
@@ -147,7 +147,7 @@ def build_figure(panels: list[str], lang: str) -> Figure:
     for i in range(3):
         x = x0 + i * (card_w + gap)
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS["edge"], lw=2.2, radius=22)
-        ax.text(cx[i], top - 52, panels[i], ha="center", va="center", fontsize=30,
+        ax.text(cx[i], top - 52, panels[i], ha="center", va="center", fontsize=27,
                 fontweight="bold", color=nm.COLORS["blue"])
 
     # Panneau 1 — 45 prix bilatéraux contre 10.
@@ -162,10 +162,10 @@ def build_figure(panels: list[str], lang: str) -> Figure:
     ax.text(cx[1], 672, text["sep"], ha="center", va="center", fontsize=24,
             color=nm.COLORS["muted"], linespacing=1.4)
     nm.card(ax, cx[1] - 195, 530, 390, 66, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], radius=14, lw=2)
-    ax.text(cx[1], 563, text["box1"], ha="center", va="center", fontsize=23, color=nm.COLORS["text"])
+    ax.text(cx[1], 563, text["box1"], ha="center", va="center", fontsize=19, color=nm.COLORS["text"])
     ax.text(cx[1], 480, "▼", ha="center", va="center", fontsize=30, color=nm.COLORS["blue"])
     nm.card(ax, cx[1] - 195, 400, 390, 66, edge=nm.COLORS["edge"], fill=nm.COLORS["bg"], radius=14, lw=2)
-    ax.text(cx[1], 433, text["box2"], ha="center", va="center", fontsize=23, color=nm.COLORS["text"])
+    ax.text(cx[1], 433, text["box2"], ha="center", va="center", fontsize=19, color=nm.COLORS["text"])
     ax.text(cx[1], 320, text["accepted"], ha="center", va="center", fontsize=24,
             color=nm.COLORS["muted"], linespacing=1.4)
 
@@ -174,7 +174,7 @@ def build_figure(panels: list[str], lang: str) -> Figure:
     ax.text(cx[2], 615, text["date"], ha="center", va="center", fontsize=22, color=nm.COLORS["muted"])
     ax.text(cx[2], 545, "10,6 %" if lang == "fr" else "10.6%", ha="center", va="center",
             fontsize=62, fontweight="bold", color=nm.COLORS["rose"])
-    ax.text(cx[2], 460, text["later"], ha="center", va="center", fontsize=23, color=nm.COLORS["muted"])
+    ax.text(cx[2], 472, text["later"], ha="center", va="center", fontsize=23, color=nm.COLORS["muted"])
     nm.card(ax, cx[2] - 150, 345, 95, 95, edge=nm.COLORS["blue"], fill=nm.COLORS["blue"], radius=12)
     nm.card(ax, cx[2] + 55, 345, 95, 95, edge=nm.COLORS["rose"], fill=nm.COLORS["rose"], radius=12)
     ax.annotate("", xy=(cx[2] + 48, 392), xytext=(cx[2] - 48, 392),
@@ -201,7 +201,7 @@ DATA_3 = '''def milestones(lang: str) -> list[tuple[str, str, str, str]]:
             ("COMPTER", nm.COLORS["blue"], "Comptes d'Uruk",
              "Rations, loyers et\\ndettes comptabilisés en\\nunités de céréales ou\\nd'argent, bien avant la\\npièce."),
             ("PROMETTRE", nm.COLORS["teal"], "Prêt de 3 kg\\nd'argent",
-             "Mésopotamie : crédit et\\npaiement différé\\nattestés sur tablettes\\nd'argile."),
+             "Marchands assyriens,\\nAnatolie : crédit et\\npaiement différé\\nsur tablette d'argile."),
             ("STANDARDISER", nm.COLORS["amber"], "Pièces lydiennes",
              "Électrum, ouest de\\nl'Anatolie, vers la fin\\ndu VIIᵉ s. av. J.-C. :\\npoids et marque\\nauthentifiés."),
             ("TRANSFÉRER", nm.COLORS["rose"], "Jiaozi (Song du\\nNord)",
@@ -211,7 +211,7 @@ DATA_3 = '''def milestones(lang: str) -> list[tuple[str, str, str, str]]:
         ("COUNT", nm.COLORS["blue"], "Uruk accounts",
          "Rations, rents and\\ndebts recorded in units\\nof grain or silver, long\\nbefore the coin."),
         ("PROMISE", nm.COLORS["teal"], "3 kg silver loan",
-         "Mesopotamia: credit\\nand deferred payment\\nattested on clay\\ntablets."),
+         "Assyrian merchants,\\nAnatolia: credit and\\ndeferred payment\\non a clay tablet."),
         ("STANDARDIZE", nm.COLORS["amber"], "Lydian coins",
          "Electrum, western\\nAnatolia, around the\\nend of the 7th c. BCE:\\nweight and mark\\nauthenticated."),
         ("TRANSFER", nm.COLORS["rose"], "Jiaozi (Northern\\nSong)",
@@ -228,7 +228,7 @@ LABELS = {
              "elle standardise et authentifie des pratiques déjà anciennes."),
     "en": dict(
         title="Four milestones, four paths to money",
-        sub="Neither universal barter nor a single inventor: counting, promising, standardizing and transferring answer one another.",
+        sub="Neither universal barter nor a single inventor: four practices that answer one another.",
         note="Four milestones document distinct paths; the struck coin does not invent money,\\n"
              "it standardizes and authenticates already-old practices."),
 }
@@ -246,13 +246,13 @@ def build_figure(cards: list[tuple[str, str, str, str]], lang: str) -> Figure:
         cx = x + card_w / 2
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS["edge"], lw=2.2, radius=22)
         # Badge : pastille arrondie au liseré coloré.
-        bw = 14 * len(badge) + 44
+        bw = 17 * len(badge) + 50
         nm.card(ax, cx - bw / 2, top - 78, bw, 48, edge=color, fill=nm.COLORS["card"], radius=24, lw=2.2)
         ax.text(cx, top - 54, badge, ha="center", va="center", fontsize=20,
                 fontweight="bold", color=color)
         ax.text(cx, top - 160, title, ha="center", va="center", fontsize=27,
                 fontweight="bold", color=nm.COLORS["text"], linespacing=1.35)
-        ax.text(cx, top - 290, body, ha="center", va="top", fontsize=23,
+        ax.text(cx, top - 290, body, ha="center", va="top", fontsize=20.5,
                 color=nm.COLORS["muted"], linespacing=1.5)
 
     nm.header(fig, text["title"], text["sub"])
@@ -352,12 +352,12 @@ DATA_5 = '''def parity_pillars(lang: str) -> list[tuple[str, str]]:
     The three pillars of par convertibility: (title, body), localized."""
     if lang == "fr":
         return [
-            ("Stabilité des prix", "Une cible d'inflation de 2 %\\nancre la valeur de l'unité de\\ncompte."),
+            ("Supervision", "La BCE et les autorités\\nnationales contrôlent la\\nsolidité des banques."),
             ("Garantie des dépôts", "Jusqu'à 100 000 € par déposant\\net par banque dans l'Union."),
             ("Règlement en réserves", "Les banques soldent entre\\nelles en monnaie de banque\\ncentrale."),
         ]
     return [
-        ("Price stability", "A 2% inflation target anchors\\nthe value of the unit of\\naccount."),
+        ("Supervision", "The ECB and national\\nauthorities check that banks\\nare sound."),
         ("Deposit guarantee", "Up to €100,000 per depositor\\nand per bank in the Union."),
         ("Settlement in reserves", "Banks settle among\\nthemselves in central bank\\nmoney."),
     ]'''
@@ -370,14 +370,14 @@ LABELS = {
         sub="Un dépôt vaut le même euro d'une banque à l'autre, et se convertit au pair en espèces.",
         box1="Espèces", box2="Dépôt banque A", box3="Dépôt banque B", val="1 €",
         bridge="...parce que trois piliers soutiennent la parité",
-        note="La parité 1:1 n'a rien de spontané : stabilité des prix, garantie des dépôts et règlement en\\n"
+        note="La parité 1:1 n'a rien de spontané : supervision, garantie des dépôts et règlement en\\n"
              "réserves rendent interchangeables des passifs privés hétérogènes."),
     "en": dict(
         title="Why €1 is always worth €1",
         sub="A deposit is worth the same euro from one bank to the next, and converts at par into cash.",
         box1="Cash", box2="Bank A deposit", box3="Bank B deposit", val="€1",
         bridge="...because three pillars support the parity",
-        note="The 1:1 parity is nothing spontaneous: price stability, deposit protection and settlement in\\n"
+        note="The 1:1 parity is nothing spontaneous: supervision, deposit protection and settlement in\\n"
              "reserves make heterogeneous private liabilities interchangeable."),
 }
 
@@ -412,7 +412,7 @@ def build_figure(pillars: list[tuple[str, str]], lang: str) -> Figure:
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS["edge"], lw=2.2, radius=22)
         ax.text(cx, top - 55, title, ha="center", va="center", fontsize=27,
                 fontweight="bold", color=nm.COLORS["blue"])
-        ax.text(cx, top - 135, body, ha="center", va="top", fontsize=24,
+        ax.text(cx, top - 135, body, ha="center", va="top", fontsize=22,
                 color=nm.COLORS["muted"], linespacing=1.5)
 
     nm.header(fig, text["title"], text["sub"])

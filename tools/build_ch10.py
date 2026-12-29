@@ -475,7 +475,7 @@ LABELS = {
         sub="Dette fédérale américaine en % du PIB — un ratio nominal sur un PIB nominal",
         ylab="dette fédérale brute, % du PIB",
         ann_1946="1946 : 119 %", ann_1974="1974 : 31 %", ann_2025="2025 : 121 %",
-        mid="divisée par quatre en trente ans,\\nsans grands excédents : le PIB\\nnominal courait plus vite",
+        mid="divisée par près de quatre en trente\\nans, presque sans excédents :\\nle PIB nominal courait plus vite",
         note="Le numérateur (la dette) est figé en dollars d'époque ; le dénominateur (PIB nominal) gonfle\\n"
              "avec les volumes ET les prix. L'inflation rembourse en silence. Source : OMB via FRED."),
     "en": dict(
@@ -483,7 +483,7 @@ LABELS = {
         sub="U.S. federal debt as % of GDP — a nominal ratio over a nominal GDP",
         ylab="gross federal debt, % of GDP",
         ann_1946="1946: 119%", ann_1974="1974: 31%", ann_2025="2025: 121%",
-        mid="cut by four in thirty years,\\nwith no big surpluses: nominal\\nGDP was running faster",
+        mid="cut by nearly four in thirty years,\\nwith almost no surpluses: nominal\\nGDP was running faster",
         note="The numerator (the debt) is frozen in the dollars of its era; the denominator (nominal GDP)\\n"
              "swells with volumes AND prices. Inflation repays in silence. Source: OMB via FRED."),
 }
@@ -522,8 +522,8 @@ def build_figure(debt: Series, lang: str) -> Figure:
                 ha="center", va="center", fontsize=24, fontweight="bold", color=nm.COLORS["text"],
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.3))
 
-    ax.text(0.30, 0.44, text["mid"], transform=ax.transAxes, ha="center", va="center",
-            fontsize=23, color=nm.COLORS["text"], linespacing=1.5)
+    ax.text(0.37, 0.70, text["mid"], transform=ax.transAxes, ha="center", va="center",
+            fontsize=21.5, color=nm.COLORS["text"], linespacing=1.5)
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
@@ -548,7 +548,7 @@ FIG_7 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
-        title="Le relevé affichera 429 € dans les quatre cas",
+        title="Le relevé affichera 429 € dans les trois cas",
         sub="100 € placés à 6 % par an pendant 25 ans, selon l'inflation traversée",
         xlab="années", ylab="euros",
         legend_nom="valeur nominale (le relevé)",
@@ -559,7 +559,7 @@ LABELS = {
         note="À 8 % d'inflation, le placement qui « rapporte » 6 % appauvrit : 63 € de pouvoir d'achat\\n"
              "au bout de 25 ans. Rendement réel ≈ rendement nominal moins inflation."),
     "en": dict(
-        title="The statement will read €429 in all four cases",
+        title="The statement will read €429 in all three cases",
         sub="€100 invested at 6% a year for 25 years, by the inflation you live through",
         xlab="years", ylab="euros",
         legend_nom="nominal value (the statement)",
@@ -705,8 +705,8 @@ FIGURES = [
          fig_fr="La dette ne se rembourse pas toujours : parfois, elle fond",
          fig_en="Debt is not always repaid: sometimes it melts"),
     dict(name="fig07-epargnant-nominal-reel", live=False, data=DATA_7, fig=FIG_7,
-         fig_fr="Le relevé affichera 429 € dans les quatre cas",
-         fig_en="The statement will read €429 in all four cases"),
+         fig_fr="Le relevé affichera 429 € dans les trois cas",
+         fig_en="The statement will read €429 in all three cases"),
     dict(name="fig08-reflexes", live=False, data=DATA_8, fig=FIG_8,
          fig_fr="Cinq réflexes devant un chiffre en euros ou en dollars",
          fig_en="Five reflexes in front of a figure in euros or dollars"),

@@ -317,7 +317,7 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
               ["rapide et large — mais", "échantillonnée : ± 130 000", "sur l'emploi d'un mois"]]),
             ("Le registre", "muted",
              [["guichets du chômage,", "douanes, fisc : le comptage", "de ce qui est géré"],
-              ["quasi exhaustif, mais étroit", "et lent — il recale l'enquête", "une fois l'an"]]),
+              ["quasi exhaustif, mais étroit", "et souvent lent — il recale", "l'enquête une fois l'an"]]),
             ("La donnée massive", "rose",
              [["données de caisse (INSEE,", "2020), prix en ligne (Billion", "Prices Project), cartes",
                "bancaires, satellites"],
@@ -329,7 +329,7 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
           ["fast and broad — but", "sampled: ± 130,000", "on one month's jobs"]]),
         ("The register", "muted",
          [["unemployment counters,", "customs, tax: the count", "of what is managed"],
-          ["near-exhaustive, but narrow", "and slow — it re-anchors the", "survey once a year"]]),
+          ["near-exhaustive, but narrow", "and often slow — it re-anchors", "the survey once a year"]]),
         ("Big data", "rose",
          [["scanner data (INSEE, 2020),", "online prices (Billion Prices", "Project), card payments,",
            "satellites"],
@@ -363,11 +363,11 @@ def build_figure(cards: list[tuple[str, str, list[list[str]]]], lang: str) -> Fi
         x = x0 + i * (card_w + gap)
         nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS[color_key], lw=2.6, radius=26)
         ax.text(x + 52, top - 62, name, ha="left", va="center",
-                fontsize=32, fontweight="bold", color=nm.COLORS["text"])
+                fontsize=28, fontweight="bold", color=nm.COLORS["text"])
         y = top - 165
         for para in paras:
             for line in para:
-                ax.text(x + 52, y, line, ha="left", va="center", fontsize=25, color=nm.COLORS["muted"])
+                ax.text(x + 52, y, line, ha="left", va="center", fontsize=20.5, color=nm.COLORS["muted"])
                 y -= 55
             y -= 42
 
@@ -392,6 +392,7 @@ DATA_5 = '''def calendar(lang: str) -> dict:
         dots = [
             (23, 0, "rose", "PMI flash\\n(≈ 85 % des réponses)", "vers le 23"),
             (31, 0, "blue", "inflation flash\\nzone euro", "fin de mois"),
+            (1.7, 1, "rose", "ISM", "début\\ndu mois"),
             (5, 1, "blue", "rapport\\nemploi", "1er vendredi"),
             (12, 1, "blue", "inflation\\nIPC", "vers le 12"),
             (16, 1, "blue", "ventes\\nau détail", "vers le 16"),
@@ -404,10 +405,11 @@ DATA_5 = '''def calendar(lang: str) -> dict:
     else:
         dots = [
             (23, 0, "rose", "flash PMI\\n(≈ 85% of responses)", "around the 23rd"),
-            (31, 0, "blue", "euro-area\\nflash inflation", "end of month"),
+            (31, 0, "blue", "euro-area\\nflash inflation", "month end"),
+            (1.7, 1, "rose", "ISM", "start of\\nmonth"),
             (5, 1, "blue", "jobs\\nreport", "1st Friday"),
-            (12, 1, "blue", "CPI\\ninflation", "around the 12th"),
-            (16, 1, "blue", "retail\\nsales", "around the 16th"),
+            (12, 1, "blue", "CPI\\ninflation", "≈ the 12th"),
+            (16, 1, "blue", "retail\\nsales", "≈ the 16th"),
             (28, 1, "blue", "PCE\\ninflation", "around the 28th"),
             (27, 2, "blue", "around the 27th", "quarterly GDP — 1st estimate,\\nthen 2nd and 3rd the next months"),
         ]
@@ -424,12 +426,12 @@ LABELS = {
         title="Le mois type de l'investisseur",
         sub="Calendrier américain stylisé : chaque publication raconte une autre période",
         note="Dates typiques (elles varient de quelques jours selon les mois). La plupart des chiffres américains\\n"
-             "tombent à 8 h 30 à Washington, 14 h 30 à Paris. Plus une donnée arrive tôt, plus elle est provisoire."),
+             "tombent à 8 h 30 à Washington, 14 h 30 à Paris. Une première estimation est souvent provisoire."),
     "en": dict(
         title="The investor's typical month",
         sub="Stylized American calendar: each release tells a different period",
         note="Typical dates (they vary by a few days each month). Most American figures drop at 8:30 a.m. in\\n"
-             "Washington, 2:30 p.m. in Paris. The earlier a datum arrives, the more provisional it is."),
+             "Washington, 2:30 p.m. in Paris. A first estimate is often provisional."),
 }
 
 def build_figure(cal: dict, lang: str) -> Figure:
@@ -440,7 +442,7 @@ def build_figure(cal: dict, lang: str) -> Figure:
     ax.grid(False)
     ax.set_xlim(0.5, 33)
     ax.set_ylim(-0.2, 4.35)
-    lane_y = [3.7, 2.55, 1.4, 0.55]
+    lane_y = [3.78, 2.45, 1.32, 0.52]
     for y, name in zip(lane_y, cal["lanes"]):
         ax.plot([1, 32], [y, y], color=nm.COLORS["edge"], linewidth=1.4, alpha=0.7, zorder=1)
         ax.text(-0.02, y, name, transform=ax.get_yaxis_transform(), ha="right", va="center",

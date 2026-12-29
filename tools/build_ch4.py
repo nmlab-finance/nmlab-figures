@@ -335,7 +335,7 @@ DATA_5 = '''def rate_impacts() -> list[float]:
     """Impact indicatif (ordre de grandeur) d'une hausse de 1 point de taux sur le prix,
     en %, par échéance : obligation 2 ans, 10 ans, 30 ans, action de croissance.
     Valeurs ILLUSTRATIVES, non des données de marché. Indicative, illustrative values."""
-    return [-2.0, -8.0, -25.0, -32.0]
+    return [-2.0, -8.0, -17.0, -24.0]
 
 impacts = rate_impacts()'''
 
@@ -347,7 +347,7 @@ LABELS = {
         title="La gravité des taux",
         sub="Ordre de grandeur : impact d'une hausse de 1 point de taux sur le prix",
         cats=["Obligation\\n2 ans", "Obligation\\n10 ans", "Obligation\\n30 ans", "Action de\\ncroissance"],
-        value_labels=["\\u22122 %", "\\u22128 %", "\\u221220 à \\u221230 %"],
+        value_labels=["\\u22122 %", "\\u22128 %", "\\u221215 à \\u221220 %"],
         growth="forte, non\\nchiffrable",
         note="Plus les revenus promis sont lointains, plus leur valeur d'aujourd'hui plie sous le taux qui les\\n"
              "actualise : c'est la duration, la « prise au vent » face aux taux. Ordres de grandeur."),
@@ -355,7 +355,7 @@ LABELS = {
         title="The gravity of rates",
         sub="Order of magnitude: impact of a 1-point rate rise on price",
         cats=["2-year\\nbond", "10-year\\nbond", "30-year\\nbond", "Growth\\nstock"],
-        value_labels=["\\u22122%", "\\u22128%", "\\u221220 to \\u221230%"],
+        value_labels=["\\u22122%", "\\u22128%", "\\u221215 to \\u221220%"],
         growth="large, not\\nquantifiable",
         note="The further off the promised income, the more its present value bends under the discounting rate:\\n"
              "that is duration, the « exposure to the wind » of rates. Orders of magnitude."),
@@ -375,8 +375,8 @@ def build_figure(impacts: list[float], lang: str) -> Figure:
         else:
             ax.bar(pos, value, width=0.6, color=nm.COLORS["rose"], zorder=3)
     ax.axhline(0, color=nm.COLORS["muted"], linewidth=1.6, alpha=0.9)
-    ax.set_ylim(-42, 3)
-    ax.set_yticks([0, -10, -20, -30, -40])
+    ax.set_ylim(-32, 2.5)
+    ax.set_yticks([0, -10, -20, -30])
     sign = " %" if lang == "fr" else "%"
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}{sign}".replace("-", "\\u2212")))
     ax.set_xlim(-0.6, 3.6)
@@ -405,7 +405,7 @@ def load_data() -> tuple[Series, Series]:
     de la Fed (DFEDTARU), en direct de FRED, depuis 2019.
     U.S. year-on-year inflation (CPI) and the Fed policy-rate upper bound, live from FRED."""
     cpi = nm.load_fred("CPIAUCSL", start="2018")
-    inflation = (cpi.pct_change(12) * 100).loc["2019":]
+    inflation = (cpi.pct_change(12) * 100).loc["2019":"2025"]
     fedrate = nm.load_fred("DFEDTARU", start="2019")
     return inflation, fedrate
 
@@ -426,16 +426,16 @@ LABELS = {
         peak="pic : \\u2248 9 %\\njuin 2022", covid="COVID : taux ramenés\\nprès de 0 %",
         hike="premier relèvement\\nmars 2022", plateau="sommet : 5,25-5,50 %\\njuillet 2023",
         cut="première baisse\\nsept. 2024", target="cible d'inflation : 2 %",
-        note="Source : Bureau of Labor Statistics et Réserve fédérale, via FRED (séries CPIAUCSL et DFEDTARU)."),
+        note="Source : Bureau of Labor Statistics et Réserve fédérale, via FRED\\n(séries CPIAUCSL et DFEDTARU)."),
     "en": dict(
-        title="The running thread 2020-2025: inflation soars, the Fed gives chase",
+        title="The 2020-2025 thread: inflation soars, the Fed gives chase",
         sub="United States, 2019-2025 \\u2014 year-on-year inflation and the policy-rate upper bound",
         infl="U.S. inflation\\n(consumer prices,\\nyear on year)",
         fed="Fed policy\\nrate",
         peak="peak: \\u2248 9%\\nJune 2022", covid="COVID: rates cut\\nto near 0%",
         hike="first hike\\nMarch 2022", plateau="peak: 5.25-5.50%\\nJuly 2023",
         cut="first cut\\nSept. 2024", target="inflation target: 2%",
-        note="Source: Bureau of Labor Statistics and Federal Reserve, via FRED (series CPIAUCSL and DFEDTARU)."),
+        note="Source: Bureau of Labor Statistics and Federal Reserve, via FRED\\n(series CPIAUCSL and DFEDTARU)."),
 }
 
 def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
@@ -446,20 +446,20 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
     ax.axhline(2, color=nm.COLORS["amber"], linestyle=(0, (6, 4)), linewidth=2.2)
     ax.plot(fedrate.index, fedrate, color=nm.COLORS["blue"], linewidth=3.0, drawstyle="steps-post")
     ax.plot(inflation.index, inflation, color=nm.COLORS["rose"], linewidth=3.0)
-    ax.set_ylim(-0.4, 10.8)
+    ax.set_ylim(-1.5, 10.8)
     ax.set_yticks(range(0, 11, 2))
     fmt = " %" if lang == "fr" else "%"
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}{fmt}"))
-    ax.set_xlim(pd.Timestamp("2019-01-01"), pd.Timestamp("2026-06-01"))
+    ax.set_xlim(pd.Timestamp("2019-01-01"), pd.Timestamp("2026-01-01"))
     ax.xaxis.set_major_locator(mdates.YearLocator(1))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
-    ax.text(pd.Timestamp("2021-01-15"), 8.1, text["infl"], fontsize=21.5, fontweight="bold",
+    ax.text(pd.Timestamp("2019-02-01"), 7.6, text["infl"], fontsize=21.5, fontweight="bold",
             color=nm.COLORS["rose"], va="center", linespacing=1.4)
     ax.text(pd.Timestamp("2019-02-01"), 3.15, text["fed"], fontsize=21.5, fontweight="bold",
             color=nm.COLORS["blue"], va="center", linespacing=1.4)
-    ax.text(ax.get_xlim()[1], 2.35, text["target"], fontsize=20, color=nm.COLORS["muted"],
-            ha="right", va="bottom")
+    ax.text(pd.Timestamp("2024-04-01"), 1.8, text["target"], fontsize=20, color=nm.COLORS["muted"],
+            ha="center", va="top")
 
     peak_date = inflation.loc["2022"].idxmax()
     peak_val = float(inflation.loc[peak_date])
@@ -476,16 +476,16 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
     hike_date = pd.Timestamp("2022-03-17")
     ax.scatter([hike_date], [float(fedrate.asof(hike_date))], s=85, color=nm.COLORS["blue"], zorder=5)
     ax.annotate(text["hike"], xy=(hike_date, float(fedrate.asof(hike_date))),
-                xytext=(pd.Timestamp("2021-10-01"), 1.35), ha="center", va="center",
+                xytext=(pd.Timestamp("2021-10-20"), 1.12), ha="center", va="center",
                 fontsize=20, color=nm.COLORS["text"], linespacing=1.4)
 
-    ax.text(pd.Timestamp("2023-08-01"), 6.15, text["plateau"], fontsize=20,
+    ax.text(pd.Timestamp("2023-12-15"), 6.3, text["plateau"], fontsize=20,
             color=nm.COLORS["text"], ha="center", va="center", linespacing=1.4)
 
     cut_date = pd.Timestamp("2024-09-18")
     ax.scatter([cut_date], [float(fedrate.asof(cut_date))], s=85, color=nm.COLORS["blue"], zorder=5)
     ax.annotate(text["cut"], xy=(cut_date, float(fedrate.asof(cut_date))),
-                xytext=(pd.Timestamp("2025-02-01"), 6.4), ha="center", va="center",
+                xytext=(pd.Timestamp("2025-04-01"), 5.6), ha="center", va="center",
                 fontsize=20, color=nm.COLORS["text"], linespacing=1.4)
 
     nm.header(fig, text["title"], text["sub"])
@@ -610,10 +610,10 @@ DATA_8 = '''def outside_cards(lang: str) -> list[tuple[str, str, list[list[str]]
 FIG_8 = '''from matplotlib.figure import Figure
 
 LABELS = {
-    "fr": dict(title="Le monde extérieur : deux cadrans", sub="Aucune économie n'est une île",
+    "fr": dict(title="Le monde extérieur : un cadran, deux aiguilles", sub="Aucune économie n'est une île",
                note="Détenir des actions américaines, c'est empiler deux paris \\u2014 les entreprises et le dollar ;\\n"
                     "et les grands chocs pétroliers cumulent les deux maux, comme en 1973 ou en 2022."),
-    "en": dict(title="The outside world: two dials", sub="No economy is an island",
+    "en": dict(title="The outside world: one dial, two needles", sub="No economy is an island",
                note="Holding U.S. stocks is stacking two bets \\u2014 the companies and the dollar; and the great oil\\n"
                     "shocks combine both evils, as in 1973 or 2022."),
 }
@@ -662,11 +662,11 @@ from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch
 
 LABELS = {
-    "fr": dict(title="Aucun cadran ne se lit seul", sub="La boucle qui relie les six variables",
+    "fr": dict(title="Aucun cadran ne se lit seul", sub="La boucle qui relie les variables intérieures ; le change et le pétrole agissent du dehors",
                center="un seul mécanisme,\\nsix angles de vue",
                note="« La croissance accélère » n'est ni bon ni mauvais en soi : tout dépend de l'inflation, donc de la\\n"
                     "banque centrale. Ce sont les combinaisons qui font le climat \\u2014 Goldilocks ou stagflation."),
-    "en": dict(title="No dial is read alone", sub="The loop that ties the six variables together",
+    "en": dict(title="No dial is read alone", sub="The loop that ties the domestic variables together; exchange rates and oil act from outside",
                center="one mechanism,\\nsix angles of view",
                note="« Growth is accelerating » is neither good nor bad in itself: everything depends on inflation, hence\\n"
                     "on the central bank. It is the combinations that make the climate \\u2014 Goldilocks or stagflation."),
@@ -878,14 +878,14 @@ FIGURES = [
          fig_en="The gravity of rates", live=False, data=DATA_5, fig=FIG_5),
     dict(name="fig06-inflation-taux-fed",
          fig_fr="Le fil rouge 2020-2025 : l'inflation s'envole, la Fed la poursuit",
-         fig_en="The running thread 2020-2025: inflation soars, the Fed gives chase",
+         fig_en="The 2020-2025 thread: inflation soars, the Fed gives chase",
          live=True, data=DATA_6, fig=FIG_6),
     dict(name="fig07-nouvelle-deux-canaux",
          fig_fr="Une même nouvelle, deux canaux opposés",
          fig_en="One news, two opposite channels", live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-change-petrole",
-         fig_fr="Le monde extérieur : deux cadrans",
-         fig_en="The outside world: two dials", live=False, data=DATA_8, fig=FIG_8),
+         fig_fr="Le monde extérieur : un cadran, deux aiguilles",
+         fig_en="The outside world: one dial, two needles", live=False, data=DATA_8, fig=FIG_8),
     dict(name="fig09-boucle-cadrans",
          fig_fr="Aucun cadran ne se lit seul",
          fig_en="No dial is read alone", live=False, data=DATA_9, fig=FIG_9),

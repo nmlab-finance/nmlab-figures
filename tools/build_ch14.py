@@ -155,7 +155,7 @@ LABELS = {
         note="Le Japon a mis 24 ans à faire ce que la France a mis 115 ans à faire. Mais son record est déjà battu :\\n"
              "la Corée du Sud l'a fait en 18 ans. Sources : Cabinet Office japonais ; calcul sur données Banque mondiale."),
     "en": dict(
-        title="Ageing is not a level, it is a speed",
+        title="Aging is not a level, it is a speed",
         sub="Time taken to go from 7% to 14% of elderly people",
         xlab="years to go from 7% to 14% of people aged 65 and over",
         unit="yrs",
@@ -168,7 +168,7 @@ def build_figure(countries: list[str], years: list[int], lang: str) -> Figure:
     text = LABELS[lang]
     colors = [GREY_BLUE] * 4 + [nm.COLORS["rose"], nm.COLORS["amber"]]
     fig = nm.figure(height_px=1045)
-    ax = nm.axes(fig, left=0.15, bottom=0.22)
+    ax = nm.axes(fig, left=0.175, bottom=0.22)
     ax.grid(axis="y", visible=False)
     positions = list(range(len(countries)))
     ax.barh(positions, years, height=0.6, color=colors, zorder=3)
@@ -412,10 +412,10 @@ def build_figure(y2024: list[float], y2100: list[float], lang: str) -> Figure:
         ax.annotate(fmt(value, text["unit"], lang), (xi + width / 2, value), xytext=(0, 10),
                     textcoords="offset points", ha="center", va="bottom",
                     fontsize=26, fontweight="bold", color=nm.COLORS["blue2"])
-    ax.text(0.5, 0.64, text["annot"][0], transform=ax.transAxes, ha="center", va="center",
-            fontsize=24, fontweight="bold", color=nm.COLORS["amber"])
-    ax.text(0.5, 0.565, text["annot"][1], transform=ax.transAxes, ha="center", va="center",
-            fontsize=24, fontweight="bold", color=nm.COLORS["amber"])
+    ax.text(0.27, 0.62, text["annot"][0], transform=ax.transAxes, ha="center", va="center",
+            fontsize=22, fontweight="bold", color=nm.COLORS["amber"])
+    ax.text(0.27, 0.545, text["annot"][1], transform=ax.transAxes, ha="center", va="center",
+            fontsize=22, fontweight="bold", color=nm.COLORS["amber"])
     ax.legend(loc="upper left", fontsize=21, frameon=False, labelcolor=nm.COLORS["text"], handlelength=1.3)
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])

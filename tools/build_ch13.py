@@ -188,9 +188,9 @@ build_figure(positions, values, LANG)'''
 
 DATA_03 = f'''def it_share() -> list[float]:
     """Part de la croissance du PIB américain due à l'investissement en informatique
-    et logiciels : 28 % en 2000 (bulle internet) contre 39 % en 2025 (IA). Même méthode,
-    deux époques. Valeurs embarquées. Source : Federal Reserve Bank of St. Louis (2026)."""
-    return [28, 39]
+    et logiciels : 28 % en 2000 (bulle internet) contre 36 % en 2025, à périmètre égal (39 % avec
+    les data centers, non mesurés en 2000). Valeurs embarquées. Source : Federal Reserve Bank of St. Louis (2026)."""
+    return [28, 36]
 
 shares = it_share()'''
 
@@ -200,20 +200,22 @@ PALE = "{PALE}"
 
 LABELS = {{
     "fr": dict(
-        title="L'IA pèse déjà plus lourd que la bulle internet",
-        sub="Part de la croissance du PIB américain due à l'investissement en informatique et logiciels",
+        title="L'informatique pèse plus que pendant la bulle internet",
+        sub="Part de la croissance du PIB américain due au matériel informatique, aux logiciels et à la R&D",
         ylab="part de la croissance du PIB, %",
-        cats=["2000\\n(bulle internet)", "2025\\n(IA)"],
-        value_labels=["28 %", "39 %"],
-        note="Même méthode, mêmes catégories, deux époques : la seule comparaison du dossier qui soit vraiment terme à\\n"
-             "terme. Source : Federal Reserve Bank of St. Louis (12 janvier 2026)."),
+        cats=["2000\\n(bulle internet)", "2025, neuf mois\\n(IA)"],
+        value_labels=["28 %", "36 %"],
+        centers="39 % avec les data centers",
+        note="Barres pleines : mêmes catégories aux deux époques. Les data centers (hachures) n'étaient pas mesurés\\n"
+             "en 2000. Source : Federal Reserve Bank of St. Louis (12 janvier 2026)."),
     "en": dict(
-        title="AI already weighs more than the dot-com bubble",
-        sub="Share of U.S. GDP growth from investment in computers and software",
+        title="Computing weighs more than in the dot-com bubble",
+        sub="Share of U.S. GDP growth from investment in IT equipment, software and R&D",
         ylab="share of GDP growth, %",
-        cats=["2000\\n(dot-com bubble)", "2025\\n(AI)"],
-        value_labels=["28%", "39%"],
-        note="Same method, same categories, two eras: the only truly term-for-term comparison in the file.\\n"
+        cats=["2000\\n(dot-com bubble)", "2025, nine months\\n(AI)"],
+        value_labels=["28%", "36%"],
+        centers="39% with data centers",
+        note="Solid bars: same categories in both eras. Data centers (hatched) were not measured in 2000.\\n"
              "Source: Federal Reserve Bank of St. Louis (January 12, 2026)."),
 }}
 
@@ -225,6 +227,9 @@ def build_figure(shares: list[float], lang: str) -> Figure:
     ax.grid(axis="x", visible=False)
     positions = range(len(shares))
     ax.bar(positions, shares, width=0.60, color=[PALE, nm.COLORS["blue"]], zorder=3)
+    ax.bar(1, 3, bottom=shares[1], width=0.60, color=nm.COLORS["bg"], edgecolor=nm.COLORS["blue"],
+           hatch="///", linewidth=2.0, zorder=3)
+    ax.text(1, 40.2, text["centers"], ha="center", va="bottom", fontsize=24, color=nm.COLORS["muted"])
     ax.set_ylim(0, 44)
     ax.set_yticks(range(0, 41, 10))
     ax.yaxis.set_major_formatter(nm.thousands(lang))
@@ -234,8 +239,8 @@ def build_figure(shares: list[float], lang: str) -> Figure:
     ax.set_xticklabels(text["cats"], fontsize=21.5, color=nm.COLORS["muted"], linespacing=1.5)
     ax.tick_params(axis="x", length=0)
     for pos, share, label in zip(positions, shares, text["value_labels"]):
-        ax.annotate(label, (pos, share), xytext=(0, 15), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=36, fontweight="bold", color=nm.COLORS["text"])
+        ax.annotate(label, (pos, share), xytext=(0, -18), textcoords="offset points",
+                    ha="center", va="top", fontsize=36, fontweight="bold", color=nm.COLORS["bg"], zorder=5)
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
     return fig
@@ -246,8 +251,8 @@ build_figure(shares, LANG)'''
 # ── Figure 04 — le taux censé avoir doublé le rythme de la productivité (embarqué) ─────────
 
 DATA_04 = '''def adoption() -> list[float]:
-    """Part des grandes entreprises américaines déclarant utiliser l'IA : moins de 10 %
-    au 4e trimestre 2023, 12 % au 3e trimestre 2025 (U.S. Census Bureau, BTOS).
+    """Grandes entreprises américaines : moins de 10 % prévoient d'utiliser l'IA au
+    4e trimestre 2023, 12 % l'utilisent au 3e trimestre 2025 (U.S. Census Bureau, BTOS).
     Valeurs embarquées ; la 1re barre vaut 9 (« moins de 10 % »). Embedded values."""
     return [9, 12]
 
@@ -260,18 +265,18 @@ PALE = "{PALE}"
 LABELS = {{
     "fr": dict(
         title="Le taux censé avoir doublé le rythme de la productivité",
-        sub="Part des grandes entreprises américaines déclarant utiliser l'IA",
-        ylab="part des grandes entreprises utilisant l'IA, %",
-        cats=["4ᵉ trim. 2023", "3ᵉ trim. 2025"],
+        sub="Grandes entreprises américaines : intention d'utiliser l'IA fin 2023, usage déclaré en 2025",
+        ylab="part des grandes entreprises, %",
+        cats=["4ᵉ trim. 2023\\nprévoient de l'utiliser", "3ᵉ trim. 2025\\nl'utilisent"],
         value_labels=["< 10 %", "12 %"],
         scale="100 % = toutes les grandes entreprises",
         note="Quand la productivité accélère, en 2023, moins d'une grande entreprise sur dix envisage même d'utiliser\\n"
              "l'IA ; deux ans plus tard, 12 %. Dater n'est pas attribuer. Source : U.S. Census Bureau (BTOS)."),
     "en": dict(
         title="The rate supposed to have doubled productivity growth",
-        sub="Share of large U.S. firms reporting they use AI",
-        ylab="share of large firms using AI, %",
-        cats=["Q4 2023", "Q3 2025"],
+        sub="Large U.S. firms: plans to use AI in late 2023, reported use in 2025",
+        ylab="share of large firms, %",
+        cats=["Q4 2023\\nplan to use it", "Q3 2025\\nuse it"],
         value_labels=["< 10%", "12%"],
         scale="100% = every large firm",
         note="When productivity accelerates, in 2023, fewer than one large firm in ten even plans to use AI;\\n"
@@ -282,7 +287,7 @@ def build_figure(adoption_rates: list[float], lang: str) -> Figure:
     """Deux petites barres, sous une ligne pointillée « 100 % = toutes les entreprises »."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1064)
-    ax = nm.axes(fig, left=0.11, bottom=0.17)
+    ax = nm.axes(fig, left=0.11, bottom=0.20)
     ax.grid(axis="x", visible=False)
     positions = range(len(adoption_rates))
     ax.bar(positions, adoption_rates, width=0.42, color=[PALE, nm.COLORS["blue"]], zorder=3)
@@ -293,7 +298,7 @@ def build_figure(adoption_rates: list[float], lang: str) -> Figure:
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(-0.6, 1.6)
     ax.set_xticks(list(positions))
-    ax.set_xticklabels(text["cats"], fontsize=22, color=nm.COLORS["muted"])
+    ax.set_xticklabels(text["cats"], fontsize=22, color=nm.COLORS["muted"], linespacing=1.4)
     ax.tick_params(axis="x", length=0)
     for pos, rate, label in zip(positions, adoption_rates, text["value_labels"]):
         ax.annotate(label, (pos, rate), xytext=(0, 14), textcoords="offset points",
@@ -380,9 +385,9 @@ build_figure(studies(LANG), LANG)'''
 
 DATA_06 = '''def credit() -> tuple[list[float], list[float]]:
     """Deux mesures du crédit privé à l'IA (BRI, janv. 2026), embarquées :
-    encours des prêts (≈ 0 en 2023, > 200 Md$ en 2026) et marge de risque exigée
+    encours des prêts (≈ 2 Md$ en 2014, > 200 Md$ en 2025) et marge de risque exigée
     (6,2 points pour les prêts IA, 6,1 pour les autres). Embedded values."""
-    outstanding = [3, 205]            # 2023 ≈ 0, 2026 > 200 Md$
+    outstanding = [3, 205]            # 2014 ≈ 0, 2025 > 200 Md$
     spreads = [6.2, 6.1]              # prêts IA, autres — quasi identiques
     return outstanding, spreads
 
@@ -398,27 +403,27 @@ LABELS = {{
         sub="Encours des prêts privés aux entreprises de l'IA, et marge de risque exigée",
         ylab_left="prêts privés aux entreprises de l'IA",
         ylab_right="marge exigée, points",
-        cats_left=["2023", "2026"],
+        cats_left=["2014", "2025"],
         cats_right=["prêts IA", "autres"],
         labels_left=["≈ 0", "> 200 Md$"],
         labels_right=["6,2", "6,1"],
         share="part du crédit privé : < 1 %  →  ~8 %",
         same="quasi identiques",
-        note="De presque rien à plus de 200 milliards, à des marges quasi identiques au reste : « soit les prêteurs\\n"
-             "sous-estiment le risque, soit les marchés surestiment les flux futurs » (BRI). Source : BRI (janv. 2026)."),
+        note="De presque rien à plus de 200 milliards en onze ans, à des marges quasi identiques au reste : pour la BRI,\\n"
+             "les prêteurs sous-estiment peut-être le risque, ou les Bourses les profits à venir. Source : BRI (janv. 2026)."),
     "en": dict(
         title="Private credit rushes into AI — at the same price as everything else",
         sub="Outstanding private loans to AI firms, and the risk spread demanded",
         ylab_left="private loans to AI firms",
         ylab_right="spread demanded, points",
-        cats_left=["2023", "2026"],
+        cats_left=["2014", "2025"],
         cats_right=["AI loans", "others"],
         labels_left=["≈ 0", "> $200 bn"],
         labels_right=["6.2", "6.1"],
         share="share of private credit: < 1%  →  ~8%",
         same="nearly identical",
-        note="From almost nothing to more than 200 billion, at spreads nearly identical to the rest: « either lenders\\n"
-             "underestimate the risk, or markets overestimate future flows » (BIS). Source: BIS (Jan. 2026)."),
+        note="From almost nothing to more than 200 billion in eleven years, at spreads nearly identical to the rest: for the BIS,\\n"
+             "lenders may be underestimating the risk, or equity markets overestimating future profits. Source: BIS (Jan. 2026)."),
 }}
 
 def build_figure(outstanding: list[float], spreads: list[float], lang: str) -> Figure:
@@ -476,8 +481,8 @@ FIGURES = [
          fig_fr="Le chiffre qui affole, remis à l'échelle", fig_en="The alarming figure, put back to scale",
          live=False, data=DATA_02, fig=FIG_02),
     dict(name="fig03-ia-vs-dotcom",
-         fig_fr="L'IA pèse déjà plus lourd que la bulle internet",
-         fig_en="AI already weighs more than the dot-com bubble",
+         fig_fr="L'informatique pèse plus que pendant la bulle internet",
+         fig_en="Computing weighs more than in the dot-com bubble",
          live=False, data=DATA_03, fig=FIG_03),
     dict(name="fig04-adoption-ia",
          fig_fr="Le taux censé avoir doublé le rythme de la productivité",

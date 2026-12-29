@@ -221,7 +221,7 @@ def build_figure(okun: "DataFrame", lang: str) -> Figure:
     text = LABELS[lang]
     x, y = okun["du"].to_numpy(), okun["growth"].to_numpy()
     fig = nm.figure(height_px=1045)
-    ax = nm.axes(fig, left=0.072, bottom=0.185)
+    ax = nm.axes(fig, left=0.072, bottom=0.215)
     ax.axhline(0, color=nm.COLORS["muted"], linewidth=1.6, alpha=0.78)
     ax.axvline(0, color=nm.COLORS["muted"], linewidth=1.6, alpha=0.78)
     ax.scatter(x, y, s=70, color=nm.COLORS["blue"], alpha=0.8, linewidths=0, zorder=3)

@@ -40,7 +40,7 @@ LABELS = {
         title="Le grand enrichissement, heure par heure",
         sub="Production par heure, secteur privé non agricole, États-Unis",
         ylab="production par heure travaillée (indice 2017 = 100)",
-        multiple="× 5,2 en une vie de travail",
+        multiple="× 5,2 en une vie",
         detail="ce qui prenait 1 heure en 1947\\ndemande 11 min 30 aujourd'hui",
         start="indice 22,5\\n(1947)",
         end="indice 118\\n(2025)",
@@ -50,7 +50,7 @@ LABELS = {
         title="The great enrichment, hour by hour",
         sub="Output per hour, nonfarm business sector, United States",
         ylab="output per hour worked (index 2017 = 100)",
-        multiple="× 5.2 in one working life",
+        multiple="× 5.2 in one lifetime",
         detail="what took 1 hour in 1947\\ntakes 11 min 30 today",
         start="index 22.5\\n(1947)",
         end="index 118\\n(2025)",
@@ -267,8 +267,8 @@ LABELS = {
         cats=["1899", "années 1920"],
         value_labels=["< 5 %", "53 %"],
         span="≈ 40 ans après Edison (1882)",
-        note="La première centrale d'Edison ouvre en 1882 ; il faut attendre les années 1920 pour que la moitié des usines\\n"
-             "soit électrifiée — et que la productivité décolle. Toute technologie générale met une génération. Source : Paul David (1990)."),
+        note="La première centrale d'Edison ouvre en 1882 ; il faut attendre les années 1920 pour que la moitié de la force\\n"
+             "motrice des usines soit électrique — et que la productivité décolle. Source : Paul David (1990)."),
     "en": dict(
         title="The lesson of the dynamo",
         sub="It took forty years for electricity to pay off",
@@ -276,8 +276,8 @@ LABELS = {
         cats=["1899", "1920s"],
         value_labels=["< 5%", "53%"],
         span="≈ 40 years after Edison (1882)",
-        note="Edison's first power station opens in 1882; it takes until the 1920s for half of factories to be\\n"
-             "electrified — and for productivity to take off. Every general technology takes a generation. Source: Paul David (1990)."),
+        note="Edison's first power station opens in 1882; it takes until the 1920s for half of factory power to be\\n"
+             "electric — and for productivity to take off. Source: Paul David (1990)."),
 }
 
 def build_figure(values: list[float], lang: str) -> Figure:
@@ -298,9 +298,7 @@ def build_figure(values: list[float], lang: str) -> Figure:
     for pos, value, label in zip(positions, values, text["value_labels"]):
         ax.annotate(label, (pos, value), xytext=(0, 14), textcoords="offset points",
                     ha="center", va="bottom", fontsize=32, fontweight="bold", color=nm.COLORS["text"])
-    ax.annotate("", xy=(1, 60), xytext=(0, 60),
-                arrowprops=dict(arrowstyle="<->", color=nm.COLORS["amber"], lw=3.0))
-    ax.text(0.5, 62.5, text["span"], ha="center", va="bottom", fontsize=30,
+    ax.text(1, 62, text["span"], ha="center", va="bottom", fontsize=30,
             fontweight="bold", color=nm.COLORS["amber"])
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
