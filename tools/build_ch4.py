@@ -405,7 +405,7 @@ def load_data() -> tuple[Series, Series]:
     de la Fed (DFEDTARU), en direct de FRED, depuis 2019.
     U.S. year-on-year inflation (CPI) and the Fed policy-rate upper bound, live from FRED."""
     cpi = nm.load_fred("CPIAUCSL", start="2018")
-    inflation = (cpi.pct_change(12) * 100).loc["2019":"2025"]
+    inflation = (cpi.pct_change(12, fill_method=None) * 100).loc["2019":"2025"]
     fedrate = nm.load_fred("DFEDTARU", start="2019")
     return inflation, fedrate
 
