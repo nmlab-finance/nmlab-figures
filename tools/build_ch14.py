@@ -365,7 +365,7 @@ GREY_BLUE = "#96a5c3"
 
 LABELS = {
     "fr": dict(
-        title="Le seul moteur démographique qui reste",
+        title="Le principal moteur démographique du siècle",
         sub="Population de l'Afrique subsaharienne et du monde, 2024 et 2100",
         ylab="population, milliards",
         cats=["Afrique\\nsubsaharienne", "Monde\\n(total)"],
@@ -374,7 +374,7 @@ LABELS = {
         note="L'Afrique subsaharienne apporte PLUS DE 100 % de la croissance nette de la population mondiale d'ici\\n"
              "2100 : elle croît davantage que le monde entier, parce que le reste se contracte. Source : ONU, WPP 2024."),
     "en": dict(
-        title="The only demographic engine left",
+        title="The century's main demographic engine",
         sub="Population of sub-Saharan Africa and of the world, 2024 and 2100",
         ylab="population, billions",
         cats=["Sub-Saharan\\nAfrica", "World\\n(total)"],
@@ -446,8 +446,8 @@ FIGURES = [
          fig_en="The same gift, two destinies",
          live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-ou-souffle-le-vent",
-         fig_fr="Le seul moteur démographique qui reste",
-         fig_en="The only demographic engine left",
+         fig_fr="Le principal moteur démographique du siècle",
+         fig_en="The century's main demographic engine",
          live=False, data=DATA_5, fig=FIG_5),
 ]
 
