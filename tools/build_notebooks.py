@@ -568,61 +568,6 @@ def build_figure(gdp: Series, recessions: Series, lang: str) -> Figure:
 build_figure(gdp, recessions, LANG)'''
 
 
-# ── Figure 19.04 — l'erreur Reinhart-Rogoff (données embarquées) ──────────────
-
-DATA_19_04 = '''def reinhart_rogoff() -> list[float]:
-    """Croissance moyenne au-delà de 90 % de dette : résultat publié vs corrigé (%).
-    Average growth above 90% debt: published vs corrected (Herndon, Ash & Pollin, 2013)."""
-    return [-0.1, 2.2]'''
-
-FIG_19_04 = '''from matplotlib.figure import Figure
-
-LABELS = {
-    "fr": dict(
-        title="Cinq pays oubliés, une conclusion inversée",
-        sub="Croissance moyenne des pays très endettés, avant et après correction",
-        ylab="croissance moyenne au-delà de 90 % de dette, %",
-        cats=["résultat publié\\n(erreur Excel)", "résultat corrigé\\n(Herndon, 2013)"],
-        value_labels=["−0,1 %", "+2,2 %"],
-        note="Une formule Excel portant sur les lignes 30-44 au lieu de 30-49 excluait cinq pays. Corrigée, la\\n"
-             "« contraction » de −0,1 % devient une croissance de +2,2 %. Source : Herndon, Ash & Pollin (2013)."),
-    "en": dict(
-        title="Five countries forgotten, a conclusion reversed",
-        sub="Average growth of highly indebted countries, before and after correction",
-        ylab="average growth above 90% debt, %",
-        cats=["published result\\n(Excel error)", "corrected result\\n(Herndon, 2013)"],
-        value_labels=["−0.1%", "+2.2%"],
-        note="An Excel formula spanning rows 30-44 instead of 30-49 excluded five countries. Corrected, the\\n"
-             "« contraction » of −0.1% becomes growth of +2.2%. Source: Herndon, Ash & Pollin (2013)."),
-}
-
-def build_figure(values: list[float], lang: str) -> Figure:
-    """Deux barres : le résultat publié (erroné) contre le résultat corrigé."""
-    text = LABELS[lang]
-    fig = nm.figure(height_px=1102)
-    ax = nm.axes(fig, bottom=0.24)
-    ax.grid(axis="x", visible=False)
-    positions = range(len(values))
-    ax.bar(positions, values, width=0.55, color=[nm.COLORS["rose"], nm.COLORS["blue"]], zorder=3)
-    ax.axhline(0, color=nm.COLORS["text"], linewidth=1.6, alpha=0.85)
-    ax.set_ylim(-1.3, 3.2)
-    ax.set_yticks(range(-1, 4))
-    ax.set_ylabel(text["ylab"])
-    ax.set_xlim(-0.6, 1.6)
-    ax.set_xticks(list(positions))
-    ax.set_xticklabels(text["cats"], fontsize=21.5, color=nm.COLORS["muted"], linespacing=1.5)
-    for pos, value, label in zip(positions, values, text["value_labels"]):
-        above = value >= 0
-        ax.annotate(label, (pos, value), xytext=(0, 14 if above else -14),
-                    textcoords="offset points", ha="center", va="bottom" if above else "top",
-                    fontsize=34, fontweight="bold", color=nm.COLORS["text"])
-    nm.header(fig, text["title"], text["sub"])
-    nm.footer(fig, text["note"])
-    return fig
-
-build_figure(reinhart_rogoff(), LANG)'''
-
-
 # ── Figure 19.05 — pourquoi coder : trois pouvoirs (schéma) ───────────────────
 
 DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
@@ -712,78 +657,6 @@ def load_shiller() -> DataFrame:
     return df.dropna(subset=["year"])
 
 shiller = load_shiller()'''
-
-
-# ── Figure 20.01 — le paradoxe BRIC (schéma à deux cartes) ────────────────────
-
-DATA_20_01 = '''def bric_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
-    """Les deux volets du paradoxe BRIC : (titre, couleur, paragraphes), localisés.
-    The two sides of the BRIC paradox: (title, color, paragraphs), localized."""
-    if lang == "fr":
-        return [
-            ("La croissance promise", nm.COLORS["blue"],
-             [["Brésil, Russie,", "Inde, Chine"],
-              ["une décennie de", "croissance record"],
-              ["la promesse tenue"]]),
-            ("Le fonds BRIC", nm.COLORS["rose"],
-             [["depuis 2010"],
-              ["− 88 %", "de valeur"],
-              ["fermé en octobre 2015"]]),
-        ]
-    return [
-        ("The promised growth", nm.COLORS["blue"],
-         [["Brazil, Russia,", "India, China"],
-          ["a decade of", "record growth"],
-          ["the promise kept"]]),
-        ("The BRIC fund", nm.COLORS["rose"],
-         [["since 2010"],
-          ["− 88%", "in value"],
-          ["closed in October 2015"]]),
-    ]'''
-
-FIG_20_01 = '''from matplotlib.figure import Figure
-
-LABELS = {
-    "fr": dict(
-        title="La croissance était réelle. L'investissement, un désastre.",
-        sub="Le paradoxe BRIC : tenir sa promesse de croissance ne fait pas gagner d'argent",
-        note="Les BRIC ont tenu leur promesse de croissance — et le fonds censé en profiter a perdu près de 88 % avant\\n"
-             "de fermer. La croissance connue était déjà dans les prix. Sources : Goldman Sachs ; Bloomberg (2015)."),
-    "en": dict(
-        title="The growth was real. The investment, a disaster.",
-        sub="The BRIC paradox: keeping your growth promise does not make you money",
-        note="The BRICs kept their growth promise — and the fund meant to profit lost nearly 88% before\\n"
-             "closing. The known growth was already in the price. Sources: Goldman Sachs; Bloomberg (2015)."),
-}
-
-def draw_cards(ax, cards, top, bottom):
-    """Deux cartes en regard : titre coloré puis paragraphes centrés."""
-    card_w, gap, x0 = 720, 88, 108
-    for i, (name, color, paras) in enumerate(cards):
-        x = x0 + i * (card_w + gap)
-        cx = x + card_w / 2
-        nm.card(ax, x, bottom, card_w, top - bottom, edge=color, lw=2.6, radius=26)
-        ax.text(cx, top - 62, name, ha="center", va="center",
-                fontsize=31, fontweight="bold", color=color)
-        y = top - 158
-        for para in paras:
-            for line in para:
-                ax.text(cx, y, line, ha="center", va="center",
-                        fontsize=27, color=nm.COLORS["text"])
-                y -= 42
-            y -= 40
-
-def build_figure(cards: list, lang: str) -> Figure:
-    """Schéma : la croissance promise (bleu) face au fonds BRIC (rose)."""
-    text = LABELS[lang]
-    fig = nm.figure(height_px=1026)
-    ax = nm.blank_axes(fig)
-    draw_cards(ax, cards, top=742, bottom=298)
-    nm.header(fig, text["title"], text["sub"])
-    nm.footer(fig, text["note"])
-    return fig
-
-build_figure(bric_cards(LANG), LANG)'''
 
 
 # ── Figure 20.02 — la croissance facturée d'avance (modèle de Gordon) ─────────
@@ -1131,22 +1004,12 @@ NOTEBOOKS = {
                  "One more loop, and the cycle appears"),
         [SETUP, DATA_19_03, FIG_19_03],
     ),
-    f"{DIR_19}/fig04-reinhart-rogoff.ipynb": (
-        intro_md("19", "Cinq pays oubliés, une conclusion inversée",
-                 "Five countries forgotten, a conclusion reversed", live=False),
-        [SETUP, DATA_19_04, FIG_19_04],
-    ),
     f"{DIR_19}/fig05-pourquoi-coder.ipynb": (
         intro_md("19", "Pourquoi coder, après la souris", "Why code, after the mouse",
                  live=False),
         [SETUP, DATA_19_05, FIG_19_05],
     ),
     # ── Chapitre 20 — La croissance déjà anticipée ───────────────────────────
-    f"{DIR_20}/fig01-paradoxe-bric.ipynb": (
-        intro_md("20", "La croissance était réelle. L'investissement, un désastre.",
-                 "The growth was real. The investment, a disaster.", live=False),
-        [SETUP, DATA_20_01, FIG_20_01],
-    ),
     f"{DIR_20}/fig02-croissance-facturee.ipynb": (
         intro_md("20", "La croissance espérée est facturée d'avance",
                  "Expected growth is billed upfront", live=False),
