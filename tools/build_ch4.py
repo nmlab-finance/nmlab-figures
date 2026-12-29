@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère les notebooks du chapitre 4 — Les grandes variables macro (panorama).
 
-Deux figures de données FRED en direct (fig03 croissance/bénéfices, fig06 fil rouge
+Deux figures de données FRED en direct (fig03 croissance/bénéfices, fig06 exemple réel
 inflation/Fed → live=True) ; les neuf autres sont des schémas ou un diagramme
 illustratif à valeurs EMBARQUÉES (live=False). Convention « strict » : une seule
 cellule code, fonctions typées + docstrings — load_*() puis build_figure(...) -> Figure ;
@@ -396,7 +396,7 @@ def build_figure(impacts: list[float], lang: str) -> Figure:
 build_figure(impacts, LANG)'''
 
 
-# ── Figure 06 — le fil rouge 2020-2025 (FRED en direct) ───────────────────────
+# ── Figure 06 — l'exemple réel 2020-2026 (FRED en direct) ───────────────────────
 
 DATA_6 = '''from pandas import Series
 
@@ -405,8 +405,8 @@ def load_data() -> tuple[Series, Series]:
     de la Fed (DFEDTARU), en direct de FRED, depuis 2019.
     U.S. year-on-year inflation (CPI) and the Fed policy-rate upper bound, live from FRED."""
     cpi = nm.load_fred("CPIAUCSL", start="2018")
-    inflation = (cpi.pct_change(12, fill_method=None) * 100).loc["2019":"2025"]
-    fedrate = nm.load_fred("DFEDTARU", start="2019")
+    inflation = (cpi.pct_change(12, fill_method=None) * 100).loc["2019":"2026-11"]
+    fedrate = nm.load_fred("DFEDTARU", start="2019").loc[:"2026"]
     return inflation, fedrate
 
 inflation, fedrate = load_data()'''
@@ -419,27 +419,27 @@ from matplotlib.ticker import FuncFormatter
 
 LABELS = {
     "fr": dict(
-        title="Le fil rouge 2020-2025 : l'inflation s'envole, la Fed la poursuit",
-        sub="États-Unis, 2019-2025 \\u2014 inflation sur un an et borne haute du taux directeur",
+        title="Un exemple réel : l'inflation s'envole, la Fed la poursuit",
+        sub="États-Unis, 2019-2026 \\u2014 inflation sur un an et borne haute du taux directeur",
         infl="inflation américaine\\n(prix à la consommation,\\nsur un an)",
         fed="taux directeur\\nde la Fed",
         peak="pic : \\u2248 9 %\\njuin 2022", covid="COVID : taux ramenés\\nprès de 0 %",
         hike="premier relèvement\\nmars 2022", plateau="sommet : 5,25-5,50 %\\njuillet 2023",
-        cut="première baisse\\nsept. 2024", target="cible d'inflation : 2 %",
-        note="Source : Bureau of Labor Statistics et Réserve fédérale, via FRED\\n(séries CPIAUCSL et DFEDTARU)."),
+        cut="première baisse\\nsept. 2024", again="nouvelles hausses\\nsept. et déc. 2026", target="cible d'inflation : 2 %",
+        note="Source : Bureau of Labor Statistics et Réserve fédérale, via FRED (CPIAUCSL et DFEDTARU).\\nPas d'IPC en octobre 2025 : d'où deux trous, en octobre 2025 et 2026."),
     "en": dict(
-        title="The 2020-2025 thread: inflation soars, the Fed gives chase",
-        sub="United States, 2019-2025 \\u2014 year-on-year inflation and the policy-rate upper bound",
+        title="A real example: inflation soars, the Fed gives chase",
+        sub="United States, 2019-2026 \\u2014 year-on-year inflation and the policy-rate upper bound",
         infl="U.S. inflation\\n(consumer prices,\\nyear on year)",
         fed="Fed policy\\nrate",
         peak="peak: \\u2248 9%\\nJune 2022", covid="COVID: rates cut\\nto near 0%",
         hike="first hike\\nMarch 2022", plateau="peak: 5.25-5.50%\\nJuly 2023",
-        cut="first cut\\nSept. 2024", target="inflation target: 2%",
-        note="Source: Bureau of Labor Statistics and Federal Reserve, via FRED\\n(series CPIAUCSL and DFEDTARU)."),
+        cut="first cut\\nSept. 2024", again="new hikes\\nSept. and Dec. 2026", target="inflation target: 2%",
+        note="Source: Bureau of Labor Statistics and Federal Reserve, via FRED (CPIAUCSL and DFEDTARU).\\nNo CPI for October 2025: hence two gaps, in October 2025 and 2026."),
 }
 
 def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
-    """Inflation (rose) et taux directeur en escalier (bleu), avec les jalons du cycle 2020-2025."""
+    """Inflation (rose) et taux directeur en escalier (bleu), avec les jalons de 2020 à 2026."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1225)
     ax = nm.axes(fig)
@@ -450,8 +450,8 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
     ax.set_yticks(range(0, 11, 2))
     fmt = " %" if lang == "fr" else "%"
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}{fmt}"))
-    ax.set_xlim(pd.Timestamp("2019-01-01"), pd.Timestamp("2026-01-01"))
-    ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in range(2019, 2026)])
+    ax.set_xlim(pd.Timestamp("2019-01-01"), pd.Timestamp("2027-02-01"))
+    ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in range(2019, 2028)])
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
     ax.text(pd.Timestamp("2019-02-01"), 7.6, text["infl"], fontsize=21.5, fontweight="bold",
@@ -487,6 +487,14 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
     ax.annotate(text["cut"], xy=(cut_date, float(fedrate.asof(cut_date))),
                 xytext=(pd.Timestamp("2025-04-01"), 5.6), ha="center", va="center",
                 fontsize=20, color=nm.COLORS["text"], linespacing=1.4)
+
+    ax.scatter([inflation.index[-1]], [inflation.iloc[-1]], s=60, color=nm.COLORS["rose"], zorder=6)   # nov. 2026, isolé
+    up_date = pd.Timestamp("2026-09-17")
+    ax.scatter([up_date], [float(fedrate.asof(up_date))], s=85, color=nm.COLORS["blue"], zorder=5)
+    ax.annotate(text["again"], xy=(up_date, float(fedrate.asof(up_date))),
+                xytext=(pd.Timestamp("2026-05-01"), 7.0), ha="center", va="center",
+                fontsize=20, color=nm.COLORS["text"], linespacing=1.4,
+                arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.4))
 
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
@@ -877,8 +885,8 @@ FIGURES = [
          fig_fr="La gravité des taux",
          fig_en="The gravity of rates", live=False, data=DATA_5, fig=FIG_5),
     dict(name="fig06-inflation-taux-fed",
-         fig_fr="Le fil rouge 2020-2025 : l'inflation s'envole, la Fed la poursuit",
-         fig_en="The 2020-2025 thread: inflation soars, the Fed gives chase",
+         fig_fr="Un exemple réel : l'inflation s'envole, la Fed la poursuit",
+         fig_en="A real example: inflation soars, the Fed gives chase",
          live=True, data=DATA_6, fig=FIG_6),
     dict(name="fig07-nouvelle-deux-canaux",
          fig_fr="Une même nouvelle, deux canaux opposés",

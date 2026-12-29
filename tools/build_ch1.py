@@ -746,26 +746,26 @@ build_figure(compass(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 10 — la carte du parcours (quatre étapes + bandeau fil rouge)
+# Figure 10 — la carte du parcours (trois étapes, sous le bandeau de la mise en route)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_10 = '''def roadmap(lang: str) -> tuple[list[tuple[str, str, list[str]]], str]:
-    """Les étapes (numéro, titre, puces) et le bandeau fil rouge, localisés.
-    The stages (number, title, bullets) and the common-thread banner, localized."""
+    """Les étapes (numéro, titre, puces) et le bandeau de l'exemple, localisés.
+    The stages (number, title, bullets) and the example banner, localized."""
     if lang == "fr":
         stages = [
             ("1", "Les bases", ["PIB & croissance", "monnaie", "inflation", "taux d'intérêt"]),
             ("2", "La dynamique", ["cycle économique", "marché du travail", "indicateurs", "banques centrales"]),
             ("3", "Politiques & marchés", ["politique monétaire", "budget & dette", "liquidité & crédit", "crises & régimes"]),
         ]
-        banner = "Fil rouge : 2020 → 2025, du choc COVID à l'atterrissage en douceur"
+        banner = "Mise en route : elle finit par un exemple réel, de la COVID au choc de 2026"
         return stages, banner
     stages = [
         ("1", "The basics", ["GDP & growth", "money", "inflation", "interest rates"]),
         ("2", "Economic dynamics", ["business cycle", "labor market", "indicators", "central banks"]),
         ("3", "Policies & markets", ["monetary policy", "fiscal policy & debt", "liquidity & credit", "crises & regimes"]),
     ]
-    banner = "Common thread: 2020 → 2025, from the COVID shock to the soft landing"
+    banner = "Getting started: it ends with a real example, from COVID to the 2026 shock"
     return stages, banner'''
 
 FIG_10 = '''from matplotlib.figure import Figure
@@ -773,18 +773,16 @@ FIG_10 = '''from matplotlib.figure import Figure
 LABELS = {
     "fr": dict(
         title="La carte du parcours",
-        sub="Du plus élémentaire au plus complet — et un même épisode pour tout ancrer",
-        note="Chaque module viendra chercher ses exemples dans la même histoire vraie : cinq ans\\n"
-             "qui ont mis presque toutes les certitudes en défaut."),
+        sub="Du plus élémentaire au plus complet",
+        note=None),
     "en": dict(
         title="The roadmap",
-        sub="From the most elementary to the most complete — and a single episode to anchor it all",
-        note="Each module will draw its examples from the same true story: five years that put\\n"
-             "almost every certainty to the test."),
+        sub="From the most elementary to the most complete",
+        note=None),
 }
 
 def build_figure(content: tuple, lang: str) -> Figure:
-    """Cartes numérotées reliées par des flèches, puis un bandeau fil rouge."""
+    """Cartes numérotées reliées par des flèches, sous le bandeau de la mise en route."""
     text = LABELS[lang]
     stages, banner = content
     fig = nm.figure(height_px=1004)
@@ -792,7 +790,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
 
     n, gap, x0, total = len(stages), 29, 80, 1619
     card_w = (total - (n - 1) * gap) / n
-    top, bottom = 735, 305
+    top, bottom = 610, 180
     cy = (top + bottom) / 2
     for i, (num, title, bullets) in enumerate(stages):
         x = x0 + i * (card_w + gap)
@@ -808,9 +806,9 @@ def build_figure(content: tuple, lang: str) -> Figure:
             ax.annotate("", xy=(x + card_w + gap - 3, cy), xytext=(x + card_w + 3, cy),
                         arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["muted"], lw=2.4))
 
-    nm.card(ax, x0, 140, total, 100, edge=nm.COLORS["rose"], lw=2.6, radius=24)
-    ax.text(x0 + total / 2, 190, banner, ha="center", va="center",
-            fontsize=29, fontweight="bold", color=nm.COLORS["text"])
+    nm.card(ax, x0, 690, total, 92, edge=nm.COLORS["edge"], lw=2.0, radius=22)
+    ax.text(x0 + total / 2, 736, banner, ha="center", va="center",
+            fontsize=25, color=nm.COLORS["text"])
 
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
