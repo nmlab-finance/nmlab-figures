@@ -861,7 +861,7 @@ LABELS = {
         expect="droite prolongée :\\nrendement réel nul ou négatif",
         corr="corrélation ≈ −0,5",
         note="Chaque point : un mois depuis 1881. La valorisation de départ « explique » environ un quart du rendement\\n"
-             "à dix ans — modeste, mais le signe est sans appel. Source : données de Robert Shiller (CAPE)."),
+             "à dix ans — modeste, mais le signe est net. Source : données de Robert Shiller (CAPE)."),
     "en": dict(
         title="The more you pay, the less you earn",
         sub="Starting valuation and real return over the next 10 years, United States, 1881-2023",
@@ -871,7 +871,7 @@ LABELS = {
         expect="line extended:\\nzero or negative real return",
         corr="correlation ≈ −0.5",
         note="Each dot: one month since 1881. The starting valuation “explains” about a quarter of the ten-year\\n"
-             "return — modest, but the sign is unmistakable. Source: Robert Shiller's data (CAPE)."),
+             "return — modest, but the sign is clear. Source: Robert Shiller's data (CAPE)."),
 }
 
 def build_figure(shiller: "DataFrame", lang: str) -> Figure:
@@ -919,7 +919,7 @@ LABELS = {
         ylab="CAPE (P/E ajusté du cycle)",
         mean="moyenne longue : 17,4",
         today="fin du fichier de données\\n({y})",
-        note="Au 24 juillet 2026, le CAPE valait 40,5 : avant 2026, seule la bulle internet avait fait plus (44,2 en décembre 1999).\\n"
+        note="Au 24 juillet 2026, le CAPE valait 40,5 : avant l'automne 2025, seule la bulle internet avait fait plus (44,2 en décembre 1999).\\n"
              "Elle dit à quel point l'optimisme est déjà payé. Source : données de Robert Shiller."),
     "en": dict(
         title="The future is already, largely, in the price",
@@ -927,7 +927,7 @@ LABELS = {
         ylab="CAPE (cyclically adjusted P/E)",
         mean="long-run average: 17.4",
         today="end of the data file\\n({y})",
-        note="On July 24, 2026 the CAPE stood at 40.5: before 2026, only the internet bubble had gone higher (44.2 in December 1999).\\n"
+        note="On July 24, 2026 the CAPE stood at 40.5: before the fall of 2025, only the internet bubble had gone higher (44.2 in December 1999).\\n"
              "It says how much optimism is already paid for. Source: Robert Shiller's data."),
 }
 
