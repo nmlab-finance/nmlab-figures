@@ -33,6 +33,7 @@ saving = load_saving_rate()'''
 
 FIG_1 = '''import matplotlib.dates as mdates
 from matplotlib.figure import Figure
+from pandas import DateOffset
 
 LABELS = {
     "fr": dict(
@@ -41,7 +42,9 @@ LABELS = {
         ylab="taux d'épargne des ménages, % du revenu",
         mean="moyenne longue : 8,4 %",
         covid="31,8 % — avril 2020",
-        today="{v} %\\naujourd'hui",
+        today="{when} : {v} %",
+        months=["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+                "août", "septembre", "octobre", "novembre", "décembre"],
         note="Loin sous sa moyenne de long terme. Le bond de 2020 : de l'épargne forcée,\\n"
              "vite dépensée. Source : BEA via FRED (PSAVERT)."),
     "en": dict(
@@ -50,13 +53,15 @@ LABELS = {
         ylab="household saving rate, % of income",
         mean="long-run average: 8.4%",
         covid="31.8% — April 2020",
-        today="{v}%\\ntoday",
+        today="{when}: {v}%",
+        months=["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"],
         note="Far below its long-run average. The 2020 spike was forced saving,\\n"
              "quickly spent. Source: BEA via FRED (PSAVERT)."),
 }
 
 def build_figure(saving: Series, lang: str) -> Figure:
-    """Taux d'épargne mensuel, sa moyenne longue (8,4 %) et les deux extrêmes (2020, aujourd'hui)."""
+    """Taux d'épargne mensuel, sa moyenne longue (8,4 %), le pic de 2020 et le dernier mois connu."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1026)
     ax = nm.axes(fig)
@@ -82,9 +87,9 @@ def build_figure(saving: Series, lang: str) -> Figure:
     last_date, last = saving.index[-1], saving.iloc[-1]
     ax.scatter([last_date], [last], s=95, color=nm.COLORS["rose"], zorder=5)
     value = f"{last:.1f}".replace(".", ",") if lang == "fr" else f"{last:.1f}"
-    ax.annotate(text["today"].format(v=value), xy=(last_date, last), xytext=(-62, 52),
-                textcoords="offset points", ha="center", va="center", fontsize=22,
-                fontweight="bold", color=nm.COLORS["rose"], linespacing=1.5,
+    when = f"{text['months'][last_date.month - 1]} {last_date.year}"
+    ax.annotate(text["today"].format(v=value, when=when), xy=(last_date, last), xytext=(last_date - DateOffset(months=212), 1.15),
+                ha="left", va="center", fontsize=22, fontweight="bold", color=nm.COLORS["rose"],
                 arrowprops=dict(arrowstyle="->", color=nm.COLORS["rose"], lw=1.8))
     nm.header(fig, text["title"], text["sub"])
     nm.footer(fig, text["note"])
