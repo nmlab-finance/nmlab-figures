@@ -632,7 +632,7 @@ DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
             ("Reproductibilité", nm.COLORS["blue"],
              ["un script se relit,", "se corrige, se partage —", "un clic ne laisse rien"]),
             ("Échelle", nm.COLORS["amber"],
-             ["cent graphiques", "au lieu d'un,", "recalculés chaque matin"]),
+             ["cent graphiques", "au lieu d'un,", "recalculés d'un coup"]),
             ("Puissance", nm.COLORS["rose"],
              ["la donnée en mémoire,", "tout le calcul", "du monde s'ouvre"]),
         ]
@@ -640,7 +640,7 @@ DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
         ("Reproducibility", nm.COLORS["blue"],
          ["a script is re-read,", "fixed and shared —", "a click leaves nothing"]),
         ("Scale", nm.COLORS["amber"],
-         ["a hundred charts", "instead of one,", "recomputed every morning"]),
+         ["a hundred charts", "instead of one,", "recomputed at once"]),
         ("Power", nm.COLORS["rose"],
          ["the data in memory,", "all the computation", "in the world opens up"]),
     ]'''
