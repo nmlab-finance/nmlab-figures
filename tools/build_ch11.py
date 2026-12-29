@@ -18,17 +18,23 @@ import nb_kit
 # Figure 01 — le pays qui devait dépasser l'Amérique (données embarquées)
 # ═════════════════════════════════════════════════════════════════════════════
 
-DATA_01 = '''def load_japan_share() -> tuple[list[int], list[float]]:
-    """PIB du Japon en % du PIB américain, 1980-2024 (dollars courants, Banque mondiale).
-    Points relevés sur la figure ; pic 1995 = 73,8 %, fin 2024 = 14,3 %.
-    Japan's GDP as a share of U.S. GDP, 1980-2024 (current dollars, World Bank)."""
-    years = list(range(1980, 2025))
-    share = [40.5, 39.0, 35.5, 35.0, 34.5, 33.5, 44.0, 48.5, 58.5, 61.0,
-             55.5, 54.5, 59.0, 65.0, 68.5, 73.8, 65.0, 56.0, 46.0, 48.5,
-             49.0, 43.0, 41.0, 40.5, 41.0, 38.0, 34.5, 32.0, 35.5, 38.5,
-             40.5, 40.5, 39.5, 31.5, 27.5, 25.5, 27.0, 26.0, 25.5, 25.0,
-             24.5, 24.0, 21.0, 17.0, 14.3]
-    return years, share
+DATA_01 = '''import json
+import urllib.request
+
+def load_gdp(country: str) -> dict[int, float]:
+    """PIB en dollars courants (Banque mondiale, NY.GDP.MKTP.CD), en direct, par année.
+    GDP in current dollars (World Bank), live, by year."""
+    url = (f"https://api.worldbank.org/v2/country/{country}/indicator/NY.GDP.MKTP.CD"
+           "?format=json&date=1980:2024&per_page=100")
+    rows = json.load(urllib.request.urlopen(url, timeout=60))[1]
+    return {int(row["date"]): row["value"] for row in rows if row["value"]}
+
+def load_japan_share() -> tuple[list[int], list[float]]:
+    """PIB du Japon en % du PIB américain, 1980-2024 (dollars courants).
+    Japan's GDP as a share of U.S. GDP, 1980-2024 (current dollars)."""
+    japan, usa = load_gdp("JPN"), load_gdp("USA")
+    years = sorted(set(japan) & set(usa))
+    return years, [japan[y] / usa[y] * 100 for y in years]
 
 years, share = load_japan_share()'''
 
@@ -63,13 +69,13 @@ def build_figure(years: list[int], share: list[float], lang: str) -> Figure:
     ax.fill_between(years, share, color=nm.COLORS["blue"], alpha=0.14)
     ax.plot(years, share, color=nm.COLORS["blue"], linewidth=3.0)
     ax.axvline(1990, color=nm.COLORS["edge"], linestyle=(0, (2, 3)), linewidth=2.0)
-    ax.text(1989, 63, text["krach"], ha="right", va="center", fontsize=20,
+    ax.text(1986.6, 66, text["krach"], ha="right", va="center", fontsize=20,
             color=nm.COLORS["muted"], linespacing=1.4)
-    ax.scatter([1995], [73.8], s=150, color=nm.COLORS["rose"], zorder=5)
+    ax.scatter([1995], [share[years.index(1995)]], s=150, color=nm.COLORS["rose"], zorder=5)
     ax.annotate(text["peak"], xy=(1995, 73.8), xytext=(1999, 73.8), ha="left", va="center",
                 fontsize=25, fontweight="bold", color=nm.COLORS["rose"],
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["rose"], lw=1.8))
-    ax.scatter([2024], [14.3], s=150, color=nm.COLORS["amber"], zorder=5)
+    ax.scatter([2024], [share[years.index(2024)]], s=150, color=nm.COLORS["amber"], zorder=5)
     ax.annotate(text["trough"], xy=(2024, 14.3), xytext=(2008, 10.5), ha="left", va="center",
                 fontsize=25, fontweight="bold", color=nm.COLORS["amber"],
                 arrowprops=dict(arrowstyle="-", color=nm.COLORS["amber"], lw=1.8))
@@ -523,7 +529,7 @@ FIGURES = [
     dict(name="fig01-japon-etats-unis",
          fig_fr="Le pays qui devait dépasser l'Amérique",
          fig_en="The country that was meant to overtake America",
-         live=False, data=DATA_01, fig=FIG_01),
+         live=True, data=DATA_01, fig=FIG_01),
     dict(name="fig02-maree-invisible",
          fig_fr="La marée que personne ne voit monter",
          fig_en="The tide no one sees rising",
