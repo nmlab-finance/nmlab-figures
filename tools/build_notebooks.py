@@ -993,13 +993,13 @@ LABELS = {
     "fr": dict(
         title="La récession que tout le monde attendait",
         sub="Le consensus était large. Le marché a fait l'inverse.",
-        note="Quand tout le monde attend déjà le pire, le pire est dans les cours : il suffit qu'il n'arrive pas pour que\\n"
-             "le marché s'envole. Sources : Bloomberg Economics (17 oct. 2022) ; rendement total S&P 500 2023."),
+        note="Quand presque tout le monde attend le pire, son absence devient la nouvelle. En 2023, l'intelligence artificielle\\n"
+             "a tiré l'essentiel de la hausse. Sources : Bloomberg Economics (17 oct. 2022) ; rendement total S&P 500 2023."),
     "en": dict(
         title="The recession everyone was expecting",
         sub="The consensus was broad. The market did the opposite.",
-        note="When everyone already expects the worst, the worst is in the price: it need only fail to arrive for the\\n"
-             "market to soar. Sources: Bloomberg Economics (Oct. 17, 2022); S&P 500 total return 2023."),
+        note="When almost everyone expects the worst, its absence becomes the news. In 2023, artificial intelligence\\n"
+             "drove most of the rise. Sources: Bloomberg Economics (Oct. 17, 2022); S&P 500 total return 2023."),
 }
 
 def draw_cards(ax, cards, top, bottom):
