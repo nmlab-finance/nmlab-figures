@@ -148,14 +148,14 @@ GREY_BLUE = "#96a5c3"
 
 LABELS = {
     "fr": dict(
-        title="Le vieillissement n'est pas un niveau, c'est une vitesse",
+        title="Le Japon n'a pas vieilli tôt, il a vieilli vite",
         sub="Durée du passage de 7 % à 14 % de personnes âgées",
         xlab="années pour passer de 7 % à 14 % de personnes de 65 ans et plus",
         unit="ans",
         note="Le Japon a mis 24 ans à faire ce que la France a mis 115 ans à faire. Mais son record est déjà battu :\\n"
              "la Corée du Sud l'a fait en 18 ans. Sources : Cabinet Office japonais ; calcul sur données Banque mondiale."),
     "en": dict(
-        title="Aging is not a level, it is a speed",
+        title="Japan did not age early, it aged fast",
         sub="Time taken to go from 7% to 14% of elderly people",
         xlab="years to go from 7% to 14% of people aged 65 and over",
         unit="yrs",
@@ -434,8 +434,8 @@ FIGURES = [
          fig_en="Japan has lost one working-age adult in six",
          live=True, data=DATA_1, fig=FIG_1),
     dict(name="fig02-vitesse-vieillissement",
-         fig_fr="Le vieillissement n'est pas un niveau, c'est une vitesse",
-         fig_en="Ageing is not a level, it is a speed",
+         fig_fr="Le Japon n'a pas vieilli tôt, il a vieilli vite",
+         fig_en="Japan did not age early, it aged fast",
          live=False, data=DATA_2, fig=FIG_2),
     dict(name="fig03-japon-denominateur",
          fig_fr="Tout dépend du dénominateur",
