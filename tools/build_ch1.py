@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Notebooks du chapitre 1 — « Qu'est-ce que la macroéconomie financière ? ».
 
-Dix figures, toutes reproductibles par le code (aucune série FRED en direct) :
-quatre graphiques à données embarquées (scène stylisée, valeur actuelle, courbe des
-taux 2022, chemin anticipé) et six schémas conceptuels éditables (cartes, fraction,
-boucle de rétroaction, deux colonnes, feuille de route). Chaque notebook = une seule
+Huit figures, toutes reproductibles par le code (aucune série FRED en direct) :
+deux graphiques à données embarquées (scène stylisée, valeur actuelle) et six schémas
+conceptuels éditables (cartes, fraction, boucle de rétroaction, deux colonnes, feuille
+de route). Les numéros 06 et 07 sont libres : figures retirées du chapitre, ne pas
+renuméroter les autres (les boutons Colab visent ces noms). Chaque notebook = une seule
 cellule code (load_*/valeurs puis build_figure(...) -> Figure), style NMLab partagé.
 """
 
@@ -418,177 +419,6 @@ build_figure(years, pv4, pv8, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 06 — la courbe des taux 2022 (deux dates de la série officielle)
-# ═════════════════════════════════════════════════════════════════════════════
-
-DATA_6 = '''def yield_curves() -> tuple[list[float], list[float]]:
-    """Rendement du Trésor américain par échéance, aux deux dates de la série officielle.
-    U.S. Treasury yield by maturity on two dates, from the official daily series.
-    Source : U.S. Department of the Treasury (daily yield curve, 03/01 et 30/12/2022)."""
-    jan_2022 = [0.05, 0.08, 0.22, 0.40, 0.78, 1.04, 1.37, 1.55, 1.63, 2.05, 2.01]
-    dec_2022 = [4.12, 4.42, 4.76, 4.73, 4.41, 4.22, 3.99, 3.96, 3.88, 4.14, 3.97]
-    return jan_2022, dec_2022
-
-jan22, dec22 = yield_curves()'''
-
-FIG_6 = '''from matplotlib.figure import Figure
-from matplotlib.ticker import FuncFormatter
-
-LABELS = {
-    "fr": dict(
-        title="En 2022, le prix de l'argent a bondi sur toutes les échéances",
-        sub="Rendement des emprunts d'État américains selon leur durée, avant la première hausse de la Fed et un an plus tard",
-        mats=["1M", "3M", "6M", "1A", "2A", "3A", "5A", "7A", "10A", "20A", "30A"],
-        xlab="Maturité  —  durée de l'emprunt, de 1 mois à 30 ans",
-        ylab="Rendement annuel exigé par les prêteurs",
-        leg_jan="3 janvier 2022   ·   avant la première hausse",
-        leg_dec="30 décembre 2022   ·   un an plus tard",
-        rise="Toute la courbe a monté :\\nle rendement exigé pour prêter\\na bondi, quelle que soit la durée",
-        gap="+2,6 points\\nen un an",
-        invert="fin 2022, le 2 ans rapporte\\nplus que le 10 ans :\\ncourbe « inversée »",
-        note="Source : U.S. Department of the Treasury — rendements des bons et obligations du Trésor."),
-    "en": dict(
-        title="In 2022, the price of money jumped across every maturity",
-        sub="Yield on U.S. government debt by maturity, before the Fed's first hike and one year later",
-        mats=["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"],
-        xlab="Maturity  —  loan term, from 1 month to 30 years",
-        ylab="Annual yield required by lenders",
-        leg_jan="January 3, 2022   ·   before the first hike",
-        leg_dec="December 30, 2022   ·   one year later",
-        rise="The whole curve moved up:\\nthe return demanded for lending\\njumped at every maturity",
-        gap="+2.6 points\\nin one year",
-        invert="by end-2022, the 2-year pays\\nmore than the 10-year:\\nan “inverted” curve",
-        note="Source: U.S. Department of the Treasury — Treasury bill and bond yields."),
-}
-
-def pct(lang: str) -> FuncFormatter:
-    """Formateur d'axe : « 4 % » (virgule décimale non nécessaire ici)."""
-    return FuncFormatter(lambda v, _: f"{v:.0f} %" if lang == "fr" else f"{v:.0f}%")
-
-def build_figure(jan22: list[float], dec22: list[float], lang: str) -> Figure:
-    """Deux courbes de taux (janv. bleu, déc. rose), écart de +2,6 pts marqué à 5 ans."""
-    text = LABELS[lang]
-    x = list(range(len(text["mats"])))
-    fig = nm.figure(height_px=1154)
-    ax = nm.axes(fig, left=0.088, bottom=0.13)
-
-    ax.plot(x, jan22, color=nm.COLORS["blue"], linewidth=3.2, marker="o", markersize=11,
-            markerfacecolor=nm.COLORS["bg"], markeredgewidth=2.6, label=text["leg_jan"], zorder=3)
-    ax.plot(x, dec22, color=nm.COLORS["rose"], linewidth=3.2, marker="o", markersize=11,
-            markerfacecolor=nm.COLORS["bg"], markeredgewidth=2.6, label=text["leg_dec"], zorder=3)
-
-    ax.set_xlim(-0.4, len(x) - 0.6)
-    ax.set_xticks(x)
-    ax.set_xticklabels(text["mats"])
-    ax.set_ylim(-0.25, 5.6)
-    ax.set_yticks(range(0, 6))
-    ax.yaxis.set_major_formatter(pct(lang))
-    ax.set_xlabel(text["xlab"])
-    ax.set_ylabel(text["ylab"])
-
-    # Écart à 5 ans (index 6) : double flèche + libellé.
-    ax.annotate("", xy=(6, dec22[6] - 0.05), xytext=(6, jan22[6] + 0.05),
-                arrowprops=dict(arrowstyle="<->", color=nm.COLORS["muted"], lw=1.8))
-    ax.text(6.28, 2.22, text["gap"], ha="left", va="center", fontsize=24, fontweight="bold",
-            color=nm.COLORS["text"], linespacing=1.4)
-    ax.text(6.0, 4.30, text["rise"], ha="left", va="bottom", fontsize=22, fontweight="bold",
-            color=nm.COLORS["rose"], linespacing=1.4)
-    ax.text(8.35, 3.3, text["invert"], ha="center", va="center", fontsize=18,
-            color=nm.COLORS["muted"], style="italic", linespacing=1.4)
-
-    ax.legend(loc="center left", bbox_to_anchor=(0.02, 0.40), frameon=True, fontsize=19,
-              labelcolor=nm.COLORS["muted"], facecolor=nm.COLORS["card"], edgecolor=nm.COLORS["edge"])
-    nm.header(fig, text["title"], text["sub"])
-    nm.footer(fig, text["note"])
-    return fig
-
-build_figure(jan22, dec22, LANG)'''
-
-
-# ═════════════════════════════════════════════════════════════════════════════
-# Figure 07 — le marché réagit au chemin, pas au taux du jour (stylisé)
-# ═════════════════════════════════════════════════════════════════════════════
-
-DATA_7 = '''def rate_paths() -> tuple[list[float], list[float], list[float]]:
-    """Deux trajectoires stylisées du taux directeur sur trois ans (points lus).
-    Two stylized policy-rate paths over three years (points read from the figure)."""
-    x = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
-    veille = [4.0, 3.75, 3.5, 3.25, 3.0, 2.75, 2.5]
-    revise = [4.0, 3.9, 3.75, 3.6, 3.5, 3.4, 3.3]
-    return x, veille, revise
-
-xpts, veille, revise = rate_paths()'''
-
-FIG_7 = '''from matplotlib.figure import Figure
-from matplotlib.ticker import FuncFormatter
-
-LABELS = {
-    "fr": dict(
-        title="Le marché réagit au chemin, pas au taux du jour",
-        sub="Trajectoire anticipée du taux directeur, avant et après une surprise d'inflation",
-        xticklabels=["aujourd'hui", "+1 an", "+2 ans", "+3 ans"],
-        today="aujourd'hui : le taux n'a pas bougé",
-        move="c'est ce déplacement\\nque le marché intègre",
-        leg_v="chemin anticipé la veille", leg_r="chemin révisé après la surprise",
-        note="Une donnée déplace aussi les prix quand elle modifie la trajectoire attendue de la\\n"
-             "politique monétaire : moins de baisses anticipées, taux du jour inchangé. Stylisé."),
-    "en": dict(
-        title="The market reacts to the path, not today's rate",
-        sub="Expected policy-rate path, before and after an inflation surprise",
-        xticklabels=["today", "+1 yr", "+2 yr", "+3 yr"],
-        today="today: the rate has not moved",
-        move="this is the shift\\nthe market incorporates",
-        leg_v="path expected the day before", leg_r="path revised after the surprise",
-        note="A data point also moves prices when it shifts the expected path of monetary policy:\\n"
-             "fewer anticipated cuts, today's rate unchanged. Stylized."),
-}
-
-def pct(lang: str) -> FuncFormatter:
-    """Formateur d'axe en pourcentage à une décimale (virgule en français)."""
-    def fmt(v, _):
-        s = f"{v:.1f} %"
-        return s.replace(".", ",") if lang == "fr" else s.replace(" %", "%")
-    return FuncFormatter(fmt)
-
-def build_figure(xpts, veille, revise, lang: str) -> Figure:
-    """Chemin de la veille (bleu plein) vs chemin révisé (rose tireté), aire entre les deux."""
-    text = LABELS[lang]
-    fig = nm.figure(height_px=1102)
-    ax = nm.axes(fig, left=0.072, bottom=0.175)
-    ax.fill_between(xpts, veille, revise, color=nm.COLORS["rose"], alpha=0.14, zorder=1)
-    ax.plot(xpts, revise, color=nm.COLORS["rose"], linewidth=3.4, linestyle=(0, (7, 4)),
-            marker="o", markersize=11, markerfacecolor=nm.COLORS["rose"], zorder=3, label=text["leg_r"])
-    ax.plot(xpts, veille, color=nm.COLORS["blue"], linewidth=3.4, marker="o", markersize=11,
-            markerfacecolor=nm.COLORS["blue"], zorder=3, label=text["leg_v"])
-    ax.scatter([0], [4.0], s=200, color=nm.COLORS["text"], zorder=6, edgecolors=nm.COLORS["bg"], linewidths=2)
-
-    ax.set_xlim(-0.14, 3.18)
-    ax.set_xticks([0, 1, 2, 3])
-    ax.set_xticklabels(text["xticklabels"])
-    ax.set_ylim(2.35, 4.28)
-    ax.set_yticks([2.5, 3.0, 3.5, 4.0])
-    ax.yaxis.set_major_formatter(pct(lang))
-
-    ax.annotate(text["today"], xy=(0.03, 4.0), xytext=(0.55, 4.14),
-                fontsize=23, color=nm.COLORS["text"], va="center", ha="left",
-                arrowprops=dict(arrowstyle="-", color=nm.COLORS["muted"], lw=1.4))
-    ax.text(2.62, 3.08, text["move"], ha="center", va="center", fontsize=24,
-            color=nm.COLORS["text"], linespacing=1.4)
-
-    handles, labels = ax.get_legend_handles_labels()
-    order = [labels.index(text["leg_v"]), labels.index(text["leg_r"])]
-    ax.legend([handles[i] for i in order], [labels[i] for i in order],
-              loc="lower left", bbox_to_anchor=(0.02, 0.03), frameon=True, fontsize=20,
-              handlelength=3.6, handletextpad=0.9,
-              labelcolor=nm.COLORS["muted"], facecolor=nm.COLORS["card"], edgecolor=nm.COLORS["edge"])
-    nm.header(fig, text["title"], text["sub"])
-    nm.footer(fig, text["note"])
-    return fig
-
-build_figure(xpts, veille, revise, LANG)'''
-
-
-# ═════════════════════════════════════════════════════════════════════════════
 # Figure 08 — le miroir agit sur ce qu'il reflète (boucle de rétroaction)
 # ═════════════════════════════════════════════════════════════════════════════
 
@@ -854,14 +684,6 @@ FIGURES = [
          fig_fr="Le prix d'un actif est une fraction",
          fig_en="An asset's price is a fraction",
          live=False, data=DATA_4, fig=FIG_4),
-    dict(name="fig06-courbe-taux",
-         fig_fr="En 2022, le prix de l'argent a bondi sur toutes les échéances",
-         fig_en="In 2022, the price of money jumped across every maturity",
-         live=False, data=DATA_6, fig=FIG_6),
-    dict(name="fig07-chemin-taux",
-         fig_fr="Le marché réagit au chemin, pas au taux du jour",
-         fig_en="The market reacts to the path, not today's rate",
-         live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-boucle-retroaction",
          fig_fr="Le miroir agit sur ce qu'il reflète",
          fig_en="The mirror acts on what it reflects",
