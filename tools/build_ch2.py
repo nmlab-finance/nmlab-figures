@@ -508,15 +508,15 @@ from matplotlib.patches import Rectangle
 
 LABELS = {
     "fr": dict(
-        title="Le pire ennemi de l'investisseur, c'est lui-même",
-        sub="Acheter dans l'euphorie, vendre dans la panique : le \\u00ab behavior gap \\u00bb fait gagner\\n"
-            "à l'investisseur moins que le placement qu'il détient pourtant",
+        title="L'investisseur gagne moins que ses propres fonds",
+        sub="Acheter dans l'euphorie et vendre dans la panique coûte cher à qui le fait.\\n"
+            "En moyenne, cela n'explique qu'une petite part du \u00ab behavior gap \u00bb",
         note="À gauche, le mécanisme (schéma). À droite, l'écart mesuré par Morningstar (\\u00ab Mind the Gap \\u00bb 2025) sur les dix ans clos fin 2024 :\\n"
              "7,0 % par an pour l'investisseur contre 8,2 % pour ses fonds ; le mauvais timing n'en expliquerait que 0,10 (étude de 2026)."),
     "en": dict(
-        title="The investor's worst enemy is himself",
-        sub="Buying in euphoria, selling in panic: the \\u201cbehavior gap\\u201d leaves the investor\\n"
-            "earning less than the very investment he holds",
+        title="The investor earns less than his own funds",
+        sub="Buying in euphoria and selling in panic costs dearly those who do it.\\n"
+            "On average, it explains only a small part of the \u201cbehavior gap\u201d",
         note="Left, the mechanism (a diagram). Right, the gap Morningstar measures (\\u201cMind the Gap\\u201d 2025) over the ten years to end-2024:\\n"
              "7.0% a year pocketed by the investor against 8.2% for the funds he holds; bad timing may explain only 0.10 of it (2026 study)."),
 }
@@ -757,8 +757,8 @@ FIGURES = [
          fig_en="2022: the year diversification gave way", live=False, data=DATA_4, fig=FIG_4),
     dict(name="fig05-lire-une-nouvelle", fig_fr="Lire une nouvelle, en trois questions",
          fig_en="Reading a news release: three questions", live=False, data=DATA_5, fig=FIG_5),
-    dict(name="fig06-behavior-gap", fig_fr="Le pire ennemi de l'investisseur, c'est lui-même",
-         fig_en="The investor's worst enemy is himself", live=False, data=DATA_6, fig=FIG_6),
+    dict(name="fig06-behavior-gap", fig_fr="L'investisseur gagne moins que ses propres fonds",
+         fig_en="The investor earns less than his own funds", live=False, data=DATA_6, fig=FIG_6),
     dict(name="fig07-efficience-menu", fig_fr="Le marché fixe les prix, pas votre portefeuille",
          fig_en="The market sets prices, not your portfolio", live=False, data=DATA_7, fig=FIG_7),
     dict(name="fig08-se-preparer-scenarios", fig_fr="Se préparer plutôt que prévoir",
