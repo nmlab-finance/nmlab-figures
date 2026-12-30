@@ -64,7 +64,7 @@ Companion notebook to the article **{c['title_en']}**: [read the article]({art_e
 
 **Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 
-Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
+Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-figures](https://source.nmlab.io/nicolas/nmlab-figures)"""
 
 
 # ── Amorce commune : récupère et active le style partagé ──────────────────────

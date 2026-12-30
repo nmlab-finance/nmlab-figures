@@ -7,6 +7,14 @@ articles [NMLab](https://nmlab.io) : chaque notebook reproduit une figure du sit
 *Companion Colab notebooks for the data figures of [NMLab](https://nmlab.io) articles: each
 notebook rebuilds a figure of the site with **today's data** and the NMLab visual style.*
 
+## Où vit ce dépôt · Where this repository lives
+
+Le dépôt principal est sur la forge de NMLab :
+[source.nmlab.io/nicolas/nmlab-figures](https://source.nmlab.io/nicolas/nmlab-figures).
+GitHub en garde une copie automatique, parce que Google Colab ne sait pas ouvrir une autre forge.
+*The main repository lives on NMLab's own forge. GitHub holds an automatic copy, because Google
+Colab cannot open notebooks from another forge.*
+
 ## Ouvrir un notebook · Open a notebook
 
 Cliquez le badge « Ouvrir dans Colab » sous une figure d'un article, ou ouvrez directement :

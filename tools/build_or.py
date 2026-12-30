@@ -45,7 +45,7 @@ Companion notebook to the study **{meta['title_en']}**.
 
 **Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 
-Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-finance/nmlab-figures](https://github.com/nmlab-finance/nmlab-figures)"""
+Code : licence MIT · © 2026 [NMLab](https://nmlab.io) · dépôt [nmlab-figures](https://source.nmlab.io/nicolas/nmlab-figures)"""
 
 
 nb_kit.intro_md = intro_md          # l'enquête n'est pas un chapitre numéroté
