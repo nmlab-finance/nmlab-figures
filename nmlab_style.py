@@ -1,5 +1,5 @@
 # Copyright 2026 NMLab
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Style NMLab pour matplotlib : le design des figures de nmlab.io.
 
 Module partagé par tous les notebooks du dépôt, dans Colab ou en local.

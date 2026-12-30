@@ -56,6 +56,9 @@ qui ne passe pas. *All code follows the Google Python Style Guide and must pass 
 
 ## Licence · License
 
-Code sous licence [MIT](LICENSE) ; design des figures © NMLab ; les données restent la propriété
-de leurs sources (Federal Reserve Bank of St. Louis / FRED, BLS, NBER…).
-*Code is MIT-licensed; figure design © NMLab; the data belongs to its sources.*
+Code sous licence [GNU GPL v3 ou ultérieure](LICENSE), © 2026 NMLab (Nicolas Michaux) : vous pouvez
+l'utiliser, le modifier et le partager, à condition de garder la même licence. Le design des figures est
+© NMLab ; les données restent la propriété de leurs sources (Federal Reserve Bank of St. Louis / FRED,
+BLS, NBER…).
+*Code is licensed under the GNU GPL, version 3 or later: you may use, change and share it, provided you
+keep the same license. Figure design © NMLab; the data belongs to its sources.*

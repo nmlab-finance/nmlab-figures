@@ -23,7 +23,8 @@ Sur le serveur NMLab, `~/cms-workspace/notebooks` lance ces commandes avec le bo
 ## Ce qui est contrôlé
 
 1. **Structure** : une cellule de texte puis une seule cellule de code, aucun résultat enregistré, une
-   ligne `LANG = "fr"`, un nom de la forme `figNN-nom.ipynb`.
+   ligne `LANG = "fr"`, la licence GNU GPL v3 dans l'introduction et en tête du code, un nom de la forme
+   `figNN-nom.ipynb`.
 2. **ruff** : toutes les règles (`select = ["ALL"]`), convention de documentation de Google, 80 colonnes,
    et la mise en forme.
 3. **pylint** : 10/10 avec le `pylintrc` publié par Google, plus le greffon qui vérifie que chaque

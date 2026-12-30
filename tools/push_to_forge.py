@@ -1,5 +1,5 @@
 # Copyright 2026 NMLab
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Envoie des fichiers du dépôt local vers la forge NMLab, en un seul commit.
 
 Usage, depuis la racine du dépôt :

@@ -1,5 +1,5 @@
 # Copyright 2026 NMLab
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Contrôle, met en forme, dessine et crée les notebooks du dépôt.
 
 Règles : guide de style Python de Google, ruff (toutes les règles), pylint 10/10
@@ -44,6 +44,9 @@ _DYNAMIC_IMPORT = 'nm = importlib.import_module("nmlab_style")'
 _DOWNLOAD = re.compile(r"(?ms)^urllib\.request\.urlretrieve\(\n.*?^\)\n")
 _WAIVER = re.compile(r"#\s*(noqa|type:\s*ignore|pylint:\s*disable|fmt:\s*off)")
 _LANG = re.compile(r'(?m)^LANG = "fr"')
+_LICENSE = re.compile(
+    r"# Copyright \d{4} NMLab\n# SPDX-License-Identifier: GPL-3\.0-or-later\n"
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -111,6 +114,10 @@ def find_structure_errors(path: str) -> list[str]:
     if cell.get("outputs") or cell.get("execution_count") is not None:
         errors.append("résultats enregistrés : les effacer avant l'envoi")
     code = "".join(cell["source"])
+    if not _LICENSE.match(code):
+        errors.append("en-tête de licence GPL absent : reprendre le gabarit")
+    if "GNU GPL v3" not in "".join(notebook["cells"][0]["source"]):
+        errors.append("licence GNU GPL v3 absente de l'introduction")
     if len(_LANG.findall(code)) != 1:
         errors.append('ligne LANG = "fr" absente')
     if _WAIVER.search(code):
