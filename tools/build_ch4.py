@@ -240,7 +240,8 @@ def build_figure(gdp: Series, profits: Series, recessions: Series, lang: str) ->
 
     for series, color in ((p, nm.COLORS["rose"]), (g, nm.COLORS["blue"])):
         mult = series.iloc[-1] / 100
-        label = (f"× {mult:.1f}".replace(".", ",") if lang == "fr" else f"× {mult:.1f}")
+        digits = 0 if mult >= 10 else 1              # « × 14 », mais « × 5,3 »
+        label = f"× {mult:.{digits}f}".replace(".", "," if lang == "fr" else ".")
         ax.annotate(label, xy=(series.index[-1], series.iloc[-1]), xytext=(14, 0),
                     textcoords="offset points", ha="left", va="center",
                     fontsize=28, fontweight="bold", color=color)
