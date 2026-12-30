@@ -234,9 +234,9 @@ LABELS = {
         ylab="investissement, % du PIB (2025)",
         cats=["Logement", "Immatériel (brevets,\\nlogiciels, R&D)"],
         eu_labels=["5,0 %", "4,4 %"], us_labels=["3,9 %", "6,8 %"],
-        legend_eu="Union européenne : total 21,4 %",
-        legend_us="États-Unis : total 21,3 %",
-        note="Le taux d'investissement TOTAL est quasi identique (21,4 % vs 21,3 %). L'écart n'est pas un niveau, c'est\\n"
+        legend_eu="Union européenne : total ≈ 21 %",
+        legend_us="États-Unis : total ≈ 21 %",
+        note="Le taux d'investissement TOTAL est quasi identique (un peu plus de 21 %). L'écart n'est pas un niveau, c'est\\n"
              "une composition : l'Europe met plus dans la pierre, l'Amérique bien plus dans l'immatériel. Sources : Eurostat, BEA."),
     "en": dict(
         title="Europe invests as much, but not in the same thing",
@@ -244,9 +244,9 @@ LABELS = {
         ylab="investment, % of GDP (2025)",
         cats=["Housing", "Intangibles (patents,\\nsoftware, R&D)"],
         eu_labels=["5.0%", "4.4%"], us_labels=["3.9%", "6.8%"],
-        legend_eu="European Union: total 21.4%",
-        legend_us="United States: total 21.3%",
-        note="The TOTAL investment rate is near identical (21.4% vs 21.3%). The gap is not a level, it is a\\n"
+        legend_eu="European Union: total ≈ 21%",
+        legend_us="United States: total ≈ 21%",
+        note="The TOTAL investment rate is near identical (a little over 21%). The gap is not a level, it is a\\n"
              "composition: Europe puts more into bricks, America far more into intangibles. Sources: Eurostat, BEA."),
 }
 

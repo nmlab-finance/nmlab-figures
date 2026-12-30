@@ -359,7 +359,7 @@ def build_figure(country: dict, lang: str) -> Figure:
     ax2 = ax.twinx()
     ax2.plot(years, debt, color=nm.COLORS["blue"], linewidth=3, marker="o", markersize=8, zorder=4)
     ax2.set_ylim(904, 2151)
-    ax2.set_yticks([1000, 1300, 1600, 1900])
+    ax2.set_yticks([1000, 1250, 1500, 1750, 2000])
     ax2.set_ylabel(text["yr"], color=nm.COLORS["blue"], labelpad=30)
     ax2.tick_params(axis="y", colors=nm.COLORS["blue"])
     ax2.spines["right"].set_visible(True)
@@ -735,7 +735,7 @@ def build_figure(path: dict, lang: str) -> Figure:
     xs, ys = smooth(path["x"], path["y"])
     ax.plot(xs, ys, color=nm.COLORS["blue"], linewidth=5, solid_capstyle="round")
     ax.set_ylim(93, 158)
-    ax.set_yticks([100, 120, 135, 150])
+    ax.set_yticks([100, 120, 150])
     ax.set_xlim(-0.3, 10.5)
     ax.set_ylabel(text["ylab"])
 

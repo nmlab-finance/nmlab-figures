@@ -96,7 +96,7 @@ def build_figure(immobile: Series, active: Series, lang: str) -> Figure:
     ax.set_ylabel(text["ylab"])
     ax.margins(x=0.01)
     ax.set_xlim(immobile.index[0], immobile.index[-1])
-    ax.xaxis.set_major_locator(mdates.YearLocator(3))
+    ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.annotate(text["mult_imm"], xy=(immobile.index[-1], immobile.iloc[-1]), xytext=(12, 0),
                 textcoords="offset points", ha="left", va="center", fontsize=27,
@@ -353,7 +353,7 @@ LABELS = {
         cushion="D'ordinaire, les obligations montent\\net amortissent la baisse des actions",
         plunge="Cette fois, ce qui devait\\namortir a plongé aussi",
         note="\\u00ab Repli classique \\u00bb : illustration schématique. \\u00ab 2022 \\u00bb : ordres de grandeur (actions \\u2248 \\u221218 %,\\n"
-             "obligations \\u2248 \\u221213 %, 60/40 \\u2248 \\u221216 %). Une même cause frappait les deux poches : l'inflation et les taux."),
+             "obligations : plus de 12 % de baisse, 60/40 \\u2248 \\u221216 %). Une même cause frappait les deux poches : l'inflation et les taux."),
     "en": dict(
         title="2022: the year diversification gave way",
         sub="The 60/40 portfolio counts as prudent because bonds usually rise when stocks fall.\\n"
@@ -364,7 +364,7 @@ LABELS = {
         cushion="Usually, bonds rise and cushion\\nthe fall in stocks",
         plunge="This time, what was meant\\nto cushion plunged too",
         note="\\u201cClassic sell-off\\u201d: schematic illustration. \\u201c2022\\u201d: orders of magnitude (stocks \\u2248 \\u221218%,\\n"
-             "bonds \\u2248 \\u221213%, 60/40 \\u2248 \\u221216%). One cause hit both pockets: inflation and the surge in rates."),
+             "bonds: down more than 12%, 60/40 \\u2248 \\u221216%). One cause hit both pockets: inflation and the surge in rates."),
 }
 
 def pct(value: float, lang: str) -> str:
@@ -403,7 +403,8 @@ def build_figure(classic: list[float], year_2022: list[float], lang: str) -> Fig
         cat = text["cats"][pos % 4] if pos < 3 else text["cats"][pos - 4]
         ax.text(pos, 10.6, cat, ha="center", va="center", fontsize=20, color=nm.COLORS["muted"])
         above = value > 0
-        ax.annotate(pct(value, lang), (pos, value), xytext=(0, 12 if above else -12),
+        label = "< " + pct(-12.0, lang) if pos == 5 else pct(value, lang)   # obligations 2022 : plus de 12 % de baisse
+        ax.annotate(label, (pos, value), xytext=(0, 12 if above else -12),
                     textcoords="offset points", ha="center", va="bottom" if above else "top",
                     fontsize=27, fontweight="bold", color=nm.COLORS["text"])
     # annotations

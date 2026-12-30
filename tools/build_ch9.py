@@ -456,6 +456,7 @@ LABELS = {
         sub="le poids économique n'est pas le niveau de vie",
         left="PIB 2024, en milliards de dollars",
         right="PIB par habitant 2024, en dollars",
+        sixth="un sixième des États-Unis",
         note="Source : FMI, base World Economic Outlook, avril 2026. Année 2024, dollars courants.\\n"
              "En parité de pouvoir d'achat (PPA), la Chine dépasse les États-Unis depuis le milieu des années 2010."),
     "en": dict(
@@ -463,6 +464,7 @@ LABELS = {
         sub="economic weight is not living standards",
         left="GDP 2024, billions of dollars",
         right="GDP per person 2024, dollars",
+        sixth="one sixth of the U.S. level",
         note="Source: IMF, World Economic Outlook database, April 2026. Year 2024, current dollars.\\n"
              "In purchasing-power-parity (PPP) terms, China has been ahead of the United States since the mid-2010s."),
 }
@@ -494,7 +496,8 @@ def build_figure(rankings: dict, lang: str) -> Figure:
             spine.set_color(nm.COLORS["edge"])
             spine.set_linewidth(1.5)
         for pos, value in zip(positions, values):
-            ax.text(value + max(values) * 0.02, pos, group(value, lang),
+            sixth = colour == nm.COLORS["rose"] and names[pos] in ("Chine", "China")
+            ax.text(value + max(values) * 0.02, pos, text["sixth"] if sixth else group(value, lang),
                     va="center", ha="left", fontsize=23, color=nm.COLORS["text"])
         ax.set_title(title, color=nm.COLORS["muted"], fontsize=25, pad=20)
 

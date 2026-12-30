@@ -46,14 +46,14 @@ LABELS = {
         sub="Population en âge de travailler au Japon, 1970-2026",
         ylab="population de 15 à 64 ans, millions",
         total="pic de la population\\nTOTALE : 2008",
-        gap="13 ans d'écart",
+        gap="plus de dix ans",
         today="aujourd'hui"),
     "en": dict(
         title="Japan has lost one working-age adult in six",
         sub="Japan's working-age population, 1970-2026",
         ylab="population aged 15 to 64, millions",
         total="peak of the TOTAL\\npopulation: 2008",
-        gap="13-year gap",
+        gap="over ten years",
         today="today"),
 }
 
@@ -75,9 +75,9 @@ def caption(peak_val: float, latest_val: float, lang: str) -> str:
     decline = (peak_val - latest_val) / peak_val * 100
     if lang == "fr":
         value = f"{decline:.1f}".replace(".", ",")
-        return ("La population en âge de travailler culmine en 1995 (moyenne annuelle), TREIZE ANS avant la population totale,\\n"
+        return ("La population en âge de travailler culmine en 1995 (moyenne annuelle), bien AVANT la population totale,\\n"
                 f"et a reculé de {value} % depuis. La « stagnation » japonaise est d'abord un fait démographique. Source : OCDE, via FRED.")
-    return ("The working-age population peaks in 1995 (annual average), THIRTEEN YEARS before the total population,\\n"
+    return ("The working-age population peaks in 1995 (annual average), well BEFORE the total population,\\n"
             f"and has fallen {decline:.1f}% since. Japan's “stagnation” is first a demographic fact. Source: OECD, via FRED.")
 
 def build_figure(pop: Series, lang: str) -> Figure:
@@ -94,7 +94,7 @@ def build_figure(pop: Series, lang: str) -> Figure:
     ax = nm.axes(fig, left=0.088)
     ax.plot(pop.index, pop, color=nm.COLORS["blue"], linewidth=2.9)
 
-    # Repère du pic de la population TOTALE (2008), treize ans après.
+    # Repère du pic de la population TOTALE (2008), bien après.
     total_x = pd.Timestamp("2008-01-01")
     peak_x = pd.Timestamp("1995-03-01")
     ax.axvline(total_x, color=nm.COLORS["muted"], linestyle=(0, (2, 4)), linewidth=1.8, alpha=0.9)
@@ -231,6 +231,12 @@ def fmt(value: float, lang: str) -> str:
     """Deux décimales, virgule décimale en français."""
     return f"{value:.2f}".replace(".", ",") if lang == "fr" else f"{value:.2f}"
 
+def jv_label(value: float, lang: str) -> str:
+    """Valeur japonaise ; la troisième est arrondie au dixième (« ≈ 1,4 »)."""
+    if value < 1:
+        return fmt(value, lang)
+    return "≈ " + (f"{value:.1f}".replace(".", ",") if lang == "fr" else f"{value:.1f}")
+
 def build_figure(japan: list[float], usa: list[float], lang: str) -> Figure:
     """Barres groupées : Japon (rose) contre États-Unis (bleu), trois dénominateurs, avec écarts."""
     text = LABELS[lang]
@@ -250,7 +256,7 @@ def build_figure(japan: list[float], usa: list[float], lang: str) -> Figure:
     ax.tick_params(axis="x", length=0)
 
     for xi, jv, uv in zip(x, japan, usa):
-        ax.annotate(fmt(jv, lang), (xi - width / 2, jv), xytext=(0, 10), textcoords="offset points",
+        ax.annotate(jv_label(jv, lang), (xi - width / 2, jv), xytext=(0, 10), textcoords="offset points",
                     ha="center", va="bottom", fontsize=27, fontweight="bold", color=nm.COLORS["rose"])
         ax.annotate(fmt(uv, lang), (xi + width / 2, uv), xytext=(0, 10), textcoords="offset points",
                     ha="center", va="bottom", fontsize=27, fontweight="bold", color=nm.COLORS["blue2"])

@@ -314,7 +314,7 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
         return [
             ("L'enquête", "blue",
              [["80 000 prix relevés (IPC),", "60 000 ménages, 120 000", "employeurs interrogés"],
-              ["rapide et large, mais", "échantillonnée : ± 130 000", "sur l'emploi d'un mois"]]),
+              ["rapide et large, mais", "échantillonnée : l'emploi", "à ± 120 000 près, au mieux"]]),
             ("Le registre", "muted",
              [["guichets du chômage,", "douanes, fisc : le comptage", "de ce qui est géré"],
               ["quasi exhaustif, mais étroit", "et souvent lent. Il recale", "l'enquête une fois l'an"]]),
@@ -326,7 +326,7 @@ DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]
     return [
         ("The survey", "blue",
          [["80,000 prices collected (CPI),", "60,000 households, 120,000", "employers polled"],
-          ["fast and broad, but", "sampled: ± 130,000", "on one month's jobs"]]),
+          ["fast and broad, but", "sampled: monthly jobs", "known to ± 120,000 at best"]]),
         ("The register", "muted",
          [["unemployment counters,", "customs, tax: the count", "of what is managed"],
           ["near-exhaustive, but narrow", "and often slow. It realigns", "the survey once a year"]]),
@@ -695,7 +695,7 @@ LABELS = {
         legend_first="première estimation, cumul annoncé : ≈ +2,59 millions",
         legend_rev="estimation de mi-2026, cumul restant : ≈ +1,46 million",
         note="Données réelles millésimées : BLS via ALFRED/FRED (série PAYEMS). Barres fines : l'incertitude publiée\\n"
-             "par le BLS (± 130 000). L'écart bleu-rouge vient des réponses tardives et des recalages annuels."),
+             "par le BLS. L'écart bleu-rouge vient des réponses tardives et des recalages annuels."),
     "en": dict(
         title="2024, told twice",
         sub="Jobs created each month in the US: announced (blue) versus retained (red)",
@@ -703,11 +703,11 @@ LABELS = {
         legend_first="first estimate, announced total: ≈ +2.59 million",
         legend_rev="mid-2026 estimate, remaining total: ≈ +1.46 million",
         note="Real vintage data: BLS via ALFRED/FRED (series PAYEMS). Thin bars: the uncertainty published by\\n"
-             "the BLS (± 130,000). The blue-red gap comes from late responses and annual benchmarks."),
+             "the BLS. The blue-red gap comes from late responses and annual benchmarks."),
 }
 
 def build_figure(first: list[float], revised: list[float], err: float, lang: str) -> Figure:
-    """Barres groupées : 12 mois, première estimation (bleu, ± 130 k) vs estimation de mi-2026 (rouge)."""
+    """Barres groupées : 12 mois, première estimation (bleu, avec sa marge d'erreur) vs estimation de mi-2026 (rouge)."""
     text = LABELS[lang]
     fig = nm.figure(height_px=1316)
     ax = nm.axes(fig, left=0.10, bottom=0.11)
@@ -758,7 +758,7 @@ DATA_9 = '''def trust_continuum(lang: str) -> list[tuple[str, str, list[str]]]:
               "une bonne mesure ;", "un chiffre surveillé est un", "chiffre qu'on a intérêt à travailler"]),
             ("Chiffres sous influence", "rose",
              ["Grèce 2009 : déficit 3,7 %", "→ 15,4 % du PIB ;",
-              "Argentine : censure du FMI", "(2013) ; PIB provincial chinois", "« fabriqué par l'homme »"]),
+              "Argentine : censure du FMI ;", "PIB provincial chinois", "« fabriqué par l'homme »"]),
         ]
     return [
         ("Honest errors", "blue",
@@ -769,7 +769,7 @@ DATA_9 = '''def trust_continuum(lang: str) -> list[tuple[str, str, list[str]]]:
           "to be a good measure;", "a watched number is one", "worth working"]),
         ("Numbers under influence", "rose",
          ["Greece 2009: deficit 3.7%", "→ 15.4% of GDP;",
-          "Argentina: IMF censure", "(2013); “man-made”", "Chinese provincial GDP"]),
+          "Argentina: IMF censure;", "“man-made”", "Chinese provincial GDP"]),
     ]'''
 
 FIG_9 = '''from matplotlib.figure import Figure

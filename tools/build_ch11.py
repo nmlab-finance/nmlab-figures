@@ -308,7 +308,7 @@ LABELS = {
         ylab="croissance réelle, %/an",
         cats=["PIB réel\\n(l'économie)", "Bénéfices réels par action\\n(l'actionnaire)"],
         value_labels=["3,19 %/an", "2,06 %/an"],
-        gap="dilution\\n1,13 point/an",
+        gap="dilution : plus\\nd'un point par an",
         note="L'économie a crû d'un point de plus par an que le bénéfice par action : l'écart part aux entreprises\\n"
              "nouvelles et aux actions nouvellement émises. Sources : BEA, données de Robert Shiller."),
     "en": dict(
@@ -317,7 +317,7 @@ LABELS = {
         ylab="real growth, %/yr",
         cats=["Real GDP\\n(the economy)", "Real earnings per share\\n(the shareholder)"],
         value_labels=["3.19%/yr", "2.06%/yr"],
-        gap="dilution\\n1.13 points/yr",
+        gap="dilution: more than\\na point a year",
         note="The economy grew a point a year more than earnings per share: the gap goes to new firms\\n"
              "and newly issued shares. Sources: BEA, Robert Shiller's data."),
 }

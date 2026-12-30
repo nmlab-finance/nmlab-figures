@@ -423,13 +423,13 @@ def build_figure(nominal: Series, real: Series, lang: str) -> Figure:
     line_real, = ax.plot(real.index, real, color=nm.COLORS["rose"], lw=2.6, label=text["legend_real"], zorder=3)
     line_nom, = ax.plot(nominal.index, nominal, color=nm.COLORS["blue"], lw=2.6, label=text["legend_nom"], zorder=4)
     ax.set_ylim(87, 133)
-    ax.set_yticks(range(90, 131, 10))
+    ax.set_yticks(range(90, 121, 10))
     ax.set_ylabel(text["ylab"])
     ax.set_xlim(pd.Timestamp("1993-06-01"), pd.Timestamp("2026-09-01"))
     ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
-    ax.text(pd.Timestamp("2007-06-01"), 101.4, text["base_line"], ha="left", va="bottom",
+    ax.text(pd.Timestamp("2020-09-01"), 98.8, text["base_line"], ha="left", va="top",
             fontsize=20, color=nm.COLORS["muted"])
 
     d_real, v_real = _at(real, 2015)
