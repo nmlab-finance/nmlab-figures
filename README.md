@@ -4,7 +4,7 @@ Notebooks [Google Colab](https://colab.research.google.com) compagnons des figur
 articles [NMLab](https://nmlab.io) : chaque notebook reproduit une figure du site avec les
 **données du jour** (FRED…) et le style NMLab (thème sombre, police Inter).
 
-*Companion Colab notebooks for the data figures of [NMLab](https://nmlab.io) articles — each
+*Companion Colab notebooks for the data figures of [NMLab](https://nmlab.io) articles: each
 notebook rebuilds a figure of the site with **today's data** and the NMLab visual style.*
 
 ## Ouvrir un notebook · Open a notebook
@@ -21,9 +21,9 @@ première cellule pour les libellés anglais. *Set `LANG = "en"` in the first ce
 
 ## Structure
 
-- `nmlab_style.py` — thème matplotlib NMLab (fond sombre, Inter, en-tête/pied de figure)
-- `templates/template-figure.ipynb` — gabarit pour créer une nouvelle figure
-- `macro/<chapitre>/figNN-<slug>.ipynb` — un notebook par figure, rangé par chapitre
+- `nmlab_style.py` : thème matplotlib NMLab (fond sombre, Inter, en-tête/pied de figure)
+- `templates/template-figure.ipynb` : gabarit pour créer une nouvelle figure
+- `macro/<chapitre>/figNN-<slug>.ipynb` : un notebook par figure, rangé par chapitre
 
 ⚠️ **Les chemins des notebooks publiés ne changent jamais** : les articles du site pointent dessus.
 *Published notebook paths never change: the site's articles link to them.*
