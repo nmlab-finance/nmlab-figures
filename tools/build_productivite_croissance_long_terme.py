@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 12 — Productivité et croissance de long terme.
+"""Génère les notebooks du chapitre 12 : Productivité et croissance de long terme.
 
 Convention « strict » : une seule cellule code par notebook, fonctions typées et
 documentées (``load_*()`` puis ``build_figure(...) -> Figure``), bilingue via ``LANG``.
-Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes ch18/19/20 de
+Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes de
 build_notebooks.py (chargement FRED, aires, barres, note dynamique)."""
 
 import sys
@@ -20,7 +20,7 @@ META = dict(
 DIR = "macro/11-productivite-croissance-long-terme"
 
 
-# ── Figure 01 — le niveau de la productivité horaire (FRED OPHNFB, en direct) ──
+# ── Figure 01 : le niveau de la productivité horaire (FRED OPHNFB, en direct) ──
 
 DATA_1 = '''from pandas import Series
 
@@ -94,7 +94,7 @@ def build_figure(productivity: Series, lang: str) -> Figure:
 build_figure(productivity, LANG)'''
 
 
-# ── Figure 02 — les vagues de la productivité (barres groupées, embarqué) ──────
+# ── Figure 02 : les vagues de la productivité (barres groupées, embarqué) ──────
 
 DATA_2 = '''def load_waves() -> tuple[list[float], list[float]]:
     """Croissance annuelle moyenne (%) de la productivité horaire et de la PTF, par période
@@ -172,7 +172,7 @@ def build_figure(labor: list[float], tfp: list[float], lang: str) -> Figure:
 build_figure(labor, tfp, LANG)'''
 
 
-# ── Figure 03 — le demi-point qui change une vie (deux courbes composées) ──────
+# ── Figure 03 : le demi-point qui change une vie (deux courbes composées) ──────
 
 DATA_3 = '''def load_paths() -> tuple[list[int], list[float], list[float]]:
     """Deux trajectoires de niveau de vie sur 25 ans (base 100), composées à 2,8 %/an
@@ -249,7 +249,7 @@ def build_figure(years: list[int], golden: list[float], slow: list[float], lang:
 build_figure(years, golden, slow, LANG)'''
 
 
-# ── Figure 04 — la leçon de la dynamo (deux barres, embarqué) ─────────────────
+# ── Figure 04 : la leçon de la dynamo (deux barres, embarqué) ─────────────────
 
 DATA_4 = '''def load_electrification() -> list[float]:
     """Part de la force motrice des usines américaines électrifiée : < 5 % en 1899,
@@ -309,7 +309,7 @@ def build_figure(values: list[float], lang: str) -> Figure:
 build_figure(electrification, LANG)'''
 
 
-# ── Figure 05 — les idées plus dures à trouver (deux barres, embarqué) ────────
+# ── Figure 05 : les idées plus dures à trouver (deux barres, embarqué) ────────
 
 DATA_5 = '''def load_research_effort() -> list[float]:
     """Chercheurs nécessaires pour tenir la loi de Moore, base 1970 = 1 : × 18 aujourd'hui
@@ -367,7 +367,7 @@ def build_figure(values: list[float], lang: str) -> Figure:
 build_figure(research_effort, LANG)'''
 
 
-# ── Figure 06 — qui récolte les gains (barre horizontale, embarqué) ───────────
+# ── Figure 06 : qui récolte les gains (barre horizontale, embarqué) ───────────
 
 DATA_6 = '''def load_split() -> tuple[float, float]:
     """Répartition de la valeur sociale d'une innovation : ~2,2 % à l'innovateur,

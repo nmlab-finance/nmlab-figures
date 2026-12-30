@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les notebooks Colab du chapitre 3 — Microéconomie et macroéconomie.
+"""Génère les notebooks Colab du chapitre 3 : Microéconomie et macroéconomie.
 
 Importe nb_kit, définit META (d'après get_article 6/7) + FIGURES (une cellule code
 par figure : load_*/build_figure typés), rend les PNG (test_all) puis écrit les
@@ -21,7 +21,7 @@ META = dict(
 DIR = "macro/03-micro-et-macro"
 
 
-# ── Figure 01 — la ville d'usine (frise à cinq étapes, schéma) ────────────────
+# ── Figure 01 : la ville d'usine (frise à cinq étapes, schéma) ────────────────
 
 DATA_1 = '''def factory_town(lang: str) -> list[tuple[str, str, str]]:
     """Les cinq étapes de la boucle de la ville d'usine : (couleur, titre, sous-titre),
@@ -86,7 +86,7 @@ def build_figure(steps: list[tuple[str, str, str]], lang: str) -> Figure:
 build_figure(factory_town(LANG), LANG)'''
 
 
-# ── Figure 02 — deux regards, pas deux tailles (deux cartes + bandeau) ────────
+# ── Figure 02 : deux regards, pas deux tailles (deux cartes + bandeau) ────────
 
 DATA_2 = '''def two_lenses(lang: str) -> tuple[tuple, tuple, str]:
     """Les deux cartes (micro, macro) et le bandeau de conclusion : (titre, couleur, lignes)
@@ -155,7 +155,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
 build_figure(two_lenses(LANG), LANG)'''
 
 
-# ── Figure 03 — vrai pour un, faux pour tous (tableau) ────────────────────────
+# ── Figure 03 : vrai pour un, faux pour tous (tableau) ────────────────────────
 
 DATA_3 = '''def composition_rows(lang: str) -> tuple[tuple, list[tuple[str, str, str]]]:
     """En-têtes de colonnes et cinq lignes du tableau « vrai pour un, faux pour tous » :
@@ -253,7 +253,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
 build_figure(composition_rows(LANG), LANG)'''
 
 
-# ── Figure 04 — le paradoxe de l'épargne (barres + chaîne, schéma) ────────────
+# ── Figure 04 : le paradoxe de l'épargne (barres + chaîne, schéma) ────────────
 
 DATA_4 = '''def thrift_paradox(lang: str) -> tuple[dict, list[str], str]:
     """Le volet micro (deux barres + carte) et le volet macro (chaîne de cinq maillons),
@@ -347,7 +347,7 @@ def build_figure(content: tuple, lang: str) -> Figure:
 build_figure(thrift_paradox(LANG), LANG)'''
 
 
-# ── Figure 05 — un marché isolé, ou toute la toile (offre/demande + boucle) ───
+# ── Figure 05 : un marché isolé, ou toute la toile (offre/demande + boucle) ───
 
 DATA_5 = '''def equilibrium_scene(lang: str) -> dict:
     """Libellés des deux volets : le marché offre-demande isolé (micro) et la boucle des
@@ -455,7 +455,7 @@ def build_figure(t: dict, lang: str) -> Figure:
 build_figure(equilibrium_scene(LANG), LANG)'''
 
 
-# ── Figure 06 — le chômage de la Grande Dépression (série historique embarquée) ─
+# ── Figure 06 : le chômage de la Grande Dépression (série historique embarquée) ─
 
 DATA_6 = '''def great_depression_unemployment() -> tuple[list[int], list[float]]:
     """Taux de chômage annuel des États-Unis, 1925-1945, en % (estimations historiques
@@ -536,7 +536,7 @@ def build_figure(years: list[int], rate: list[float], lang: str) -> Figure:
 build_figure(years, rate, LANG)'''
 
 
-# ── Figure 07 — un pont étroit entre la partie et le tout (schéma) ────────────
+# ── Figure 07 : un pont étroit entre la partie et le tout (schéma) ────────────
 
 DATA_7 = '''def bridge_part_whole(lang: str) -> dict:
     """Libellés du schéma partie-tout : les deux cartes, le lien central et les deux
@@ -614,7 +614,7 @@ def build_figure(t: dict, lang: str) -> Figure:
 build_figure(bridge_part_whole(LANG), LANG)'''
 
 
-# ── Figure 08 — trois garde-fous pour l'investisseur (schéma) ─────────────────
+# ── Figure 08 : trois garde-fous pour l'investisseur (schéma) ─────────────────
 
 DATA_8 = '''def three_guardrails(lang: str) -> list[tuple[str, str]]:
     """Les trois garde-fous de l'investisseur : (titre, précision), localisés.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Notebooks Colab du chapitre 13 — IA, automatisation et productivité.
+"""Notebooks Colab du chapitre 13 : IA, automatisation et productivité.
 
 Importe la boîte à outils ``nb_kit`` (format META + liste FIGURES) et écrit
 un notebook par figure dans le miroir ``nmlab-figures``. Convention « stricte » :
-une seule cellule code, fonctions typées + docstrings (voir ch18/19/20).
+une seule cellule code, fonctions typées + docstrings (voir build_notebooks.py).
 """
 
 import sys
@@ -20,10 +20,10 @@ META = dict(
 )
 DIR = "macro/12-ia-automatisation-productivite"
 
-PALE = "#c9d4e7"   # barre « contexte » (avant / autres), façon ch20 fig02
+PALE = "#c9d4e7"   # barre « contexte » (avant / autres), comme dans « La croissance déjà anticipée », figure 3
 
 
-# ── Figure 01 — la productivité a accéléré (FRED OPHNFB, en direct) ───────────
+# ── Figure 01 : la productivité a accéléré (FRED OPHNFB, en direct) ───────────
 
 DATA_01 = '''from pandas import Series
 
@@ -130,7 +130,7 @@ def build_figure(productivity: Series, pace: dict[int, float], last_year: int, l
 build_figure(productivity, pace, last_year, LANG)'''
 
 
-# ── Figure 02 — le chiffre qui affole, remis à l'échelle (embarqué, log) ──────
+# ── Figure 02 : le chiffre qui affole, remis à l'échelle (embarqué, log) ──────
 
 DATA_02 = '''def layoffs() -> tuple[list[float], list[float]]:
     """Deux ordres de grandeur, en emplois par mois : suppressions « attribuées à l'IA »
@@ -193,7 +193,7 @@ def build_figure(positions: list[float], values: list[float], lang: str) -> Figu
 build_figure(positions, values, LANG)'''
 
 
-# ── Figure 03 — l'IA vs la bulle internet (embarqué, 2 barres) ────────────────
+# ── Figure 03 : l'IA vs la bulle internet (embarqué, 2 barres) ────────────────
 
 DATA_03 = f'''def it_share() -> list[float]:
     """Part de la croissance du PIB américain due à l'investissement en informatique
@@ -257,7 +257,7 @@ def build_figure(shares: list[float], lang: str) -> Figure:
 build_figure(shares, LANG)'''
 
 
-# ── Figure 04 — le taux censé avoir doublé le rythme de la productivité (embarqué) ─────────
+# ── Figure 04 : le taux censé avoir doublé le rythme de la productivité (embarqué) ─────────
 
 DATA_04 = '''def adoption() -> list[float]:
     """Grandes entreprises américaines : moins de 10 % prévoient d'utiliser l'IA au
@@ -319,7 +319,7 @@ def build_figure(adoption_rates: list[float], lang: str) -> Figure:
 build_figure(adoption_rates, LANG)'''
 
 
-# ── Figure 05 — six études, une même prudence (schéma) ────────────────────────
+# ── Figure 05 : six études, une même prudence (schéma) ────────────────────────
 
 DATA_05 = '''def studies(lang: str) -> list[tuple[str, str, str]]:
     """Les six travaux du dossier : (nom, couleur de la pastille, résultat en une ligne).
@@ -390,7 +390,7 @@ def build_figure(rows: list[tuple[str, str, str]], lang: str) -> Figure:
 build_figure(studies(LANG), LANG)'''
 
 
-# ── Figure 06 — le crédit privé se rue sur l'IA (embarqué, deux panneaux) ─────
+# ── Figure 06 : le crédit privé se rue sur l'IA (embarqué, deux panneaux) ─────
 
 DATA_06 = '''def credit() -> tuple[list[float], list[float]]:
     """Deux mesures du crédit privé à l'IA (BRI, janv. 2026), embarquées :

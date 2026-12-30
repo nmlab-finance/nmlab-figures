@@ -1,4 +1,4 @@
-"""Style NMLab pour matplotlib — reproduit le design system des figures de nmlab.io.
+"""Style NMLab pour matplotlib : reproduit le design system des figures de nmlab.io.
 
 Usage (Colab ou local) :
 
@@ -12,7 +12,7 @@ Usage (Colab ou local) :
     nm.footer(fig, "Note de bas de figure. Source : FRED.")
 
 Module partagé par tous les notebooks Colab du dépôt. Code sous licence MIT
-— © 2026 NMLab (nmlab.io).
+© 2026 NMLab (nmlab.io).
 """
 
 from __future__ import annotations
@@ -167,7 +167,7 @@ def footer(fig: Figure, note: str | None = None, signature: bool = True) -> None
 
 def blank_axes(fig: Figure) -> Axes:
     """Toile plein cadre en coordonnées PIXELS (origine bas-gauche, y vers le haut),
-    sans axes ni grille — pour les figures-schémas (cartes, encadrés).
+    sans axes ni grille : pour les figures-schémas (cartes, encadrés).
 
     1 unité de données = 1 pixel dans les deux directions, donc les coins arrondis
     de ``card`` restent circulaires sans avoir à forcer l'aspect.

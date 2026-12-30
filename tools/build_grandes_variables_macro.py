@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 4 — Les grandes variables macro (panorama).
+"""Génère les notebooks du chapitre 4 : Les grandes variables macro (panorama).
 
 Deux figures de données FRED en direct (fig03 croissance/bénéfices, fig06 exemple réel
 inflation/Fed → live=True) ; les neuf autres sont des schémas ou un diagramme
 illustratif à valeurs EMBARQUÉES (live=False). Convention « strict » : une seule
-cellule code, fonctions typées + docstrings — load_*() puis build_figure(...) -> Figure ;
+cellule code, fonctions typées + docstrings : load_*() puis build_figure(...) -> Figure ;
 LABELS={"fr":…,"en":…} ; LANG.
 """
 
@@ -23,7 +23,7 @@ META = dict(
 DIR = "macro/04-grandes-variables-macro"
 
 
-# ── Figure 01 — « les bonnes nouvelles sont de mauvaises nouvelles » (schéma) ──
+# ── Figure 01 : « les bonnes nouvelles sont de mauvaises nouvelles » (schéma) ──
 
 DATA_1 = '''def reasoning_chain(lang: str) -> list[str]:
     """Les six maillons du raisonnement de marché, dans l'ordre, localisés.
@@ -84,7 +84,7 @@ def build_figure(steps: list[str], lang: str) -> Figure:
 build_figure(reasoning_chain(LANG), LANG)'''
 
 
-# ── Figure 02 — le tableau de bord : la fraction + six cadrans (schéma) ────────
+# ── Figure 02 : le tableau de bord : la fraction + six variables (schéma) ────────
 
 DATA_2 = '''def dashboard_cards(lang: str) -> list[tuple[str, str]]:
     """Les six variables (titre, description) dans l'ordre de lecture, localisées.
@@ -177,7 +177,7 @@ def build_figure(cards: list[tuple[str, str]], lang: str) -> Figure:
 build_figure(dashboard_cards(LANG), LANG)'''
 
 
-# ── Figure 03 — la croissance nourrit les bénéfices (FRED en direct) ──────────
+# ── Figure 03 : la croissance nourrit les bénéfices (FRED en direct) ──────────
 
 DATA_3 = '''from pandas import Series
 
@@ -258,7 +258,7 @@ def build_figure(gdp: Series, profits: Series, recessions: Series, lang: str) ->
 build_figure(gdp, profits, recessions, LANG)'''
 
 
-# ── Figure 04 — l'inflation à double visage (schéma à deux cartes + bandeau) ───
+# ── Figure 04 : l'inflation à double visage (schéma à deux cartes + bandeau) ───
 
 DATA_4 = '''def inflation_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
     """Les deux visages de l'inflation : (titre, couleur, puces), localisés ; chaque puce
@@ -330,7 +330,7 @@ def build_figure(cards: list, lang: str) -> Figure:
 build_figure(inflation_cards(LANG), LANG)'''
 
 
-# ── Figure 05 — la gravité des taux (barres illustratives, valeurs embarquées) ─
+# ── Figure 05 : la gravité des taux (barres illustratives, valeurs embarquées) ─
 
 DATA_5 = '''def rate_impacts() -> list[float]:
     """Impact indicatif (ordre de grandeur) d'une hausse de 1 point de taux sur le prix,
@@ -397,7 +397,7 @@ def build_figure(impacts: list[float], lang: str) -> Figure:
 build_figure(impacts, LANG)'''
 
 
-# ── Figure 06 — l'exemple réel 2020-2026 (FRED en direct) ───────────────────────
+# ── Figure 06 : l'exemple réel 2020-2026 (FRED en direct) ───────────────────────
 
 DATA_6 = '''from pandas import Series
 
@@ -504,7 +504,7 @@ def build_figure(inflation: Series, fedrate: Series, lang: str) -> Figure:
 build_figure(inflation, fedrate, LANG)'''
 
 
-# ── Figure 07 — une même nouvelle, deux canaux opposés (schéma) ───────────────
+# ── Figure 07 : une même nouvelle, deux canaux opposés (schéma) ───────────────
 
 DATA_7 = '''def two_channels(lang: str) -> tuple[str, str, list, list]:
     """Le rapport (titre, sous-titre) et les deux canaux (titre, couleur, lignes), localisés.
@@ -587,7 +587,7 @@ def build_figure(payload: tuple, lang: str) -> Figure:
 build_figure(two_channels(LANG), LANG)'''
 
 
-# ── Figure 08 — le monde extérieur : change et pétrole (schéma à deux cartes) ──
+# ── Figure 08 : le monde extérieur : change et pétrole (schéma à deux cartes) ──
 
 DATA_8 = '''def outside_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
     """Les deux variables extérieures : (titre, couleur, puces), localisées ; chaque puce est
@@ -654,7 +654,7 @@ def build_figure(cards: list, lang: str) -> Figure:
 build_figure(outside_cards(LANG), LANG)'''
 
 
-# ── Figure 09 — la boucle des six cadrans (schéma circulaire) ─────────────────
+# ── Figure 09 : la boucle des six variables (schéma circulaire) ─────────────────
 
 DATA_9 = '''def loop_nodes(lang: str) -> list[tuple[str, str]]:
     """Les six variables en boucle, dans le sens horaire depuis le haut : (libellé, couleur).
@@ -712,7 +712,7 @@ def build_figure(nodes: list[tuple[str, str]], lang: str) -> Figure:
 build_figure(loop_nodes(LANG), LANG)'''
 
 
-# ── Figure 10 — la surprise, pas le niveau (schéma à deux droites graduées) ────
+# ── Figure 10 : la surprise, pas le niveau (schéma à deux droites graduées) ────
 
 DATA_10 = '''def surprise_panels(lang: str) -> list[dict]:
     """Deux rapports imaginaires : structure (consensus, publié, couleur, sens) + textes localisés.
@@ -803,7 +803,7 @@ def build_figure(panels: list[dict], lang: str) -> Figure:
 build_figure(surprise_panels(LANG), LANG)'''
 
 
-# ── Figure 11 — trois réflexes à emporter (schéma à trois cartes numérotées) ──
+# ── Figure 11 : trois réflexes à emporter (schéma à trois cartes numérotées) ──
 
 DATA_11 = '''def reflex_cards(lang: str) -> list[tuple[str, str, str, list[str]]]:
     """Les trois réflexes : (numéro, couleur, titre, lignes de texte), localisés.

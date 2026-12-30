@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 11 — « La croissance économique et son poids sur vos rendements ».
+"""Notebooks du chapitre 11 : « La croissance économique et son poids sur vos rendements ».
 
 Sept figures : deux séries FRED en direct (PIB réel par habitant ; part des profits),
 une trajectoire de composé calculée, et quatre figures à données EMBARQUÉES (non-FRED :
@@ -15,7 +15,7 @@ import nb_kit
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 01 — le pays qui devait dépasser l'Amérique (données embarquées)
+# Figure 01 : le pays qui devait dépasser l'Amérique (données embarquées)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_01 = '''import json
@@ -92,7 +92,7 @@ build_figure(years, share, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 02 — la marée invisible : PIB réel par habitant (FRED en direct)
+# Figure 02 : la marée invisible : PIB réel par habitant (FRED en direct)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_02 = '''from pandas import Series
@@ -170,7 +170,7 @@ build_figure(gdppc, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 03 — la puissance du composé (schéma calculé, éditable)
+# Figure 03 : la puissance du composé (schéma calculé, éditable)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_03 = '''def load_compounding() -> tuple[list[int], list[tuple[float, list[float]]]]:
@@ -229,7 +229,7 @@ build_figure(years, paths, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 04 — d'où vient le rendement des actions (données embarquées)
+# Figure 04 : d'où vient le rendement des actions (données embarquées)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_04 = '''def return_decomposition() -> list[float]:
@@ -288,7 +288,7 @@ build_figure(components, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 05 — la dilution (données embarquées, barres + flèche)
+# Figure 05 : la dilution (données embarquées, barres + flèche)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_05 = '''def dilution_gap() -> list[float]:
@@ -355,7 +355,7 @@ build_figure(bars, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 06 — neuf décennies : le lien introuvable (nuage embarqué)
+# Figure 06 : neuf décennies : le lien introuvable (nuage embarqué)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_06 = '''def decade_points() -> list[tuple[str, float, float, float, float]]:
@@ -432,7 +432,7 @@ build_figure(points, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 07 — la part des profits (FRED en direct : CPATAX / GDP)
+# Figure 07 : la part des profits (FRED en direct : CPATAX / GDP)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_07 = '''from pandas import Series
@@ -529,6 +529,8 @@ FIGURES = [
     dict(name="fig01-japon-etats-unis",
          fig_fr="Le pays qui devait dépasser l'Amérique",
          fig_en="The country that was meant to overtake America",
+         run=("la figure se régénère avec les **données de la Banque mondiale**, chargées en direct",
+              "rebuild the figure from **World Bank data**, loaded live"),
          live=True, data=DATA_01, fig=FIG_01),
     dict(name="fig02-croissance-invisible",
          fig_fr="La croissance que personne ne voit",

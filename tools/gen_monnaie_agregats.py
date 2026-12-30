@@ -3,7 +3,7 @@
 
 Le code de production vit dans ~/cms-workspace/ch2526/figs.py et lit des CSV
 locaux ; on le transpose ici en cellules autonomes qui rechargent les séries
-depuis FRED (ou la BCE pour M3) — ou embarquent les points quand la source
+depuis FRED (ou la BCE pour M3) : ou embarquent les points quand la source
 n'est pas rejouable.
 """
 import sys, os, re, inspect
@@ -14,11 +14,11 @@ import nb_kit
 import figs as F
 
 META = {
- "25": dict(num="22", title_fr="Masse monétaire M1, M2 : ce que ces agrégats mesurent vraiment",
+ "agregats": dict(num="22", title_fr="Masse monétaire M1, M2 : ce que ces agrégats mesurent vraiment",
             title_en="Money Supply M1, M2: What These Aggregates Really Measure",
             slug_fr="masse-monetaire-m1-m2", slug_en="money-supply-m1-m2",
             dir="macro/22-masse-monetaire-m1-m2"),
- "26": dict(num="23", title_fr="La théorie quantitative de la monnaie (MV = PQ) : relier monnaie, prix et activité",
+ "quantitative": dict(num="23", title_fr="La théorie quantitative de la monnaie (MV = PQ) : relier monnaie, prix et activité",
             title_en="The Quantity Theory of Money (MV = PQ): Linking Money, Prices and Activity",
             slug_fr="theorie-quantitative-monnaie-mv-pq", slug_en="quantity-theory-of-money",
             dir="macro/23-theorie-quantitative-monnaie"),
@@ -54,33 +54,33 @@ def T(d: dict, lang: str):
     return d[lang]'''
 
 SPEC = [
- ("c25_01", "25", "fig01-saut-m1", "Le mois où M1 a triplé par simple reclassement",
+ ("agregats_01", "agregats", "fig01-saut-m1", "Le mois où M1 a triplé par simple reclassement",
   "The month M1 tripled by mere reclassification", True),
- ("c25_02", "25", "fig02-poupees-russes", "Les poupées russes de la monnaie",
+ ("agregats_02", "agregats", "fig02-poupees-russes", "Les poupées russes de la monnaie",
   "The nesting dolls of money", False),
- ("c25_03", "25", "fig03-anatomie-m2", "L'anatomie de M2",
+ ("agregats_03", "agregats", "fig03-anatomie-m2", "L'anatomie de M2",
   "The anatomy of M2", True),
- ("c25_04", "25", "fig04-deux-continents", "Mêmes lettres, contenus différents",
+ ("agregats_04", "agregats", "fig04-deux-continents", "Mêmes lettres, contenus différents",
   "Same letters, different contents", False),
- ("c25_05", "25", "fig05-frontieres-mouvantes", "Les frontières bougent",
+ ("agregats_05", "agregats", "fig05-frontieres-mouvantes", "Les frontières bougent",
   "The borders move", False),
- ("c25_06", "25", "fig06-dedans-dehors", "Où s'arrête la monnaie",
+ ("agregats_06", "agregats", "fig06-dedans-dehors", "Où s'arrête la monnaie",
   "Where money stops", False),
- ("c25_07", "25", "fig07-croissance-agregats", "La croissance des agrégats varie fortement",
+ ("agregats_07", "agregats", "fig07-croissance-agregats", "La croissance des agrégats varie fortement",
   "The growth of the aggregates varies widely", True),
- ("c26_01", "26", "fig01-equation-mvpq", "L'équation des échanges, décomposée",
+ ("quantitative_01", "quantitative", "fig01-equation-mvpq", "L'équation des échanges, décomposée",
   "The equation of exchange, unpacked", False),
- ("c26_02", "26", "fig02-identite", "L'identité qui ne peut pas être fausse",
+ ("quantitative_02", "quantitative", "fig02-identite", "L'identité qui ne peut pas être fausse",
   "The identity that cannot be false", False),
- ("c26_03", "26", "fig03-trois-hypotheses", "Trois hypothèses font la théorie",
+ ("quantitative_03", "quantitative", "fig03-trois-hypotheses", "Trois hypothèses font la théorie",
   "Three assumptions make the theory", False),
- ("c26_04", "26", "fig04-monnaie-prix-long-terme", "Monnaie et prix sur le long terme",
+ ("quantitative_04", "quantitative", "fig04-monnaie-prix-long-terme", "Monnaie et prix sur le long terme",
   "Money and prices over the long run", True),
- ("c26_05", "26", "fig05-vitesse-m2", "La vitesse n\'est pas stable",
+ ("quantitative_05", "quantitative", "fig05-vitesse-m2", "La vitesse n\'est pas stable",
   "Velocity is not stable", True),
- ("c26_06", "26", "fig06-monetarisme", "Le monétarisme : inflation vaincue, outil abandonné",
+ ("quantitative_06", "quantitative", "fig06-monetarisme", "Le monétarisme : inflation vaincue, outil abandonné",
   "Monetarism: inflation beaten, tool abandoned", False),
- ("c26_07", "26", "fig07-money-inflation-2020", "Quand la monnaie passe dans les prix",
+ ("quantitative_07", "quantitative", "fig07-money-inflation-2020", "Quand la monnaie passe dans les prix",
   "When money passes into prices", True),
 ]
 

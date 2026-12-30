@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 17 — Climat et macroéconomie.
+"""Génère les notebooks du chapitre 17 : Climat et macroéconomie.
 
 Sources variées, souvent NON-FRED (température NASA, pertes Swiss Re, coûts IRENA,
 réserves McGlade & Ekins) → données EMBARQUÉES (live=False, valeurs lues sur la
 figure). Convention « strict » : une seule cellule code, fonctions typées + docstrings
-— load_*() puis build_figure(...) -> Figure ; LABELS={"fr":…,"en":…} ; LANG.
+load_*() puis build_figure(...) -> Figure ; LABELS={"fr":…,"en":…} ; LANG.
 """
 
 import sys
@@ -22,7 +22,7 @@ META = dict(
 DIR = "macro/16-climat-macroeconomie"
 
 
-# ── Figure 01 — anomalie de température mondiale (NASA GISTEMP, embarquée) ─────
+# ── Figure 01 : anomalie de température mondiale (NASA GISTEMP, embarquée) ─────
 
 DATA_1 = '''def load_temperature() -> tuple[list[int], list[float]]:
     """Anomalie de température moyenne mondiale (°C, base 1951-1980), valeurs annuelles
@@ -105,7 +105,7 @@ def build_figure(years: list[int], anomaly: list[float], lang: str) -> Figure:
 build_figure(years, anomaly, LANG)'''
 
 
-# ── Figure 02 — pertes assurées des catastrophes (Swiss Re / Munich Re) ───────
+# ── Figure 02 : pertes assurées des catastrophes (Swiss Re / Munich Re) ───────
 
 DATA_2 = '''def load_losses() -> list[float]:
     """Pertes assurées mondiales des catastrophes naturelles, corrigées de l'inflation
@@ -162,7 +162,7 @@ def build_figure(losses: list[float], lang: str) -> Figure:
 build_figure(losses, LANG)'''
 
 
-# ── Figure 03 — coût des renouvelables 2010 vs 2023 (IRENA) ───────────────────
+# ── Figure 03 : coût des renouvelables 2010 vs 2023 (IRENA) ───────────────────
 
 DATA_3 = '''def load_costs() -> tuple[list[float], list[float]]:
     """Coût moyen actualisé de l'électricité ($/MWh, LCOE), 2010 et 2023, pour le solaire
@@ -232,7 +232,7 @@ def build_figure(cost_2010: list[float], cost_2023: list[float], lang: str) -> F
 build_figure(cost_2010, cost_2023, LANG)'''
 
 
-# ── Figure 04 — les trois risques de Carney (schéma à trois cartes) ───────────
+# ── Figure 04 : les trois risques de Carney (schéma à trois cartes) ───────────
 
 DATA_4 = '''def risk_cards(lang: str) -> list[tuple[str, str, list[str]]]:
     """Les trois risques climatiques de Carney : (nom, couleur, lignes), localisés.
@@ -297,7 +297,7 @@ def build_figure(cards: list[tuple[str, str, list[str]]], lang: str) -> Figure:
 build_figure(risk_cards(LANG), LANG)'''
 
 
-# ── Figure 05 — la fourchette des coûts (barres horizontales) ─────────────────
+# ── Figure 05 : la fourchette des coûts (barres horizontales) ─────────────────
 
 DATA_5 = '''def cost_estimates(lang: str) -> list[tuple[str, float, str]]:
     """Estimations de perte de revenu/PIB dues au climat : (libellé, valeur %, type).
@@ -367,7 +367,7 @@ def build_figure(rows: list[tuple[str, float, str]], lang: str) -> Figure:
 build_figure(cost_estimates(LANG), LANG)'''
 
 
-# ── Figure 06 — le carbone imbrûlable (barres empilées) ───────────────────────
+# ── Figure 06 : le carbone imbrûlable (barres empilées) ───────────────────────
 
 DATA_6 = '''def load_reserves() -> tuple[list[float], list[float]]:
     """Réserves fossiles connues (%) réparties en part « brûlable » (< 2 °C) et part

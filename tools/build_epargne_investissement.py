@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les notebooks Colab du chapitre 16 — Épargne et investissement.
+"""Génère les notebooks Colab du chapitre 16 : Épargne et investissement.
 
 Importe nb_kit, définit META + FIGURES (une cellule code par figure : load_*/
 build_figure typés), rend les PNG (test_all) et écrit les .ipynb (build_all).
@@ -20,7 +20,7 @@ META = dict(
 DIR = "macro/15-epargne-investissement"
 
 
-# ── Figure 01 — taux d'épargne des ménages (PSAVERT, FRED en direct) ──────────
+# ── Figure 01 : taux d'épargne des ménages (PSAVERT, FRED en direct) ──────────
 
 DATA_1 = '''from pandas import Series
 
@@ -98,7 +98,7 @@ def build_figure(saving: Series, lang: str) -> Figure:
 build_figure(saving, LANG)'''
 
 
-# ── Figure 02 — taux d'épargne par tranche de patrimoine (embarqué) ───────────
+# ── Figure 02 : taux d'épargne par tranche de patrimoine (embarqué) ───────────
 
 DATA_2 = '''def saving_by_bracket() -> list[float]:
     """Taux d'épargne par tranche de patrimoine aux États-Unis (1983-2019), en % du revenu
@@ -155,7 +155,7 @@ def build_figure(rates: list[float], lang: str) -> Figure:
 build_figure(rates, LANG)'''
 
 
-# ── Figure 03 — la chute du taux neutre (embarqué) ────────────────────────────
+# ── Figure 03 : la chute du taux neutre (embarqué) ────────────────────────────
 
 DATA_3 = '''def neutral_rate_fall() -> list[float]:
     """Baisse du taux d'intérêt neutre sur une génération, en points de base : taux neutre
@@ -212,7 +212,7 @@ def build_figure(fall: list[float], lang: str) -> Figure:
 build_figure(fall, LANG)'''
 
 
-# ── Figure 04 — investissement UE vs États-Unis (embarqué, barres groupées) ───
+# ── Figure 04 : investissement UE vs États-Unis (embarqué, barres groupées) ───
 
 DATA_4 = '''def investment_shares() -> tuple[list[float], list[float]]:
     """Investissement en % du PIB (2025), UE vs États-Unis, sur deux postes : logement et
@@ -290,7 +290,7 @@ def build_figure(eu: list[float], us: list[float], lang: str) -> Figure:
 build_figure(eu, us, LANG)'''
 
 
-# ── Figure 05 — le besoin d'investissement de l'Europe (embarqué) ─────────────
+# ── Figure 05 : le besoin d'investissement de l'Europe (embarqué) ─────────────
 
 DATA_5 = '''def europe_investment_need() -> list[float]:
     """Besoin d'investissement annuel supplémentaire de l'UE, en milliards d'euros : chiffrage

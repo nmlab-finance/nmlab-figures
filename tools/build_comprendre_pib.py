@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 9 — Comprendre le PIB.
+"""Génère les notebooks du chapitre 9 : Comprendre le PIB.
 
 Convention « strict » : une seule cellule code par notebook, fonctions typées et
 documentées (``load_*()`` puis ``build_figure(...) -> Figure``), bilingue via ``LANG``.
-Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes ch18/19/20 de
+Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes de
 build_notebooks.py (chargement FRED, aires, barres, cartes, note dynamique)."""
 
 import sys
@@ -20,7 +20,7 @@ META = dict(
 DIR = "macro/08-comprendre-pib"
 
 
-# ── Figure 01 — un siècle de PIB nominal (FRED GDPA, log, en direct) ───────────
+# ── Figure 01 : un siècle de PIB nominal (FRED GDPA, log, en direct) ───────────
 
 DATA_1 = '''from pandas import Series
 
@@ -104,7 +104,7 @@ def build_figure(gdp: Series, lang: str) -> Figure:
 build_figure(gdp, LANG)'''
 
 
-# ── Figure 02 — la valeur ajoutée, étage par étage (schéma) ───────────────────
+# ── Figure 02 : la valeur ajoutée, étage par étage (schéma) ───────────────────
 
 DATA_2 = '''def value_chain(lang: str) -> dict:
     """Les libellés localisés de la chaîne blé → farine → baguette et de ses encarts.
@@ -190,7 +190,7 @@ def text_sum(chain: dict) -> str:
 build_figure(chain, LANG)'''
 
 
-# ── Figure 03 — trois routes, un même sommet (schéma en colonnes) ─────────────
+# ── Figure 03 : trois routes, un même sommet (schéma en colonnes) ─────────────
 
 DATA_3 = '''def approaches(lang: str) -> list:
     """Les trois routes du PIB, chaque colonne = (titre, [(libellé, couleur, poids)…]).
@@ -273,7 +273,7 @@ def build_figure(columns: list, lang: str) -> Figure:
 build_figure(columns, LANG)'''
 
 
-# ── Figure 04 — pour 100 dollars de PIB (FRED, barres horizontales, en direct) ─
+# ── Figure 04 : pour 100 dollars de PIB (FRED, barres horizontales, en direct) ─
 
 DATA_4 = '''from pandas import Series
 
@@ -346,7 +346,7 @@ def build_figure(weights: list[float], lang: str) -> Figure:
 build_figure(weights, LANG)'''
 
 
-# ── Figure 05 — un même PIB, trois lectures (FRED GDPC1, barres groupées) ──────
+# ── Figure 05 : un même PIB, trois lectures (FRED GDPC1, barres groupées) ──────
 
 DATA_5 = '''from pandas import DataFrame
 
@@ -429,7 +429,7 @@ def build_figure(readings: "DataFrame", lang: str) -> Figure:
 build_figure(readings, LANG)'''
 
 
-# ── Figure 06 — deux classements, deux histoires (FMI, embarqué) ──────────────
+# ── Figure 06 : deux classements, deux histoires (FMI, embarqué) ──────────────
 
 DATA_6 = '''def imf_rankings(lang: str) -> dict:
     """PIB total et PIB par habitant 2024 (FMI, WEO avril 2026), valeurs lues, non-FRED.
@@ -510,7 +510,7 @@ def build_figure(rankings: dict, lang: str) -> Figure:
 build_figure(rankings, LANG)'''
 
 
-# ── Figure 07 — l'œil du PIB : dans / hors du champ (schéma deux colonnes) ─────
+# ── Figure 07 : l'œil du PIB : dans / hors du champ (schéma deux colonnes) ─────
 
 DATA_7 = '''def scope(lang: str) -> tuple:
     """Deux colonnes : (en-tête, couleur, cinq cartes) pour ce qui est dans / hors du PIB.
@@ -587,7 +587,7 @@ def build_figure(columns: tuple, lang: str) -> Figure:
 build_figure(columns, LANG)'''
 
 
-# ── Figure 08 — la part des profits dans le PIB (FRED CP/GDP, en direct) ───────
+# ── Figure 08 : la part des profits dans le PIB (FRED CP/GDP, en direct) ───────
 
 DATA_8 = '''from pandas import Series
 

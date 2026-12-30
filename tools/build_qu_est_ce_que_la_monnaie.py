@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 21 — « Qu'est-ce que la monnaie ? Origines et fonctions ».
+"""Notebooks du chapitre 21 : « Qu'est-ce que la monnaie ? Origines et fonctions ».
 
 Huit figures, toutes des schémas conceptuels éditables (aucune série FRED en direct) :
 timeline, cartes, tableau, T-comptes et barres d'agrégats. Chaque notebook = une seule
@@ -13,7 +13,7 @@ import nb_kit
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 01 — six mois sans banques : la grève bancaire irlandaise de 1970
+# Figure 01 : six mois sans banques : la grève bancaire irlandaise de 1970
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_1 = '''def strike_cards(lang: str) -> list[tuple[str, str]]:
@@ -98,7 +98,7 @@ build_figure(strike_cards(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 02 — trois fonctions, trois épreuves
+# Figure 02 : trois fonctions, trois épreuves
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_2 = '''def function_panels(lang: str) -> list[str]:
@@ -190,7 +190,7 @@ build_figure(function_panels(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 03 — quatre jalons, quatre voies vers la monnaie
+# Figure 03 : quatre jalons, quatre voies vers la monnaie
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_3 = '''def milestones(lang: str) -> list[tuple[str, str, str, str]]:
@@ -263,7 +263,7 @@ build_figure(milestones(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 04 — billet, dépôt, carte, réserves : un tableau comparatif
+# Figure 04 : billet, dépôt, carte, réserves : un tableau comparatif
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_4 = '''def money_table(lang: str) -> tuple[list[str], list[str], list[list[str]]]:
@@ -344,7 +344,7 @@ build_figure(money_table(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 05 — pourquoi 1 € en vaut toujours 1 € (parité au pair)
+# Figure 05 : pourquoi 1 € en vaut toujours 1 € (parité au pair)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_5 = '''def parity_pillars(lang: str) -> list[tuple[str, str]]:
@@ -423,7 +423,7 @@ build_figure(parity_pillars(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 06 — un paiement déplace la monnaie, il n'en crée pas
+# Figure 06 : un paiement déplace la monnaie, il n'en crée pas
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_6 = '''def transfer_sides(lang: str) -> tuple[dict, dict]:
@@ -498,7 +498,7 @@ build_figure(transfer_sides(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 07 — le prêt crée le dépôt, pas la richesse (T-comptes)
+# Figure 07 : le prêt crée le dépôt, pas la richesse (T-comptes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_7 = '''def loan_stages(lang: str) -> list[dict]:
@@ -589,7 +589,7 @@ build_figure(loan_stages(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 08 — M1, M2, M3 : des agrégats emboîtés + frise de l'euro numérique
+# Figure 08 : M1, M2, M3 : des agrégats emboîtés + frise de l'euro numérique
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_8 = '''def aggregates(lang: str) -> tuple[list[dict], list[tuple[str, str]]]:

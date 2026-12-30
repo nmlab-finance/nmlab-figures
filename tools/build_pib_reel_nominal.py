@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 10 — PIB réel et PIB nominal.
+"""Génère les notebooks du chapitre 10 : PIB réel et PIB nominal.
 
 Convention « strict » : une seule cellule code par notebook, fonctions typées et
 documentées (``load_*()`` puis ``build_figure(...) -> Figure``), bilingue via ``LANG``.
-Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes ch18/19/20 de
+Voir ~/cms-workspace/nmlab-figures-tools/nb_kit.py et les recettes de
 build_notebooks.py (chargement FRED, aires, barres, cartes, note dynamique)."""
 
 import sys
@@ -20,7 +20,7 @@ META = dict(
 DIR = "macro/09-pib-reel-nominal"
 
 
-# ── Figure 01 — la récession invisible de 1974 (FRED GDPA/GDPCA, en direct) ────
+# ── Figure 01 : la récession invisible de 1974 (FRED GDPA/GDPCA, en direct) ────
 
 DATA_1 = '''from pandas import Series
 
@@ -103,7 +103,7 @@ def build_figure(years: list[int], nominal: list[float], real: list[float], lang
 build_figure(years, nominal_growth, real_growth, LANG)'''
 
 
-# ── Figure 02 — un même « +5 % », trois économies (barres empilées, embarqué) ──
+# ── Figure 02 : un même « +5 % », trois économies (barres empilées, embarqué) ──
 
 DATA_2 = '''def load_decompositions() -> tuple[list[float], list[float]]:
     """Trois lectures stylisées d'une même croissance nominale de +5 % : volumes (croissance
@@ -189,7 +189,7 @@ def build_figure(volumes: list[float], prices: list[float], lang: str) -> Figure
 build_figure(volumes, prices, LANG)'''
 
 
-# ── Figure 03 — un siècle de PIB (FRED GDPA/GDPCA, log, en direct) ────────────
+# ── Figure 03 : un siècle de PIB (FRED GDPA/GDPCA, log, en direct) ────────────
 
 DATA_3 = '''from pandas import Series
 
@@ -285,7 +285,7 @@ def build_figure(nominal: Series, real: Series, lang: str) -> Figure:
 build_figure(nominal, real, LANG)'''
 
 
-# ── Figure 04 — « en volume », mais aux prix de quelle année ? (cartes) ────────
+# ── Figure 04 : « en volume », mais aux prix de quelle année ? (cartes) ────────
 
 DATA_4 = '''def toy_economy(lang: str) -> dict:
     """Contenu localisé du schéma « économie-jouet » à deux produits (baguettes, ordinateurs) :
@@ -364,7 +364,7 @@ def build_figure(economy: dict, lang: str) -> Figure:
 build_figure(economy, LANG)'''
 
 
-# ── Figure 05 — Japon : nominal plat, volumes en hausse (FRED, en direct) ──────
+# ── Figure 05 : Japon : nominal plat, volumes en hausse (FRED, en direct) ──────
 
 DATA_5 = '''from pandas import Series
 
@@ -454,7 +454,7 @@ def build_figure(nominal: Series, real: Series, lang: str) -> Figure:
 build_figure(japan_nominal, japan_real, LANG)'''
 
 
-# ── Figure 06 — la dette qui fond (FRED GFDGDPA188S, aire, en direct) ─────────
+# ── Figure 06 : la dette qui fond (FRED GFDGDPA188S, aire, en direct) ─────────
 
 DATA_6 = '''from pandas import Series
 
@@ -531,7 +531,7 @@ def build_figure(debt: Series, lang: str) -> Figure:
 build_figure(debt, LANG)'''
 
 
-# ── Figure 07 — l'épargnant nominal/réel (intérêts composés, embarqué) ────────
+# ── Figure 07 : l'épargnant nominal/réel (intérêts composés, embarqué) ────────
 
 DATA_7 = '''def load_savings() -> dict:
     """Trajectoires de 100 € placés à 6 %/an sur 25 ans : valeur nominale et pouvoir d'achat
@@ -613,7 +613,7 @@ def build_figure(savings: dict, lang: str) -> Figure:
 build_figure(savings, LANG)'''
 
 
-# ── Figure 08 — cinq réflexes réel/nominal (cartes empilées) ──────────────────
+# ── Figure 08 : cinq réflexes réel/nominal (cartes empilées) ──────────────────
 
 DATA_8 = '''def reflexes(lang: str) -> list[tuple[str, str, str]]:
     """Les cinq réflexes de lecture réel/nominal : (titre, sous-titre, couleur du liseré).

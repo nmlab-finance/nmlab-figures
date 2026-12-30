@@ -5,7 +5,7 @@
   build_notebooks.py --test   → exécute les cellules code (fr+en), PNG dans ./out/
 
 Convention des notebooks (style « strict ») : une seule cellule code, structurée
-en fonctions typées et documentées — ``load_*()`` charge les données (série FRED
+en fonctions typées et documentées : ``load_*()`` charge les données (série FRED
 en direct, ou points embarqués pour un schéma) et ``build_figure(...) -> Figure``
 construit la figure. Le module partagé ``nmlab_style`` porte le design system.
 """
@@ -21,19 +21,19 @@ RAW = "https://raw.githubusercontent.com/nmlab-finance/nmlab-figures/main/nmlab_
 
 # Un chapitre = dossier de notebooks + méta pour la cellule d'introduction.
 CHAPTERS = {
-    "18": dict(
+    "fred": dict(
         dir="ateliers/decouvrir-fred",
         title_fr="Atelier données : découvrir FRED, l'entrepôt de la Réserve fédérale",
         title_en="Data Workshop: Discovering FRED, the Federal Reserve's Warehouse",
         slug_fr="atelier-donnees-decouvrir-fred",
         slug_en="data-workshop-discovering-fred"),
-    "19": dict(
+    "python": dict(
         dir="ateliers/premier-script-python",
         title_fr="Premier script Python : charger une série FRED et la tracer en dix lignes",
         title_en="Your First Python Script: Load a FRED Series and Plot It in Ten Lines",
         slug_fr="premier-script-python-fred",
         slug_en="first-python-script-fred"),
-    "20": dict(
+    "anticipee": dict(
         dir="macro/17-croissance-deja-anticipee",
         title_fr="La croissance déjà anticipée : pourquoi elle est souvent dans les cours",
         title_en="Growth Already Anticipated: Why It's Often Already in the Price",
@@ -81,7 +81,7 @@ import nmlab_style as nm
 nm.setup()'''
 
 
-# ── Figure 01 — croissance du catalogue FRED (données embarquées) ─────────────
+# ── Figure 01 : croissance du catalogue FRED (données embarquées) ─────────────
 
 DATA_01 = '''def load_catalog() -> tuple[list[int], list[int]]:
     """Jalons du catalogue FRED (valeurs approchées), source : « The History of FRED »,
@@ -142,7 +142,7 @@ def build_figure(years: list[int], series_count: list[int], lang: str) -> Figure
 build_figure(years, series_count, LANG)'''
 
 
-# ── Figure 02 — chômage + bandes de récession NBER (FRED en direct) ───────────
+# ── Figure 02 : chômage + bandes de récession NBER (FRED en direct) ───────────
 
 DATA_02 = '''from pandas import Series
 
@@ -204,7 +204,7 @@ def build_figure(unemployment: Series, recessions: Series, lang: str) -> Figure:
 build_figure(unemployment, recessions, LANG)'''
 
 
-# ── Figure 03 — IPC : niveau vs variation sur un an (FRED en direct) ──────────
+# ── Figure 03 : IPC : niveau vs variation sur un an (FRED en direct) ──────────
 
 DATA_03 = '''from pandas import Series
 
@@ -281,7 +281,7 @@ def build_figure(cpi: Series, inflation: Series, lang: str) -> Figure:
 build_figure(cpi, inflation, LANG)'''
 
 
-# ── Figure 04 — la trousse de départ (schéma) ────────────────────────────────
+# ── Figure 04 : la trousse de départ (schéma) ────────────────────────────────
 
 DATA_04 = '''def starter_kit(lang: str) -> list[tuple[str, str]]:
     """Les sept codes FRED de la trousse de départ et leur description localisée.
@@ -329,7 +329,7 @@ def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
 build_figure(starter_kit(LANG), LANG)'''
 
 
-# ── Figure 05 — les cousins de FRED (schéma) ─────────────────────────────────
+# ── Figure 05 : les cousins de FRED (schéma) ─────────────────────────────────
 
 DATA_05 = '''def cousins(lang: str) -> list[tuple[str, str, list[str]]]:
     """Les trois familles de « cousins » de FRED : (nom, couleur, entrées), localisées.
@@ -387,12 +387,12 @@ build_figure(cousins(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Chapitre 19 — Premier script Python
+# Chapitre 19 : Premier script Python
 # ═════════════════════════════════════════════════════════════════════════════
 
-# ── Figure 19.01 — PIB réel (GDPC1) en aire (FRED en direct) ──────────────────
+# ── Figure 19.01 : PIB réel (GDPC1) en aire (FRED en direct) ──────────────────
 
-DATA_19_01 = '''from pandas import Series
+DATA_PYTHON_01 = '''from pandas import Series
 
 def load_gdp() -> Series:
     """PIB réel des États-Unis (GDPC1), en direct depuis FRED / U.S. real GDP, live from FRED."""
@@ -400,7 +400,7 @@ def load_gdp() -> Series:
 
 gdp = load_gdp()'''
 
-FIG_19_01 = '''import matplotlib.dates as mdates
+FIG_PYTHON_01 = '''import matplotlib.dates as mdates
 from matplotlib.figure import Figure
 
 LABELS = {
@@ -447,9 +447,9 @@ def build_figure(gdp: Series, lang: str) -> Figure:
 build_figure(gdp, LANG)'''
 
 
-# ── Figure 19.02 — glissement annuel du PIB (FRED en direct) ──────────────────
+# ── Figure 19.02 : glissement annuel du PIB (FRED en direct) ──────────────────
 
-DATA_19_02 = '''from pandas import Series
+DATA_PYTHON_02 = '''from pandas import Series
 
 def load_gdp_growth() -> Series:
     """Croissance du PIB réel sur un an / real GDP year-over-year growth.
@@ -459,7 +459,7 @@ def load_gdp_growth() -> Series:
 
 growth = load_gdp_growth()'''
 
-FIG_19_02 = '''import matplotlib.dates as mdates
+FIG_PYTHON_02 = '''import matplotlib.dates as mdates
 from matplotlib.figure import Figure
 
 LABELS = {
@@ -509,9 +509,9 @@ def build_figure(growth: Series, lang: str) -> Figure:
 build_figure(growth, LANG)'''
 
 
-# ── Figure 19.03 — PIB réel + bandes de récession NBER (FRED en direct) ───────
+# ── Figure 19.03 : PIB réel + bandes de récession NBER (FRED en direct) ───────
 
-DATA_19_03 = '''from pandas import Series
+DATA_PYTHON_03 = '''from pandas import Series
 
 def load_data() -> tuple[Series, Series]:
     """PIB réel (GDPC1) et indicateur de récession NBER (USREC), en direct de FRED.
@@ -522,7 +522,7 @@ def load_data() -> tuple[Series, Series]:
 
 gdp, recessions = load_data()'''
 
-FIG_19_03 = '''import matplotlib.dates as mdates
+FIG_PYTHON_03 = '''import matplotlib.dates as mdates
 from matplotlib.figure import Figure
 
 LABELS = {
@@ -568,9 +568,9 @@ def build_figure(gdp: Series, recessions: Series, lang: str) -> Figure:
 build_figure(gdp, recessions, LANG)'''
 
 
-# ── Figure 19.05 — pourquoi coder : trois pouvoirs (schéma) ───────────────────
+# ── Figure 19.05 : pourquoi coder : trois pouvoirs (schéma) ───────────────────
 
-DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
+DATA_PYTHON_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
     """Les trois pouvoirs du clavier : (nom, couleur, lignes), localisés.
     The three powers of the keyboard: (name, color, lines), localized."""
     if lang == "fr":
@@ -591,7 +591,7 @@ DATA_19_05 = '''def powers(lang: str) -> list[tuple[str, str, list[str]]]:
          ["the data in memory,", "all the computation", "in the world opens up"]),
     ]'''
 
-FIG_19_05 = '''from matplotlib.figure import Figure
+FIG_PYTHON_05 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(title="Pourquoi coder, après la souris",
@@ -626,7 +626,7 @@ build_figure(powers(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Chapitre 20 — La croissance déjà anticipée
+# Chapitre 20 : La croissance déjà anticipée
 # ═════════════════════════════════════════════════════════════════════════════
 
 # ── Chargeur partagé des données de Robert Shiller (CAPE) ─────────────────────
@@ -659,9 +659,9 @@ def load_shiller() -> DataFrame:
 shiller = load_shiller()'''
 
 
-# ── Figure 20.02 — la croissance facturée d'avance (modèle de Gordon) ─────────
+# ── Figure 20.02 : la croissance facturée d'avance (modèle de Gordon) ─────────
 
-DATA_20_02 = '''def gordon_prices() -> list[float]:
+DATA_ANTICIPEE_02 = '''def gordon_prices() -> list[float]:
     """Modèle de Gordon : Prix = dividende / (rendement exigé − croissance).
     Deux entreprises, même dividende (1 €), même rendement exigé (8 %),
     croissances attendues de 2 % et 6 %. / Gordon (1956): Price = D / (r − g)."""
@@ -670,7 +670,7 @@ DATA_20_02 = '''def gordon_prices() -> list[float]:
 
 prices = gordon_prices()'''
 
-FIG_20_02 = '''from matplotlib.figure import Figure
+FIG_ANTICIPEE_02 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
@@ -720,9 +720,9 @@ def build_figure(prices: list[float], lang: str) -> Figure:
 build_figure(prices, LANG)'''
 
 
-# ── Figure 20.03 — CAPE de départ vs rendement à 10 ans (Shiller en direct) ───
+# ── Figure 20.03 : CAPE de départ vs rendement à 10 ans (Shiller en direct) ───
 
-FIG_20_03 = '''import numpy as np
+FIG_ANTICIPEE_03 = '''import numpy as np
 from matplotlib.figure import Figure
 
 LABELS = {
@@ -782,9 +782,9 @@ def build_figure(shiller: "DataFrame", lang: str) -> Figure:
 build_figure(shiller, LANG)'''
 
 
-# ── Figure 20.04 — le CAPE de Shiller depuis 1881 (Shiller en direct) ─────────
+# ── Figure 20.04 : le CAPE de Shiller depuis 1881 (Shiller en direct) ─────────
 
-FIG_20_04 = '''from matplotlib.figure import Figure
+FIG_ANTICIPEE_04 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
@@ -838,9 +838,9 @@ def build_figure(shiller: "DataFrame", lang: str) -> Figure:
 build_figure(shiller, LANG)'''
 
 
-# ── Figure 20.05 — la récession attendue (schéma à deux cartes) ───────────────
+# ── Figure 20.05 : la récession attendue (schéma à deux cartes) ───────────────
 
-DATA_20_05 = '''def recession_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
+DATA_ANTICIPEE_05 = '''def recession_cards(lang: str) -> list[tuple[str, str, list[list[str]]]]:
     """Les deux volets de la surprise 2023 : (titre, couleur, paragraphes), localisés.
     The two sides of the 2023 surprise: (title, color, paragraphs), localized."""
     if lang == "fr":
@@ -861,7 +861,7 @@ DATA_20_05 = '''def recession_cards(lang: str) -> list[tuple[str, str, list[list
           ["+26%", "total return of the", "S&P 500", "(dividends reinvested)"]]),
     ]'''
 
-FIG_20_05 = '''from matplotlib.figure import Figure
+FIG_ANTICIPEE_05 = '''from matplotlib.figure import Figure
 
 LABELS = {
     "fr": dict(
@@ -954,9 +954,9 @@ build_figure(load_data(), LANG)'''
 
 # ── Assemblage ───────────────────────────────────────────────────────────────
 
-DIR_18 = CHAPTERS["18"]["dir"]
-DIR_19 = CHAPTERS["19"]["dir"]
-DIR_20 = CHAPTERS["20"]["dir"]
+DIR_FRED = CHAPTERS["fred"]["dir"]
+DIR_PYTHON = CHAPTERS["python"]["dir"]
+DIR_ANTICIPEE = CHAPTERS["anticipee"]["dir"]
 
 SHILLER_SRC = ("données de Robert Shiller (CAPE)", "Robert Shiller's data (CAPE)")
 
@@ -965,70 +965,70 @@ NOTEBOOKS = {
         TEMPLATE_MD,
         [SETUP, TEMPLATE_DATA, TEMPLATE_FIG],
     ),
-    # ── Chapitre 18 — Atelier données : découvrir FRED ───────────────────────
-    f"{DIR_18}/fig01-croissance-fred.ipynb": (
-        intro_md("18", "De 30 séries par modem à 845 000", "From 30 series by modem to 845,000"),
+    # ── Chapitre 18 : Atelier données : découvrir FRED ───────────────────────
+    f"{DIR_FRED}/fig01-croissance-fred.ipynb": (
+        intro_md("fred", "De 30 séries par modem à 845 000", "From 30 series by modem to 845,000"),
         [SETUP, DATA_01, FIG_01],
     ),
-    f"{DIR_18}/fig03-recession-bands.ipynb": (
-        intro_md("18", "Ce que vous saurez fabriquer en trois clics",
+    f"{DIR_FRED}/fig03-recession-bands.ipynb": (
+        intro_md("fred", "Ce que vous saurez fabriquer en trois clics",
                  "What you'll be able to make in three clicks"),
         [SETUP, DATA_02, FIG_02],
     ),
-    f"{DIR_18}/fig04-transformations.ipynb": (
-        intro_md("18", "La même série, deux histoires", "The same series, two stories"),
+    f"{DIR_FRED}/fig04-transformations.ipynb": (
+        intro_md("fred", "La même série, deux histoires", "The same series, two stories"),
         [SETUP, DATA_03, FIG_03],
     ),
-    f"{DIR_18}/fig05-trousse-depart.ipynb": (
-        intro_md("18", "La trousse de départ du macro-observateur",
+    f"{DIR_FRED}/fig05-trousse-depart.ipynb": (
+        intro_md("fred", "La trousse de départ du macro-observateur",
                  "The macro-watcher's starter kit", live=False),
         [SETUP, DATA_04, FIG_04],
     ),
-    f"{DIR_18}/fig07-cousins-fred.ipynb": (
-        intro_md("18", "FRED n'est pas seul : ses cousins", "FRED is not alone: its cousins",
+    f"{DIR_FRED}/fig07-cousins-fred.ipynb": (
+        intro_md("fred", "FRED n'est pas seul : ses cousins", "FRED is not alone: its cousins",
                  live=False),
         [SETUP, DATA_05, FIG_05],
     ),
-    # ── Chapitre 19 — Premier script Python ──────────────────────────────────
-    f"{DIR_19}/fig02-pib-reel.ipynb": (
-        intro_md("19", "Ce que produisent huit lignes de Python",
+    # ── Chapitre 19 : Premier script Python ──────────────────────────────────
+    f"{DIR_PYTHON}/fig02-pib-reel.ipynb": (
+        intro_md("python", "Ce que produisent huit lignes de Python",
                  "What eight lines of Python produce"),
-        [SETUP, DATA_19_01, FIG_19_01],
+        [SETUP, DATA_PYTHON_01, FIG_PYTHON_01],
     ),
-    f"{DIR_19}/fig04-glissement-annuel.ipynb": (
-        intro_md("19", "Une ligne de plus, une autre histoire", "One more line, another story"),
-        [SETUP, DATA_19_02, FIG_19_02],
+    f"{DIR_PYTHON}/fig04-glissement-annuel.ipynb": (
+        intro_md("python", "Une ligne de plus, une autre histoire", "One more line, another story"),
+        [SETUP, DATA_PYTHON_02, FIG_PYTHON_02],
     ),
-    f"{DIR_19}/fig05-bandes-recession.ipynb": (
-        intro_md("19", "Une boucle de plus, et le cycle apparaît",
+    f"{DIR_PYTHON}/fig05-bandes-recession.ipynb": (
+        intro_md("python", "Une boucle de plus, et le cycle apparaît",
                  "One more loop, and the cycle appears"),
-        [SETUP, DATA_19_03, FIG_19_03],
+        [SETUP, DATA_PYTHON_03, FIG_PYTHON_03],
     ),
-    f"{DIR_19}/fig01-pourquoi-coder.ipynb": (
-        intro_md("19", "Pourquoi coder, après la souris", "Why code, after the mouse",
+    f"{DIR_PYTHON}/fig01-pourquoi-coder.ipynb": (
+        intro_md("python", "Pourquoi coder, après la souris", "Why code, after the mouse",
                  live=False),
-        [SETUP, DATA_19_05, FIG_19_05],
+        [SETUP, DATA_PYTHON_05, FIG_PYTHON_05],
     ),
-    # ── Chapitre 20 — La croissance déjà anticipée ───────────────────────────
-    f"{DIR_20}/fig03-croissance-facturee.ipynb": (
-        intro_md("20", "La croissance espérée est facturée d'avance",
+    # ── Chapitre 20 : La croissance déjà anticipée ───────────────────────────
+    f"{DIR_ANTICIPEE}/fig03-croissance-facturee.ipynb": (
+        intro_md("anticipee", "La croissance espérée est facturée d'avance",
                  "Expected growth is billed upfront", live=False),
-        [SETUP, DATA_20_02, FIG_20_02],
+        [SETUP, DATA_ANTICIPEE_02, FIG_ANTICIPEE_02],
     ),
-    f"{DIR_20}/fig04-cape-rendement.ipynb": (
-        intro_md("20", "Plus vous payez cher, moins vous gagnez",
+    f"{DIR_ANTICIPEE}/fig04-cape-rendement.ipynb": (
+        intro_md("anticipee", "Plus vous payez cher, moins vous gagnez",
                  "The more you pay, the less you earn", source=SHILLER_SRC),
-        [SETUP, SHILLER_DATA, FIG_20_03],
+        [SETUP, SHILLER_DATA, FIG_ANTICIPEE_03],
     ),
-    f"{DIR_20}/fig05-cape-histoire.ipynb": (
-        intro_md("20", "Le futur est déjà, en grande partie, dans les cours",
+    f"{DIR_ANTICIPEE}/fig05-cape-histoire.ipynb": (
+        intro_md("anticipee", "Le futur est déjà, en grande partie, dans les cours",
                  "The future is already, largely, in the price", source=SHILLER_SRC),
-        [SETUP, SHILLER_DATA, FIG_20_04],
+        [SETUP, SHILLER_DATA, FIG_ANTICIPEE_04],
     ),
-    f"{DIR_20}/fig06-recession-attendue.ipynb": (
-        intro_md("20", "La récession que tout le monde attendait",
+    f"{DIR_ANTICIPEE}/fig06-recession-attendue.ipynb": (
+        intro_md("anticipee", "La récession que tout le monde attendait",
                  "The recession everyone was expecting", live=False),
-        [SETUP, DATA_20_05, FIG_20_05],
+        [SETUP, DATA_ANTICIPEE_05, FIG_ANTICIPEE_05],
     ),
 }
 

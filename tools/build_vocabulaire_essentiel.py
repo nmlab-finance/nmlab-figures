@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 5 — « Le vocabulaire essentiel de la macroéconomie financière ».
+"""Notebooks du chapitre 5 : « Le vocabulaire essentiel de la macroéconomie financière ».
 
 Douze figures reproductibles. Onze sont des schémas conceptuels éditables (cartes,
 frises, courbes stylisées, barres illustratives) et une seule charge une série FRED en
@@ -14,7 +14,7 @@ import nb_kit
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 01 — trois lignes, sept mots de passe (mur de jargon)
+# Figure 01 : trois lignes, sept mots de passe (mur de jargon)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_1 = '''def jargon(lang: str) -> tuple[str, list[str]]:
@@ -83,7 +83,7 @@ build_figure(quote, words, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 02 — un mot = un mécanisme plié
+# Figure 02 : un mot = un mécanisme plié
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_2 = '''def mechanism(lang: str) -> tuple[str, str, str, list[str]]:
@@ -145,7 +145,7 @@ build_figure(word, syllables, head, steps, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 03 — le niveau contre la variation (IPC, FRED en direct)
+# Figure 03 : le niveau contre la variation (IPC, FRED en direct)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_3 = '''from pandas import Series
@@ -229,7 +229,7 @@ build_figure(cpi, inflation, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 04 — le nominal affiche, le réel décide
+# Figure 04 : le nominal affiche, le réel décide
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_4 = '''def project(years: int = 25, rate: float = 0.03) -> dict:
@@ -302,7 +302,7 @@ build_figure(series, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 05 — le déficit baisse, la dette monte quand même (stock vs flux)
+# Figure 05 : le déficit baisse, la dette monte quand même (stock vs flux)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_5 = '''def load_country() -> dict:
@@ -380,7 +380,7 @@ build_figure(country, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 06 — les mots du cycle (courbe stylisée)
+# Figure 06 : les mots du cycle (courbe stylisée)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_6 = '''def cycle_curve() -> dict:
@@ -468,7 +468,7 @@ build_figure(curve, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 07 — le thermomètre des prix (échelle en cartes)
+# Figure 07 : le thermomètre des prix (échelle en cartes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_7 = '''def price_scale(lang: str) -> list[tuple[str, str, str]]:
@@ -532,7 +532,7 @@ build_figure(zones, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 08 — la volière : faucons, colombes et la boîte à outils
+# Figure 08 : la volière : faucons, colombes et la boîte à outils
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_8 = '''def aviary(lang: str) -> tuple[dict, dict, tuple[str, str]]:
@@ -608,7 +608,7 @@ build_figure(hawk, dove, tools, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 09 — la courbe des taux (deux courbes stylisées)
+# Figure 09 : la courbe des taux (deux courbes stylisées)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_9 = '''def yield_curves() -> dict:
@@ -681,7 +681,7 @@ build_figure(curves, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 10 — l'échelle des baisses (trajectoire boursière stylisée)
+# Figure 10 : l'échelle des baisses (trajectoire boursière stylisée)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_10 = '''def market_path() -> dict:
@@ -761,7 +761,7 @@ build_figure(path, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 11 — l'État et le monde (budget vs change, deux cartes)
+# Figure 11 : l'État et le monde (budget vs change, deux cartes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_11 = '''def state_world(lang: str) -> tuple[dict, dict]:
@@ -833,7 +833,7 @@ build_figure(left, right, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 12 — la même dépêche, dépliée (quatre mécanismes)
+# Figure 12 : la même dépêche, dépliée (quatre mécanismes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_12 = '''def dispatch_rows(lang: str) -> list[tuple[str, str]]:

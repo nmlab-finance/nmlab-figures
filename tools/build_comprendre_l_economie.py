@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 2 — Pourquoi comprendre l'économie.
+"""Génère les notebooks du chapitre 2 : Pourquoi comprendre l'économie.
 
 Toutes les figures sont des schémas ou des illustrations stylisées (aucune série
 FRED en direct, aucune photo) → données EMBARQUÉES (live=False). Convention
-« strict » : une seule cellule code, fonctions typées + docstrings — load_*()
+« strict » : une seule cellule code, fonctions typées + docstrings : load_*()
 puis build_figure(...) -> Figure ; LABELS={"fr":…,"en":…} ; LANG.
 """
 
@@ -22,7 +22,7 @@ META = dict(
 DIR = "macro/02-comprendre-l-economie"
 
 
-# ── Figure 01 — deux épargnants sur quinze ans (trajectoires simulées) ────────
+# ── Figure 01 : deux épargnants sur quinze ans (trajectoires simulées) ────────
 
 DATA_1 = '''import numpy as np
 from pandas import Series, date_range
@@ -123,7 +123,7 @@ def build_figure(immobile: Series, active: Series, lang: str) -> Figure:
 build_figure(immobile, active, LANG)'''
 
 
-# ── Figure 02 — la surprise, pas le niveau (schéma) ──────────────────────────
+# ── Figure 02 : la surprise, pas le niveau (schéma) ──────────────────────────
 
 DATA_2 = '''def surprise_scene(lang: str) -> dict:
     """Textes localisés du schéma « surprise vs niveau ».
@@ -224,7 +224,7 @@ def build_figure(scene: dict, lang: str) -> Figure:
 build_figure(surprise_scene(LANG), LANG)'''
 
 
-# ── Figure 03 — les quatre régimes macroéconomiques (schéma 2×2) ─────────────
+# ── Figure 03 : les quatre régimes macroéconomiques (schéma 2×2) ─────────────
 
 DATA_3 = '''def regime_quadrants(lang: str) -> list[dict]:
     """Les quatre régimes : position, couleurs et textes localisés.
@@ -328,7 +328,7 @@ def build_figure(quadrants: list[dict], lang: str) -> Figure:
 build_figure(regime_quadrants(LANG), LANG)'''
 
 
-# ── Figure 04 — 2022 : la diversification a disparu (barres groupées) ────────
+# ── Figure 04 : 2022 : la diversification a disparu (barres groupées) ────────
 
 DATA_4 = '''def diversification_bars() -> tuple[list[float], list[float]]:
     """Performances annuelles stylisées : repli classique (actions, obligations, 60/40)
@@ -422,7 +422,7 @@ def build_figure(classic: list[float], year_2022: list[float], lang: str) -> Fig
 build_figure(classic, year_2022, LANG)'''
 
 
-# ── Figure 05 — lire une nouvelle en trois questions (schéma) ────────────────
+# ── Figure 05 : lire une nouvelle en trois questions (schéma) ────────────────
 
 DATA_5 = '''def reading_questions(lang: str) -> list[tuple[str, str]]:
     """Les trois questions pour lire une nouvelle : (question, précision), localisées.
@@ -475,7 +475,7 @@ def build_figure(rows: list[tuple[str, str]], lang: str) -> Figure:
 build_figure(reading_questions(LANG), LANG)'''
 
 
-# ── Figure 06 — le behavior gap (schéma composite) ───────────────────────────
+# ── Figure 06 : le behavior gap (schéma composite) ───────────────────────────
 
 DATA_6 = '''def behavior_gap(lang: str) -> dict:
     """Textes du schéma « behavior gap » et écart mesuré par Morningstar (étude
@@ -593,7 +593,7 @@ def build_figure(scene: dict, lang: str) -> Figure:
 build_figure(behavior_gap(LANG), LANG)'''
 
 
-# ── Figure 07 — l'efficience ne compose pas votre repas (schéma) ─────────────
+# ── Figure 07 : l'efficience ne compose pas votre repas (schéma) ─────────────
 
 DATA_7 = '''def efficiency_scene(lang: str) -> dict:
     """Textes localisés du schéma « le marché fixe les prix, pas votre portefeuille ».
@@ -665,7 +665,7 @@ def build_figure(scene: dict, lang: str) -> Figure:
 build_figure(efficiency_scene(LANG), LANG)'''
 
 
-# ── Figure 08 — se préparer plutôt que prévoir (schéma à deux panneaux) ──────
+# ── Figure 08 : se préparer plutôt que prévoir (schéma à deux panneaux) ──────
 
 DATA_8 = '''def prepare_scene(lang: str) -> dict:
     """Textes localisés du schéma « se préparer plutôt que prévoir ».

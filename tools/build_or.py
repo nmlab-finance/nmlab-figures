@@ -3,11 +3,11 @@
 
 Dix figures, numérotées comme dans l'article (le nom de fichier suit ce numéro) :
 
-- en direct depuis les sources publiques — 02 (or dans huit devises), 03 (part du
+- en direct depuis les sources publiques : 02 (or dans huit devises), 03 (part du
   dollar), 05 (trois lectures), 07 (variations trimestrielles), 09 (or ÷ M2) ;
-- sur les valeurs publiées dans l'article — 04 (or après les prix, tableau 1),
+- sur les valeurs publiées dans l'article : 04 (or après les prix, tableau 1),
   06 (les deux contrôles), 08 (décomposition comptable) ;
-- schémas purs — 01 (le piège du numéraire), 10 (la chaîne de calcul).
+- schémas purs : 01 (le piège du numéraire), 10 (la chaîne de calcul).
 
 ⚠️ Les figures en direct dépendent de FRED, qui renvoie par périodes des 502/504 ;
 ``_fetch`` réessaie désormais sur 429 et 5xx, mais une panne longue bloque le rendu.
@@ -52,7 +52,7 @@ nb_kit.intro_md = intro_md          # l'enquête n'est pas un chapitre numérot�
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Chargeurs communs — or (Banque mondiale) et change H.10 (Réserve fédérale)
+# Chargeurs communs : or (Banque mondiale) et change H.10 (Réserve fédérale)
 # ═════════════════════════════════════════════════════════════════════════════
 
 LOADERS = '''import io
@@ -166,7 +166,7 @@ def effective_index(prices: DataFrame) -> Series:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 1 — l'or dans huit devises
+# Figure 1 : l'or dans huit devises
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_1 = LOADERS
@@ -238,7 +238,7 @@ build_figure(load_gold_in_currencies(START, END), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 2 — la part du dollar dans la hausse
+# Figure 2 : la part du dollar dans la hausse
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_2 = LOADERS
@@ -305,7 +305,7 @@ build_figure(load_gold_in_currencies(START, END), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Chargeurs locaux — huit IPC et huit agrégats de monnaie large
+# Chargeurs locaux : huit IPC et huit agrégats de monnaie large
 # ═════════════════════════════════════════════════════════════════════════════
 
 LOCALS = '''import json
@@ -498,7 +498,7 @@ def gold_basket() -> Series:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 3 — trois lectures du même panier
+# Figure 3 : trois lectures du même panier
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_3 = LOADERS + "\n\n\n" + LOCALS
@@ -559,7 +559,7 @@ build_figure(gold_basket(), basket(load_cpi()), basket(load_money()), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 4 — la forme du mouvement, trimestre par trimestre
+# Figure 4 : la forme du mouvement, trimestre par trimestre
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_4 = LOADERS + "\n\n\n" + LOCALS
@@ -623,7 +623,7 @@ build_figure(gold_basket(), basket(load_money()), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 5 — la décomposition comptable en quatre blocs
+# Figure 5 : la décomposition comptable en quatre blocs
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_5 = '''from matplotlib.figure import Figure
@@ -700,7 +700,7 @@ build_figure(BLOCKS, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 6 — contrôle américain : or rapporté à M2
+# Figure 6 : contrôle américain : or rapporté à M2
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_6 = LOADERS + '''
@@ -787,7 +787,7 @@ build_figure(load_gold_over_m2(), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 1 de l'article — le piège du numéraire (schéma)
+# Figure 1 de l'article : le piège du numéraire (schéma)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_PIEGE = '''# Un schéma : rien à télécharger. Chaque scénario dit combien de paniers de biens
@@ -920,7 +920,7 @@ fig = build_figure(SCENARIOS, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 4 de l'article — l'or après les prix, zone par zone
+# Figure 4 de l'article : l'or après les prix, zone par zone
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_PRIX = '''import numpy as np
@@ -1008,7 +1008,7 @@ build_figure(FACTORS, BASKET, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 6 de l'article — les deux contrôles : composition du panier, puis dates
+# Figure 6 de l'article : les deux contrôles : composition du panier, puis dates
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_SENS = '''# Contrôles publiés dans l'article : part de la hausse de l'indice-or retirée par
@@ -1092,7 +1092,7 @@ build_figure(DROP_ONE, WINDOWS, REFERENCE, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 10 de l'article — la chaîne de calcul de l'annexe A (schéma)
+# Figure 10 de l'article : la chaîne de calcul de l'annexe A (schéma)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_CHAINE = '''# Un schéma : les six étapes de l'annexe A, dans l'ordre où elles s'appliquent.

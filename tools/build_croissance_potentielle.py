@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 15 — Croissance potentielle et output gap.
+"""Notebooks du chapitre 15 : Croissance potentielle et output gap.
 
 Même méthode que les chapitres 18/19/20 : META + FIGURES, puis test_all/build_all
 via nb_kit. Une seule cellule code par notebook : load_*() puis build_figure(...).
@@ -19,7 +19,7 @@ META = dict(
 DIR = "macro/14-croissance-potentielle"
 
 
-# ── Figure 01 — PIB réel vs PIB potentiel, échelle log (FRED en direct) ───────
+# ── Figure 01 : PIB réel vs PIB potentiel, échelle log (FRED en direct) ───────
 
 DATA_1 = '''from pandas import Series
 
@@ -104,7 +104,7 @@ def build_figure(real: Series, potential: Series, lang: str) -> Figure:
 build_figure(real, potential, LANG)'''
 
 
-# ── Figure 02 — écart de production (FRED en direct) ──────────────────────────
+# ── Figure 02 : écart de production (FRED en direct) ──────────────────────────
 
 DATA_2 = '''from pandas import Series
 
@@ -179,7 +179,7 @@ def build_figure(gap: Series, lang: str) -> Figure:
 build_figure(gap, LANG)'''
 
 
-# ── Figure 03 — la loi d'Okun (nuage annuel, FRED en direct) ──────────────────
+# ── Figure 03 : la loi d'Okun (nuage annuel, FRED en direct) ──────────────────
 
 DATA_3 = '''import pandas as pd
 from pandas import DataFrame
@@ -243,7 +243,7 @@ def build_figure(okun: "DataFrame", lang: str) -> Figure:
 build_figure(okun, LANG)'''
 
 
-# ── Figure 04 — la révision du potentiel par le CBO (archives ALFRED) ───────
+# ── Figure 04 : la révision du potentiel par le CBO (archives ALFRED) ───────
 
 DATA_4 = '''import pandas as pd
 from pandas import Series
@@ -331,7 +331,7 @@ def build_figure(gaps: dict[str, Series], lang: str) -> Figure:
 build_figure(gaps, LANG)'''
 
 
-# ── Figure 05 — trois « étoiles », une même brume (schéma) ────────────────────
+# ── Figure 05 : trois « étoiles », une même brume (schéma) ────────────────────
 
 DATA_5 = '''def stars(lang: str) -> list[tuple[str, list[str]]]:
     """Les trois grandeurs « avec étoile » : (titre, description sur deux lignes), localisées.
@@ -416,7 +416,12 @@ FIGURES = [
     dict(name="fig03-loi-okun", fig_fr="La loi d'Okun : chômage et croissance",
          fig_en="Okun's law: unemployment and growth", live=True, data=DATA_3, fig=FIG_3),
     dict(name="fig05-revision-potentiel", fig_fr="Une année, trois estimations",
-         fig_en="One year, three estimates", live=True, data=DATA_4, fig=FIG_4),
+         fig_en="One year, three estimates",
+         run=("la figure se régénère à partir des **archives ALFRED** : chaque série telle qu'elle était "
+              "publiée à la date choisie. Changez les dates de `VINTAGES` à votre guise",
+              "rebuild the figure from the **ALFRED archives**: each series as published on the chosen "
+              "date. Change the dates in `VINTAGES` as you like"),
+         live=True, data=DATA_4, fig=FIG_4),
     dict(name="fig06-trois-etoiles", fig_fr="Trois étoiles, une même incertitude",
          fig_en="Three stars, one uncertainty", live=False, data=DATA_5, fig=FIG_5),
 ]

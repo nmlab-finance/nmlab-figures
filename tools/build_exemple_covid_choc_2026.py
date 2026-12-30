@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Génère les notebooks du chapitre 8 — Un exemple réel : de la COVID au choc de 2026.
+"""Génère les notebooks du chapitre 8 : Un exemple réel : de la COVID au choc de 2026.
 
 Chapitre « un exemple réel » : sept figures, toutes construites sur des séries FRED
 publiques (inflation, pétrole, PIB, postes vacants, taux directeurs, 10 ans, chômage)
 → toutes EN DIRECT (live=True, nm.load_fred). Convention « strict » : une seule cellule
-code, fonctions typées + docstrings — load_*() puis build_figure(...) -> Figure ;
+code, fonctions typées + docstrings : load_*() puis build_figure(...) -> Figure ;
 LABELS={"fr":…,"en":…} ; LANG. Titres seuls (sans sous-titre), façon des WebP du chapitre.
 """
 
@@ -23,7 +23,7 @@ META = dict(
 DIR = "macro/07-exemple-covid-choc-2026"
 
 
-# ── Figure 01 — l'inflation, six étapes (CPIAUCNS + euro HICP, FRED en direct) ─
+# ── Figure 01 : l'inflation, six étapes (CPIAUCNS + euro HICP, FRED en direct) ─
 
 DATA_1 = '''from pandas import Series
 
@@ -131,7 +131,7 @@ def build_figure(us: Series, eu: Series, lang: str) -> Figure:
 build_figure(us, eu, LANG)'''
 
 
-# ── Figure 02 — le pétrole à prix négatif (DCOILWTICO, FRED en direct) ────────
+# ── Figure 02 : le pétrole à prix négatif (DCOILWTICO, FRED en direct) ────────
 
 DATA_2 = '''from pandas import Series
 
@@ -203,7 +203,7 @@ def build_figure(oil: Series, lang: str) -> Figure:
 build_figure(oil, LANG)'''
 
 
-# ── Figure 03 — PIB réel indexé (GDPC1 + zone euro, FRED en direct) ───────────
+# ── Figure 03 : PIB réel indexé (GDPC1 + zone euro, FRED en direct) ───────────
 
 DATA_3 = '''from pandas import Series
 
@@ -302,7 +302,7 @@ def build_figure(us: Series, eu: Series, lang: str) -> Figure:
 build_figure(us, eu, LANG)'''
 
 
-# ── Figure 04 — postes vacants par chômeur (JTSJOL / UNEMPLOY, FRED direct) ────
+# ── Figure 04 : postes vacants par chômeur (JTSJOL / UNEMPLOY, FRED direct) ────
 
 DATA_4 = '''from pandas import Series
 
@@ -375,7 +375,7 @@ def build_figure(ratio: Series, lang: str) -> Figure:
 build_figure(ratio, LANG)'''
 
 
-# ── Figure 05 — taux directeurs Fed & BCE (DFEDTARU + ECBDFR, FRED direct) ─────
+# ── Figure 05 : taux directeurs Fed & BCE (DFEDTARU + ECBDFR, FRED direct) ─────
 
 DATA_5 = '''from pandas import Series
 
@@ -474,7 +474,7 @@ def build_figure(fed: Series, ecb: Series, lang: str) -> Figure:
 build_figure(fed, ecb, LANG)'''
 
 
-# ── Figure 06 — rendement du 10 ans américain (DGS10, FRED en direct) ─────────
+# ── Figure 06 : rendement du 10 ans américain (DGS10, FRED en direct) ─────────
 
 DATA_6 = '''from pandas import Series
 
@@ -546,7 +546,7 @@ def build_figure(dgs: Series, lang: str) -> Figure:
 build_figure(dgs, LANG)'''
 
 
-# ── Figure 07 — le chômage américain (UNRATE + USREC, FRED en direct) ─────────
+# ── Figure 07 : le chômage américain (UNRATE + USREC, FRED en direct) ─────────
 
 DATA_7 = '''from pandas import Series
 

@@ -21,7 +21,7 @@ META = dict(
 DIR = "macro/13-demographie-et-croissance"
 
 
-# ── Figure 01 — population en âge de travailler du Japon (FRED en direct) ───────────────────
+# ── Figure 01 : population en âge de travailler du Japon (FRED en direct) ───────────────────
 
 DATA_1 = '''from pandas import Series
 
@@ -130,7 +130,7 @@ def build_figure(pop: Series, lang: str) -> Figure:
 build_figure(pop, LANG)'''
 
 
-# ── Figure 02 — vitesse du vieillissement (données embarquées) ────────────────
+# ── Figure 02 : vitesse du vieillissement (données embarquées) ────────────────
 
 DATA_2 = '''def load_ageing_speed(lang: str) -> tuple[list[str], list[int]]:
     """Années pour passer de 7 % à 14 % de personnes de 65 ans et plus, par pays.
@@ -190,7 +190,7 @@ def build_figure(countries: list[str], years: list[int], lang: str) -> Figure:
 build_figure(*load_ageing_speed(LANG), LANG)'''
 
 
-# ── Figure 03 — le bon dénominateur (données embarquées) ─────────────────────
+# ── Figure 03 : le bon dénominateur (données embarquées) ─────────────────────
 
 DATA_3 = '''def load_denominator() -> tuple[list[float], list[float]]:
     """Croissance annuelle 1991-2019, Japon et États-Unis, selon trois dénominateurs :
@@ -282,7 +282,7 @@ def build_figure(japan: list[float], usa: list[float], lang: str) -> Figure:
 build_figure(japan, usa, LANG)'''
 
 
-# ── Figure 04 — le dividende n'est pas automatique (données embarquées) ───────
+# ── Figure 04 : le dividende n'est pas automatique (données embarquées) ───────
 
 DATA_4 = '''def load_dividend() -> tuple[list[float], list[float]]:
     """Coup de pouce démographique (points/an) et croissance obtenue du PIB par habitant (%/an) :
@@ -352,7 +352,7 @@ def build_figure(boost: list[float], growth: list[float], lang: str) -> Figure:
 build_figure(boost, growth, LANG)'''
 
 
-# ── Figure 05 — où souffle le vent (données embarquées) ───────────────────────
+# ── Figure 05 : où souffle le vent (données embarquées) ───────────────────────
 
 DATA_5 = '''def load_population() -> tuple[list[float], list[float]]:
     """Population (milliards) en 2024 et 2100 : Afrique subsaharienne et monde entier.

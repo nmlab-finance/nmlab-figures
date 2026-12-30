@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 1 — « Qu'est-ce que la macroéconomie financière ? ».
+"""Notebooks du chapitre 1 : « Qu'est-ce que la macroéconomie financière ? ».
 
 Huit figures, toutes reproductibles par le code (aucune série FRED en direct) :
 deux graphiques à données embarquées (scène stylisée, valeur actuelle) et six schémas
@@ -16,7 +16,7 @@ import nb_kit
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 01 — la publication qui réajuste tout (scène stylisée, données simulées)
+# Figure 01 : la publication qui réajuste tout (scène stylisée, données simulées)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_1 = '''import numpy as np
@@ -108,7 +108,7 @@ build_figure([futures, yields, dollar], LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 02 — deux mondes, deux vitesses (schéma à deux cartes)
+# Figure 02 : deux mondes, deux vitesses (schéma à deux cartes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_2 = '''def two_worlds(lang: str) -> dict:
@@ -188,7 +188,7 @@ build_figure(two_worlds(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 03 — une discipline de jonction (trois cartes, centre mis en avant)
+# Figure 03 : une discipline de jonction (trois cartes, centre mis en avant)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_3 = '''def junction(lang: str) -> dict:
@@ -268,7 +268,7 @@ build_figure(junction(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 04 — le prix d'un actif est une fraction (schéma)
+# Figure 04 : le prix d'un actif est une fraction (schéma)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_4 = '''def fraction_parts(lang: str) -> dict:
@@ -345,7 +345,7 @@ build_figure(fraction_parts(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 05 — valeur actuelle de 100 € selon l'horizon (données calculées)
+# Figure 05 : valeur actuelle de 100 € selon l'horizon (données calculées)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_5 = '''import numpy as np
@@ -419,7 +419,7 @@ build_figure(years, pv4, pv8, LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 08 — le miroir agit sur ce qu'il reflète (boucle de rétroaction)
+# Figure 08 : le miroir agit sur ce qu'il reflète (boucle de rétroaction)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_8 = '''def loop_texts(lang: str) -> dict:
@@ -505,7 +505,7 @@ build_figure(loop_texts(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 09 — boussole, pas boule de cristal (deux colonnes)
+# Figure 09 : boussole, pas boule de cristal (deux colonnes)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_9 = '''def compass(lang: str) -> tuple[dict, dict]:
@@ -576,7 +576,7 @@ build_figure(compass(LANG), LANG)'''
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Figure 10 — la carte du parcours (trois étapes, sous le bandeau de la mise en route)
+# Figure 10 : la carte du parcours (trois étapes, sous le bandeau de la mise en route)
 # ═════════════════════════════════════════════════════════════════════════════
 
 DATA_10 = '''def roadmap(lang: str) -> tuple[list[tuple[str, str, list[str]]], str]:

@@ -6,7 +6,7 @@ puis appelle ``test_all(...)`` (rend les PNG pour comparaison visuelle) et
 ``build_all(...)`` (écrit les .ipynb dans le miroir). Chaque script travaille sur
 son propre dossier et ses propres fichiers → plusieurs chapitres tournent en
 parallèle sans conflit. Convention : une seule cellule code par notebook,
-fonctions typées + docstrings (voir les blocs ch18/19/20 de build_notebooks.py).
+fonctions typées + docstrings (voir les blocs de build_notebooks.py).
 
 Un ``FIGURES`` est une liste de dicts :
     dict(name="fig01-slug", fig_fr="Titre H1 fr", fig_en="H1 en",
@@ -33,10 +33,12 @@ import nmlab_style as nm
 nm.setup()'''
 
 
-def intro_md(meta, fig_fr, fig_en, live=True, source=None):
+def intro_md(meta, fig_fr, fig_en, live=True, source=None, run=None):
     art_fr = f"https://nmlab.io/ressources/{meta['slug_fr']}"
     art_en = f"https://nmlab.io/en/ressources/{meta['slug_en']}"
-    if source:                                        # données réelles non-FRED (ex. Shiller)
+    if run:                                           # mode d'emploi propre à la figure (fr, en)
+        run_fr, run_en = run
+    elif source:                                      # données réelles non-FRED (ex. Shiller)
         run_fr = f"la figure se régénère à partir des **{source[0]}**"
         run_en = f"rebuild the figure from **{source[1]}**"
     elif live:
@@ -81,7 +83,8 @@ def build_all(meta, dir_rel, figures):
     """Écrit les .ipynb du chapitre dans le miroir ; renvoie les chemins relatifs écrits."""
     written = []
     for f in figures:
-        intro = intro_md(meta, f["fig_fr"], f["fig_en"], f.get("live", True), f.get("source"))
+        intro = intro_md(meta, f["fig_fr"], f["fig_en"], f.get("live", True), f.get("source"),
+                         **({"run": f["run"]} if "run" in f else {}))
         rel = f"{dir_rel}/{f['name']}.ipynb"
         path = os.path.join(REPO, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -101,7 +104,7 @@ def build_all(meta, dir_rel, figures):
 
 
 def test_all(figures, out_dir):
-    """Rend chaque figure (fr+en) en PNG dans ``out_dir`` — pour comparaison aux WebP."""
+    """Rend chaque figure (fr+en) en PNG dans ``out_dir`` : pour comparaison aux WebP."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

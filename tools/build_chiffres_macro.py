@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks du chapitre 6 — D'où viennent les chiffres macro ?
+"""Notebooks du chapitre 6 : D'où viennent les chiffres macro ?
 
 Même méthode que les chapitres 18/19/20 : META + FIGURES, puis test_all/build_all
 via nb_kit. Une seule cellule code par notebook : load_*()/data localisée puis
@@ -21,7 +21,7 @@ META = dict(
 DIR = "macro/06-chiffres-macro"
 
 
-# ── Figure 01 — 8 h 30 à Washington (schéma frise) ────────────────────────────
+# ── Figure 01 : 8 h 30 à Washington (schéma frise) ────────────────────────────
 
 DATA_1 = '''def release_minute(lang: str) -> list[tuple[str, str, str]]:
     """La frise de la minute de publication : (pastille horaire, texte, couleur), localisée.
@@ -88,7 +88,7 @@ def build_figure(rows: list[tuple[str, str, str]], lang: str) -> Figure:
 build_figure(release_minute(LANG), LANG)'''
 
 
-# ── Figure 02 — un chiffre macro est un produit manufacturé (schéma flux) ─────
+# ── Figure 02 : un chiffre macro est un produit manufacturé (schéma flux) ─────
 
 DATA_2 = '''def manufacturing_chain(lang: str) -> list[list[str]]:
     """Les cinq maillons de la chaîne de fabrication d'un chiffre macro, localisés.
@@ -167,7 +167,7 @@ def build_figure(boxes: list[list[str]], lang: str) -> Figure:
 build_figure(manufacturing_chain(LANG), LANG)'''
 
 
-# ── Figure 03 — qui fabrique les chiffres macro ? (schéma-carte) ──────────────
+# ── Figure 03 : qui fabrique les chiffres macro ? (schéma-carte) ──────────────
 
 DATA_3 = '''def producers(lang: str) -> dict:
     """Les quatre familles de producteurs de statistiques macro, localisées.
@@ -305,7 +305,7 @@ def build_figure(data: dict, lang: str) -> Figure:
 build_figure(producers(LANG), LANG)'''
 
 
-# ── Figure 04 — les trois matières premières (schéma trois cartes) ────────────
+# ── Figure 04 : les trois matières premières (schéma trois cartes) ────────────
 
 DATA_4 = '''def raw_materials(lang: str) -> list[tuple[str, str, list[list[str]]]]:
     """Les trois matières premières du chiffre macro : (titre, couleur, paragraphes), localisées.
@@ -378,7 +378,7 @@ def build_figure(cards: list[tuple[str, str, list[list[str]]]], lang: str) -> Fi
 build_figure(raw_materials(LANG), LANG)'''
 
 
-# ── Figure 05 — le mois type de l'investisseur (calendrier stylisé, embarqué) ─
+# ── Figure 05 : le mois type de l'investisseur (calendrier stylisé, embarqué) ─
 
 DATA_5 = '''def calendar(lang: str) -> dict:
     """Calendrier stylisé : quatre lignes (période racontée), points datés et libellés, localisé.
@@ -480,7 +480,7 @@ def build_figure(cal: dict, lang: str) -> Figure:
 build_figure(calendar(LANG), LANG)'''
 
 
-# ── Figure 06 — tôt, riche, définitif (nuage stylisé, embarqué) ───────────────
+# ── Figure 06 : tôt, riche, définitif (nuage stylisé, embarqué) ───────────────
 
 DATA_6 = '''def releases() -> list[tuple[float, float, str]]:
     """Positions stylisées des grandes publications : (délai en jours, ampleur des révisions 0-3, couleur).
@@ -566,7 +566,7 @@ def build_figure(points: list[tuple[float, float, str]], lang: str) -> Figure:
 build_figure(points, LANG)'''
 
 
-# ── Figure 07 — le trimestre qui a changé de signe (millésimes, embarqué) ─────
+# ── Figure 07 : le trimestre qui a changé de signe (millésimes, embarqué) ─────
 
 DATA_7 = '''import pandas as pd
 from pandas import Timestamp
@@ -671,7 +671,7 @@ def build_figure(vintages: dict, lang: str) -> Figure:
 build_figure(vintages, LANG)'''
 
 
-# ── Figure 08 — 2024, raconté deux fois (millésimes, embarqué) ────────────────
+# ── Figure 08 : 2024, raconté deux fois (millésimes, embarqué) ────────────────
 
 DATA_8 = '''def jobs_2024() -> tuple[list[float], list[float], float]:
     """Créations d'emplois mensuelles aux États-Unis en 2024 (série BLS PAYEMS), en milliers :
@@ -743,7 +743,7 @@ def build_figure(first: list[float], revised: list[float], err: float, lang: str
 build_figure(first, revised, err, LANG)'''
 
 
-# ── Figure 09 — de l'imprécision au mensonge (schéma trois cartes) ────────────
+# ── Figure 09 : de l'imprécision au mensonge (schéma trois cartes) ────────────
 
 DATA_9 = '''def trust_continuum(lang: str) -> list[tuple[str, str, list[str]]]:
     """Le continuum de la confiance : (titre, couleur, lignes), localisé.
@@ -818,7 +818,7 @@ def build_figure(cards: list[tuple[str, str, list[str]]], lang: str) -> Figure:
 build_figure(trust_continuum(LANG), LANG)'''
 
 
-# ── Figure 10 — six réflexes de lecture (schéma six cartes) ───────────────────
+# ── Figure 10 : six réflexes de lecture (schéma six cartes) ───────────────────
 
 DATA_10 = '''def reflexes(lang: str) -> list[list[str]]:
     """Les six réflexes de lecture d'un chiffre macro (deux lignes chacun), localisés.
