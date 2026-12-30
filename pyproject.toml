@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+# D203 et D213 contredisent la convention Google ; COM812 contredit le formateur.
+ignore = ["COM812", "D203", "D213"]
+# Typographie française et signes mathématiques, voulus dans les textes.
+allowed-confusables = ["’", "‘", "–", "−", "×", " ", " ", "ᵉ", "⁄", "′"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-single-line = true
+force-sort-within-sections = true
+order-by-type = false
+single-line-exclusions = ["collections.abc", "typing"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"

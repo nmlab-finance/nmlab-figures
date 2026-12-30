@@ -24,13 +24,15 @@ Cliquez le badge « Ouvrir dans Colab » sous une figure d'un article, ou ouvrez
 https://colab.research.google.com/github/nmlab-finance/nmlab-figures/blob/main/<chemin>.ipynb
 ```
 
-Dans Colab : **Exécution ▸ Tout exécuter** (*Runtime ▸ Run all*). Passez `LANG = "en"` dans la
-première cellule pour les libellés anglais. *Set `LANG = "en"` in the first cell for English labels.*
+Dans Colab : **Exécution ▸ Tout exécuter** (*Runtime ▸ Run all*). Passez `LANG = "en"`, sous les
+imports, pour les libellés anglais. *Set `LANG = "en"`, below the imports, for English labels.*
 
 ## Structure
 
 - `nmlab_style.py` : thème matplotlib NMLab (fond sombre, Inter, en-tête/pied de figure)
 - `templates/template-figure.ipynb` : gabarit pour créer une nouvelle figure
+- `tools/` : contrôle, rendu et envoi des notebooks ([mode d'emploi](tools/README.md))
+- `pyproject.toml`, `pylintrc` : réglages de ruff, mypy et pylint
 - `macro/NN-<chapitre>/figNN-<nom>.ipynb` : le parcours « Macroéconomie financière ». Un dossier par
   chapitre, avec son numéro sur le site ; les figures suivent l'ordre de l'article
 - `ateliers/` et `marches/` : les articles indépendants du parcours
@@ -38,6 +40,19 @@ première cellule pour les libellés anglais. *Set `LANG = "en"` in the first ce
 ⚠️ Les boutons des articles pointent sur ces chemins : renommer un notebook oblige à mettre à jour
 l'article en même temps. *The site's articles link to these paths: renaming a notebook means updating
 its article at the same time.*
+
+## Règles de code · Code rules
+
+Tout le code suit le [guide de style Python de Google](https://google.github.io/styleguide/pyguide.html)
+et doit passer, sans aucun écart :
+
+- **ruff** avec toutes ses règles, et sa mise en forme ;
+- **pylint** à 10/10, avec la configuration publiée par Google ;
+- **mypy** en mode `strict`.
+
+`python -m tools.notebooks check` lance le tout ; `tools/push_to_forge.py` refuse d'envoyer un fichier
+qui ne passe pas. *All code follows the Google Python Style Guide and must pass ruff (all rules), pylint
+10/10 and mypy strict; the push tool refuses anything that does not.*
 
 ## Licence · License
 
