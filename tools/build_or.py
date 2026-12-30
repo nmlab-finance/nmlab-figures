@@ -41,7 +41,7 @@ def intro_md(meta, fig_fr, fig_en, live=True, source=None):
     return f"""# {fig_fr} · *{fig_en}*
 
 Notebook compagnon de l'enquête **{meta['title_fr']}** : [lire l'article]({art}).
-Companion notebook to the study **{meta['title_en']}**.
+Companion notebook to the study **{meta['title_en']}**: [read the article](https://nmlab.io/en/ressources/gold-price-and-currency-collapse).
 
 **Exécutez l'unique cellule ci-dessous** (bouton ▶ ou Ctrl+Entrée) : {run_fr}. Passez `LANG = "en"` en tête de cellule pour les libellés anglais. Run the single cell below (▶ or Ctrl+Enter) to {run_en}; set `LANG = "en"` at the top for English labels.
 

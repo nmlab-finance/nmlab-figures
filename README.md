@@ -31,10 +31,13 @@ première cellule pour les libellés anglais. *Set `LANG = "en"` in the first ce
 
 - `nmlab_style.py` : thème matplotlib NMLab (fond sombre, Inter, en-tête/pied de figure)
 - `templates/template-figure.ipynb` : gabarit pour créer une nouvelle figure
-- `macro/<chapitre>/figNN-<slug>.ipynb` : un notebook par figure, rangé par chapitre
+- `macro/NN-<chapitre>/figNN-<nom>.ipynb` : le parcours « Macroéconomie financière ». Un dossier par
+  chapitre, avec son numéro sur le site ; les figures suivent l'ordre de l'article
+- `ateliers/` et `marches/` : les articles indépendants du parcours
 
-⚠️ **Les chemins des notebooks publiés ne changent jamais** : les articles du site pointent dessus.
-*Published notebook paths never change: the site's articles link to them.*
+⚠️ Les boutons des articles pointent sur ces chemins : renommer un notebook oblige à mettre à jour
+l'article en même temps. *The site's articles link to these paths: renaming a notebook means updating
+its article at the same time.*
 
 ## Licence · License
 

@@ -1,0 +1,704 @@
+#!/usr/bin/env python3
+"""Notebooks du chapitre 1 — « Qu'est-ce que la macroéconomie financière ? ».
+
+Huit figures, toutes reproductibles par le code (aucune série FRED en direct) :
+deux graphiques à données embarquées (scène stylisée, valeur actuelle) et six schémas
+conceptuels éditables (cartes, fraction, boucle de rétroaction, deux colonnes, feuille
+de route). Les numéros 06 et 07 sont libres : figures retirées du chapitre, ne pas
+renuméroter les autres (les boutons Colab visent ces noms). Chaque notebook = une seule
+cellule code (load_*/valeurs puis build_figure(...) -> Figure), style NMLab partagé.
+"""
+
+import sys
+
+sys.path.insert(0, "/home/claudeagent/cms-workspace/nmlab-figures-tools")
+import nb_kit
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 01 — la publication qui réajuste tout (scène stylisée, données simulées)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_1 = '''import numpy as np
+from numpy import ndarray
+
+def simulate_reaction(pre: float, post: float, drift: float, pre_noise: float,
+                      post_noise: float, scale: float, seed: int) -> tuple[ndarray, ndarray]:
+    """Scène stylisée : une série bruitée qui saute JUSTE APRÈS la publication (t=0).
+    Stylized scene: a noisy series that steps right after the release (t=0).
+    pre -> post est la marche ; drift ajoute une lente dérive post-publication.
+    Rien ne bouge avant t=0 : le marché ne peut pas réagir à un chiffre qu'il n'a pas.
+    Nothing moves before t=0: markets cannot react to a number they do not have yet."""
+    rng = np.random.default_rng(seed)
+    t = np.linspace(-30, 60, 271)
+    step = np.where(t < 0, 0.0, 1.0 - np.exp(-t / scale))
+    base = pre + (post - pre) * step + drift * np.clip(t, 0, None) / 60.0
+    noise = np.where(t < 0, pre_noise, post_noise) * rng.standard_normal(t.size)
+    noise = np.convolve(noise, np.ones(5) / 5, mode="same")
+    return t, base + noise
+
+futures = simulate_reaction(0.0, -0.78, -0.02, 0.020, 0.014, 0.60, seed=1)
+yields = simulate_reaction(4.195, 4.253, -0.004, 0.006, 0.006, 0.45, seed=7)
+dollar = simulate_reaction(0.0, 0.385, -0.03, 0.012, 0.010, 0.45, seed=3)'''
+
+FIG_1 = '''from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter
+
+LABELS = {
+    "fr": dict(
+        title="Un chiffre tombe, tout se réajuste",
+        sub="Souvent le premier vendredi du mois, 8 h 30 à New York : les créations d'emplois américaines",
+        panels=["Contrats sur indices (variation)", "Rendement 10 ans (niveau)",
+                "Dollar contre euro (variation)"],
+        release="publication",
+        xticklabels=["−30 s", "0", "+30 s", "+60 s"],
+        note="Scène stylisée (données simulées) : le sens et l'ampleur des mouvements dépendent\\n"
+             "de l'écart entre le chiffre et le consensus. Le monde concret, lui, n'a pas bougé."),
+    "en": dict(
+        title="One number lands, everything reprices",
+        sub="Usually the first Friday of the month, 8:30 a.m. in New York: the U.S. jobs report",
+        panels=["Index futures (change)", "10-year yield (level)",
+                "Dollar against euro (change)"],
+        release="release",
+        xticklabels=["−30 s", "0", "+30 s", "+60 s"],
+        note="Stylized scene (simulated data): the direction and size of the moves depend on the gap\\n"
+             "between the number and the consensus. The real world has not moved."),
+}
+
+def pct(decimals: int, lang: str) -> FuncFormatter:
+    """Formateur d'axe en pourcentage, virgule décimale en français."""
+    def fmt(v, _):
+        s = f"{v:.{decimals}f} %"
+        return s.replace(".", ",") if lang == "fr" else s.replace(" %", "%")
+    return FuncFormatter(fmt)
+
+def build_figure(series: list[tuple], lang: str) -> Figure:
+    """Trois panneaux : contrats à terme, rendement à 10 ans, dollar, autour de t=0."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=1026)
+    specs = [
+        dict(data=series[0], color=nm.COLORS["rose"], ylim=(-0.95, 0.30),
+             yticks=[-0.8, -0.6, -0.4, -0.2, 0.0, 0.2], dec=1),
+        dict(data=series[1], color=nm.COLORS["blue"], ylim=(4.14, 4.315),
+             yticks=[4.15, 4.20, 4.25, 4.30], dec=2),
+        dict(data=series[2], color=nm.COLORS["blue"], ylim=(-0.28, 0.50),
+             yticks=[-0.2, 0.0, 0.2, 0.4], dec=1),
+    ]
+    lefts, width = [0.075, 0.3934, 0.7119], 0.2629
+    for i, sp in enumerate(specs):
+        ax = fig.add_axes([lefts[i], 0.195, width, 0.512])
+        t, y = sp["data"]
+        ax.axvline(0, color=nm.COLORS["muted"], linestyle=(0, (5, 4)), linewidth=1.8, alpha=0.9)
+        ax.plot(t, y, color=sp["color"], linewidth=2.6)
+        ax.set_xlim(-30, 60)
+        ax.set_xticks([-30, 0, 30, 60])
+        ax.set_xticklabels(text["xticklabels"])
+        ax.set_ylim(*sp["ylim"])
+        ax.set_yticks(sp["yticks"])
+        ax.yaxis.set_major_formatter(pct(sp["dec"], lang))
+        ax.set_title(text["panels"][i], fontsize=25, fontweight="bold",
+                     color=nm.COLORS["text"], pad=14)
+    fig.axes[1].text(1.5, 4.307, text["release"], fontsize=18, color=nm.COLORS["muted"],
+                     va="top", ha="left")
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure([futures, yields, dollar], LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 02 — deux mondes, deux vitesses (schéma à deux cartes)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_2 = '''def two_worlds(lang: str) -> dict:
+    """Les deux cartes (économie réelle / marchés) et les textes du lien, localisés.
+    The two cards (real economy / markets) and the link texts, localized."""
+    if lang == "fr":
+        return dict(
+            left_title="L'économie réelle",
+            left=["produire, employer, dépenser", "des choses présentes, tangibles",
+                  "le rythme des trimestres", "agrégats : PIB, prix, emploi"],
+            right_title="Les marchés financiers",
+            right=["cotent des droits sur l'avenir", "actions, obligations, devises",
+                   "le rythme de la seconde", "révisés à chaque information"],
+            mid_top="le point de\\nrencontre permanent",
+            mid_bot="l'économie devient prix ;\\nles prix agissent en retour",
+            left_foot="elle marche", right_foot="ils courent")
+    return dict(
+        left_title="The real economy",
+        left=["producing, employing, spending", "present, tangible things",
+              "the pace of quarters", "aggregates: GDP, prices, jobs"],
+        right_title="Financial markets",
+        right=["pricing claims on the future", "stocks, bonds, currencies",
+               "the pace of the second", "revised with every headline"],
+        mid_top="the permanent\\nmeeting point",
+        mid_bot="economy becomes prices;\\nprices act back on it",
+        left_foot="it walks", right_foot="they run")'''
+
+FIG_2 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="Deux mondes, deux vitesses",
+        sub="On les confond souvent ; tout ce parcours vit de leur différence",
+        note="L'objet de l'échange, sur un marché, est l'avenir : le prix se rejoue donc à chaque\\n"
+             "nouvelle. L'économie marche, les marchés courent."),
+    "en": dict(
+        title="Two worlds, two speeds",
+        sub="We often confuse them; this learning path turns on their difference",
+        note="What is traded on a market is the future: the price is reset with every piece of\\n"
+             "news. The economy walks, markets run."),
+}
+
+def build_figure(content: dict, lang: str) -> Figure:
+    """Deux cartes face à face (bleue / rose), un lien central à deux flèches."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=988)
+    ax = nm.blank_axes(fig)
+
+    top, bottom, w = 762, 250, 560
+    for x, color, title, bullets, foot in [
+            (83, nm.COLORS["blue"], content["left_title"], content["left"], content["left_foot"]),
+            (1104, nm.COLORS["rose"], content["right_title"], content["right"], content["right_foot"])]:
+        nm.card(ax, x, bottom, w, top - bottom, edge=color, lw=2.8, radius=26)
+        ax.text(x + 40, top - 72, title, ha="left", va="center", fontsize=30,
+                fontweight="bold", color=nm.COLORS["text"])
+        for j, item in enumerate(bullets):
+            ax.text(x + 40, top - 178 - j * 92, "·  " + item, ha="left", va="center",
+                    fontsize=22, color=nm.COLORS["muted"])
+        ax.text(x + w / 2, bottom - 55, foot, ha="center", va="center", fontsize=25,
+                color=nm.COLORS["muted"], style="italic")
+
+    cx = 873
+    ax.text(cx, 692, content["mid_top"], ha="center", va="center", fontsize=24,
+            fontweight="bold", color=nm.COLORS["text"], linespacing=1.4)
+    ax.annotate("", xy=(1023, 560), xytext=(723, 560),
+                arrowprops=dict(arrowstyle="->", color=nm.COLORS["text"], lw=3))
+    ax.annotate("", xy=(723, 492), xytext=(1023, 492),
+                arrowprops=dict(arrowstyle="->", color=nm.COLORS["text"], lw=3))
+    ax.text(cx, 388, content["mid_bot"], ha="center", va="center", fontsize=21,
+            color=nm.COLORS["muted"], linespacing=1.45)
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(two_worlds(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 03 — une discipline de jonction (trois cartes, centre mis en avant)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_3 = '''def junction(lang: str) -> dict:
+    """Les trois cartes (macro pure, macro financière au centre, analyse d'entreprise).
+    The three cards (pure macro, financial macro at center, corporate analysis)."""
+    if lang == "fr":
+        return dict(
+            left_title="Macroéconomie pure",
+            left="croissance, inflation,\\nchômage, sans se demander\\nce qu'en font les marchés",
+            mid_title="Macroéconomie\\nfinancière", mid_tag="le trait d'union",
+            mid="une question en tête :\\nqu'est-ce que cela change\\nau prix des actifs ?",
+            right_title="Analyse d'entreprise",
+            right="un bilan, une société,\\nune valorisation, sans\\nle décor commun des titres",
+            decor="le décor commun : croissance · inflation · taux · liquidité · appétit pour le risque")
+    return dict(
+        left_title="Pure macroeconomics",
+        left="growth, inflation,\\nunemployment, never asking\\nwhat markets make of it",
+        mid_title="Financial\\nmacroeconomics", mid_tag="the link",
+        mid="one standing question:\\nwhat does this change\\nfor asset prices?",
+        right_title="Corporate analysis",
+        right="one balance sheet, one firm,\\none valuation, without\\nthe backdrop shared by all",
+        decor="the shared backdrop: growth · inflation · rates · liquidity · risk appetite")'''
+
+FIG_3 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="Une discipline de jonction",
+        sub="Deux angles morts : la macro qui ignore les marchés, la finance qui ignore la macro",
+        note="Son objet n'est pas tel titre, mais le décor dans lequel tous les titres sont\\n"
+             "valorisés à la fois. Et ce lien joue dans les deux sens."),
+    "en": dict(
+        title="A bridging discipline",
+        sub="Two blind spots: macro that ignores markets, finance that ignores macro",
+        note="Its object is not any one security, but the backdrop in which all securities are\\n"
+             "valued at once. And the link works in both directions."),
+}
+
+def build_figure(content: dict, lang: str) -> Figure:
+    """Deux cartes grises encadrant une carte centrale bleue, flèches convergentes."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=988)
+    ax = nm.blank_axes(fig)
+
+    # Cartes latérales (liseré discret).
+    for x, title, body in [(75, content["left_title"], content["left"]),
+                           (1166, content["right_title"], content["right"])]:
+        w = 506
+        nm.card(ax, x, 352, w, 360, edge=nm.COLORS["edge"], lw=2.4, radius=24)
+        ax.text(x + w / 2, 640, title, ha="center", va="center", fontsize=28,
+                fontweight="bold", color=nm.COLORS["text"])
+        ax.text(x + w / 2, 505, body, ha="center", va="center", fontsize=22,
+                color=nm.COLORS["muted"], linespacing=1.5)
+
+    # Carte centrale (bleue, plus haute).
+    cx = 873
+    nm.card(ax, 651, 300, 445, 452, edge=nm.COLORS["blue"], lw=3.0, radius=26)
+    ax.text(cx, 675, content["mid_title"], ha="center", va="center", fontsize=28,
+            fontweight="bold", color=nm.COLORS["text"], linespacing=1.3)
+    ax.text(cx, 548, content["mid_tag"], ha="center", va="center", fontsize=25,
+            fontweight="bold", color=nm.COLORS["rose"], style="italic")
+    ax.text(cx, 430, content["mid"], ha="center", va="center", fontsize=22,
+            color=nm.COLORS["muted"], linespacing=1.5)
+
+    ax.annotate("", xy=(648, 525), xytext=(584, 525),
+                arrowprops=dict(arrowstyle="<->", color=nm.COLORS["muted"], lw=2.6))
+    ax.annotate("", xy=(1099, 525), xytext=(1163, 525),
+                arrowprops=dict(arrowstyle="<->", color=nm.COLORS["muted"], lw=2.6))
+    ax.text(cx, 250, content["decor"], ha="center", va="center", fontsize=25,
+            color=nm.COLORS["muted"])
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(junction(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 04 — le prix d'un actif est une fraction (schéma)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_4 = '''def fraction_parts(lang: str) -> dict:
+    """Le numérateur / dénominateur de la fraction et les deux cartes-leviers.
+    The numerator / denominator of the fraction and the two lever cards."""
+    if lang == "fr":
+        return dict(
+            price="Prix de l'actif  =",
+            num="Flux futurs attendus", num_sub="dividendes · coupons · nominal",
+            den="Taux d'actualisation", den_sub="taux réel + inflation attendue\\n+ prime de risque",
+            up_title="Le haut monte", up_body="flux espérés en hausse",
+            up_arrow="→  le prix de l'actif MONTE",
+            down_title="Le bas monte", down_body="taux ou prime de risque en hausse",
+            down_arrow="→  le prix de l'actif BAISSE")
+    return dict(
+        price="Asset price  =",
+        num="Expected cash flows", num_sub="dividends · coupons · repayment",
+        den="Discount rate", den_sub="real rate + expected inflation\\n+ risk premium",
+        up_title="The top rises", up_body="expected cash flows up",
+        up_arrow="→  the asset price RISES",
+        down_title="The bottom rises", down_body="rates or risk premium up",
+        down_arrow="→  the asset price FALLS")'''
+
+FIG_4 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="Le prix d'un actif est une fraction",
+        sub="Deux leviers seulement, et l'économie agit sur les deux à la fois",
+        note="Une même nouvelle peut pousser le haut et le bas à la fois : le résultat dépend du levier qui l'emporte."),
+    "en": dict(
+        title="An asset's price is a fraction",
+        sub="Two levers only, and the economy acts on both at once",
+        note="The same news can push both levels at once: the result depends on which lever wins."),
+}
+
+def build_figure(content: dict, lang: str) -> Figure:
+    """Fraction à gauche (revenus / taux), deux cartes-leviers à droite (monte / baisse)."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=932)
+    ax = nm.blank_axes(fig)
+
+    # Fraction.
+    ax.text(60, 500, content["price"], ha="left", va="center", fontsize=30, color=nm.COLORS["text"])
+    ax.plot([382, 862], [500, 500], color=nm.COLORS["text"], linewidth=2.6)
+    ax.text(622, 585, content["num"], ha="center", va="center", fontsize=30,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(622, 527, content["num_sub"], ha="center", va="center", fontsize=22, color=nm.COLORS["blue"])
+    ax.text(622, 452, content["den"], ha="center", va="center", fontsize=30,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(622, 380, content["den_sub"], ha="center", va="center", fontsize=22,
+            color=nm.COLORS["rose"], linespacing=1.4)
+
+    # Cartes-leviers.
+    nm.card(ax, 990, 493, 655, 190, edge=nm.COLORS["blue"], lw=2.6, radius=22)
+    ax.text(1030, 646, content["up_title"], ha="left", va="center", fontsize=28,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(1030, 591, content["up_body"], ha="left", va="center", fontsize=24, color=nm.COLORS["muted"])
+    ax.text(1030, 539, content["up_arrow"], ha="left", va="center", fontsize=25,
+            fontweight="bold", color=nm.COLORS["blue"])
+
+    nm.card(ax, 990, 252, 655, 190, edge=nm.COLORS["rose"], lw=2.6, radius=22)
+    ax.text(1030, 405, content["down_title"], ha="left", va="center", fontsize=28,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(1030, 350, content["down_body"], ha="left", va="center", fontsize=24, color=nm.COLORS["muted"])
+    ax.text(1030, 298, content["down_arrow"], ha="left", va="center", fontsize=25,
+            fontweight="bold", color=nm.COLORS["rose"])
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(fraction_parts(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 05 — valeur actuelle de 100 € selon l'horizon (données calculées)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_5 = '''import numpy as np
+from numpy import ndarray
+
+def present_value() -> tuple[ndarray, ndarray, ndarray]:
+    """Valeur actuelle d'une promesse de 100 € selon l'horizon, à 4 % et 8 %.
+    Present value of a €100 promise by horizon, at 4% and 8%. P = 100 / (1+r)**t."""
+    years = np.linspace(0, 30, 301)
+    return years, 100 / 1.04 ** years, 100 / 1.08 ** years
+
+years, pv4, pv8 = present_value()'''
+
+FIG_5 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="Ce que vaut aujourd'hui une promesse de 100 €",
+        sub="selon l'horizon du versement et le taux d'actualisation",
+        xlab="Dans combien d'années la promesse de 100 € est-elle versée ?",
+        ylab="Valeur aujourd'hui (en €)",
+        lab4="à 4 % par an", lab8="à 8 % par an",
+        inner="Le même écart de taux, presque invisible à un an,\\nécrase la valeur des promesses lointaines.",
+        v96="≈ 96 €", v93="≈ 93 €", v31="≈ 31 €", v10="≈ 10 €",
+        note="Quatre points d'écart sur le taux d'actualisation divisent par trois la valeur d'une promesse à trente ans."),
+    "en": dict(
+        title="What a €100 promise is worth today",
+        sub="by payment horizon and discount rate",
+        xlab="In how many years is the €100 promise paid?",
+        ylab="Value today (in €)",
+        lab4="at 4% per year", lab8="at 8% per year",
+        inner="The same rate gap, almost invisible at one year,\\ncrushes the value of distant promises.",
+        v96="≈ €96", v93="≈ €93", v31="≈ €31", v10="≈ €10",
+        note="Four percentage points of difference in the discount rate divide the value of a thirty-year promise by three."),
+}
+
+def build_figure(years, pv4, pv8, lang: str) -> Figure:
+    """Deux courbes d'actualisation (4 % bleu, 8 % rose), repères à 1 an et 30 ans."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=1210)
+    ax = nm.axes(fig, left=0.09, bottom=0.115)
+    for xv in (1, 30):
+        ax.axvline(xv, color=nm.COLORS["muted"], linestyle=(0, (5, 4)), linewidth=1.5, alpha=0.6)
+    ax.plot(years, pv4, color=nm.COLORS["blue"], linewidth=3.4, zorder=3)
+    ax.plot(years, pv8, color=nm.COLORS["rose"], linewidth=3.4, zorder=3)
+    ax.scatter([1, 30], [100 / 1.04, 100 / 1.04 ** 30], s=70, color=nm.COLORS["blue"], zorder=5)
+    ax.scatter([1, 30], [100 / 1.08, 100 / 1.08 ** 30], s=70, color=nm.COLORS["rose"], zorder=5)
+    ax.set_xlim(0, 31.5)
+    ax.set_xticks([0, 1, 5, 10, 15, 20, 25, 30])
+    ax.set_ylim(0, 104)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlabel(text["xlab"])
+    ax.set_ylabel(text["ylab"])
+    ax.text(1.5, 97.5, text["v96"], fontsize=25, fontweight="bold", color=nm.COLORS["blue"],
+            va="center", zorder=6)
+    ax.text(3.4, 93.5, text["v93"], fontsize=25, fontweight="bold", color=nm.COLORS["rose"],
+            va="center", zorder=6)
+    ax.text(29.3, 41, text["v31"], fontsize=25, fontweight="bold", color=nm.COLORS["blue"],
+            va="center", ha="right", zorder=6)
+    ax.text(29.3, 20, text["v10"], fontsize=25, fontweight="bold", color=nm.COLORS["rose"],
+            va="center", ha="right", zorder=6)
+    ax.text(15.5, 62, text["lab4"], fontsize=25, fontweight="bold", color=nm.COLORS["blue"], ha="center")
+    ax.text(13.5, 22, text["lab8"], fontsize=25, fontweight="bold", color=nm.COLORS["rose"], ha="center")
+    ax.text(14.0, 88, text["inner"], fontsize=21, color=nm.COLORS["muted"], style="italic",
+            ha="center", va="center", linespacing=1.5)
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(years, pv4, pv8, LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 08 — le miroir agit sur ce qu'il reflète (boucle de rétroaction)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_8 = '''def loop_texts(lang: str) -> dict:
+    """Cartes de la boucle (économie / marchés), conditions financières et légendes.
+    Loop cards (economy / markets), financial conditions and captions, localized."""
+    if lang == "fr":
+        return dict(
+            eco_title="L'ÉCONOMIE RÉELLE", eco_sub="croissance · inflation · emploi",
+            mkt_title="LES MARCHÉS", mkt_sub="actions · obligations · change",
+            out="données,\\nrésultats,\\ndécisions",
+            back="les conditions financières", channels="les trois chemins",
+            small=[("Patrimoine", "richesse perçue → dépense"),
+                   ("Crédit", "crédit cher → projets gelés"),
+                   ("Change", "exportations, prix importés")])
+    return dict(
+        eco_title="THE REAL ECONOMY", eco_sub="growth · inflation · jobs",
+        mkt_title="THE MARKETS", mkt_sub="stocks · bonds · currencies",
+        out="data,\\nresults,\\ndecisions",
+        back="financial conditions", channels="the three channels",
+        small=[("Wealth", "perceived wealth → spending"),
+               ("Credit", "costly credit → projects on hold"),
+               ("Exchange rates", "exports, import prices")])'''
+
+FIG_8 = '''from matplotlib.figure import Figure
+from matplotlib.patches import FancyArrowPatch
+
+LABELS = {
+    "fr": dict(
+        title="Le miroir agit sur ce qu'il reflète",
+        sub="Les prix d'actifs n'enregistrent pas seulement l'économie : ils la modifient en retour",
+        note="En régime conventionnel, la banque centrale agit surtout sur les taux à très court terme :\\n"
+             "le reste (taux longs, crédit, Bourse, change) passe pour l'essentiel par les marchés. Un taux immobilier\\n"
+             "dépend aussi du coût de financement et de la marge de la banque, du risque de l'emprunteur et de la réglementation."),
+    "en": dict(
+        title="The mirror acts on what it reflects",
+        sub="Asset prices do not just record the economy: they act back on it",
+        note="Under a conventional regime, the central bank acts mainly on very short-term rates:\\n"
+             "the rest (long rates, credit, the stock market, currencies) mostly passes through the markets. A mortgage rate\\n"
+             "also depends on the bank's funding cost and margin, the borrower's risk and regulation."),
+}
+
+def build_figure(content: dict, lang: str) -> Figure:
+    """Deux cartes reliées par une boucle (aller/retour) ; trois cartes de conditions."""
+    text = LABELS[lang]
+    fig = nm.figure(height_px=1140)
+    ax = nm.blank_axes(fig)
+
+    # Cartes centrales.
+    nm.card(ax, 595, 830, 680, 150, edge=nm.COLORS["blue"], lw=2.8, radius=22)
+    ax.text(935, 933, content["eco_title"], ha="center", va="center", fontsize=30,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(935, 878, content["eco_sub"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
+    nm.card(ax, 595, 165, 680, 150, edge=nm.COLORS["rose"], lw=2.8, radius=22)
+    ax.text(935, 268, content["mkt_title"], ha="center", va="center", fontsize=30,
+            fontweight="bold", color=nm.COLORS["text"])
+    ax.text(935, 213, content["mkt_sub"], ha="center", va="center", fontsize=24, color=nm.COLORS["muted"])
+
+    # Boucle : flèche descendante à droite (aller), montante à gauche (retour).
+    ax.add_patch(FancyArrowPatch((1255, 828), (1255, 317), connectionstyle="arc3,rad=-0.42",
+                 arrowstyle="-|>", mutation_scale=30, lw=3, color=nm.COLORS["muted"]))
+    ax.add_patch(FancyArrowPatch((615, 317), (615, 828), connectionstyle="arc3,rad=-0.42",
+                 arrowstyle="-|>", mutation_scale=30, lw=3, color=nm.COLORS["muted"]))
+    ax.text(1560, 615, content["out"], ha="center", va="center", fontsize=25,
+            color=nm.COLORS["text"], linespacing=1.4)
+    ax.text(620, 615, content["back"], ha="left", va="center", fontsize=25,
+            color=nm.COLORS["text"], linespacing=1.4)
+
+    # Trois cartes de conditions financières (à gauche).
+    ax.text(36, 735, content["channels"], ha="left", va="center", fontsize=26,
+            fontweight="bold", color=nm.COLORS["text"])
+    for i, (title, body) in enumerate(content["small"]):
+        y = 585 - i * 145
+        nm.card(ax, 36, y, 452, 110, edge=nm.COLORS["edge"], lw=2.2, radius=18)
+        ax.text(60, y + 68, title, ha="left", va="center", fontsize=25,
+                fontweight="bold", color=nm.COLORS["text"])
+        ax.text(60, y + 26, body, ha="left", va="center", fontsize=20, color=nm.COLORS["muted"])
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(loop_texts(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 09 — boussole, pas boule de cristal (deux colonnes)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_9 = '''def compass(lang: str) -> tuple[dict, dict]:
+    """Les deux colonnes : ce que la discipline permet / interdit d'espérer, localisées.
+    The two columns: what the discipline allows / forbids hoping for, localized."""
+    if lang == "fr":
+        left = dict(title="Elle permet", items=[
+            "savoir dans quel régime on investit :\\ninflation, taux, cycle",
+            "distinguer, dans une nouvelle, l'attendu\\nde la vraie surprise",
+            "garder son sang-froid dans la panique\\ncomme dans l'euphorie",
+            "voir quels risques un portefeuille\\nporte déjà"])
+        right = dict(title="Elle interdit d'espérer", items=[
+            "prédire le prochain mouvement\\ndes marchés",
+            "exploiter une régularité connue de tous :\\nelle est déjà dans les prix",
+            "un market timing gagnant\\nde façon répétée",
+            "une régularité toujours vraie :\\n2022 a affaibli la diversification habituelle"])
+        return left, right
+    left = dict(title="What it can do", items=[
+        "knowing which regime you are\\ninvesting in: inflation, rates, cycle",
+        "telling the expected from the real\\nsurprise in a piece of news",
+        "keeping your nerve in panic\\nand in euphoria",
+        "seeing which risks a portfolio\\nalready carries"])
+    right = dict(title="What it cannot promise", items=[
+        "predicting the next market\\nmove",
+        "exploiting a regularity everyone knows:\\nit is already in the price",
+        "market timing that wins\\nconsistently",
+        "a regularity that would always hold:\\n2022 weakened the usual diversification"])
+    return left, right'''
+
+FIG_9 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="Comprendre n\'est pas prédire",
+        sub="Ce que la macroéconomie financière permet, et ce qu'elle interdit d'espérer",
+        note="Deux mécanismes distincts : l'arbitrage tend à réduire l'avantage d'une régularité dès qu'elle est exploitée ;\\n"
+             "la réflexivité, elle, fait que les attentes modifient la réalité qu'elles cherchent à prévoir."),
+    "en": dict(
+        title="Understanding is not predicting",
+        sub="What financial macroeconomics can do, and what it cannot promise",
+        note="Two distinct mechanisms: arbitrage tends to erode a regularity's edge as soon as it is exploited;\\n"
+             "reflexivity arises when expectations change the very reality they try to predict."),
+}
+
+def build_figure(columns: tuple[dict, dict], lang: str) -> Figure:
+    """Deux grandes cartes (permet / interdit), quatre puces fléchées chacune."""
+    text = LABELS[lang]
+    left, right = columns
+    fig = nm.figure(height_px=1102)
+    ax = nm.blank_axes(fig)
+
+    top, bottom, w = 848, 155, 731
+    for x, color, col in [(96, nm.COLORS["blue"], left), (920, nm.COLORS["rose"], right)]:
+        nm.card(ax, x, bottom, w, top - bottom, edge=color, lw=2.8, radius=26)
+        ax.text(x + 50, top - 68, col["title"], ha="left", va="center", fontsize=30,
+                fontweight="bold", color=color)
+        for j, item in enumerate(col["items"]):
+            y = top - 192 - j * 130
+            ax.text(x + 48, y, "→", ha="left", va="center", fontsize=24, color=color)
+            ax.text(x + 96, y, item, ha="left", va="center", fontsize=22,
+                    color=nm.COLORS["muted"], linespacing=1.45)
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(compass(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Figure 10 — la carte du parcours (trois étapes, sous le bandeau de la mise en route)
+# ═════════════════════════════════════════════════════════════════════════════
+
+DATA_10 = '''def roadmap(lang: str) -> tuple[list[tuple[str, str, list[str]]], str]:
+    """Les étapes (numéro, titre, puces) et le bandeau de l'exemple, localisés.
+    The stages (number, title, bullets) and the example banner, localized."""
+    if lang == "fr":
+        stages = [
+            ("1", "Les bases", ["PIB & croissance", "monnaie", "inflation", "taux d'intérêt"]),
+            ("2", "La dynamique", ["cycle économique", "marché du travail", "indicateurs", "banques centrales"]),
+            ("3", "Politiques & marchés", ["politique monétaire", "budget & dette", "liquidité & crédit", "crises & régimes"]),
+        ]
+        banner = "Mise en route : elle finit par un exemple réel, de la COVID au choc de 2026"
+        return stages, banner
+    stages = [
+        ("1", "The basics", ["GDP & growth", "money", "inflation", "interest rates"]),
+        ("2", "Economic dynamics", ["business cycle", "labor market", "indicators", "central banks"]),
+        ("3", "Policies & markets", ["monetary policy", "fiscal policy & debt", "liquidity & credit", "crises & regimes"]),
+    ]
+    banner = "Getting started: it ends with a real example, from COVID to the 2026 shock"
+    return stages, banner'''
+
+FIG_10 = '''from matplotlib.figure import Figure
+
+LABELS = {
+    "fr": dict(
+        title="La carte du parcours",
+        sub="Du plus élémentaire au plus complet",
+        note=None),
+    "en": dict(
+        title="The roadmap",
+        sub="From the most elementary to the most complete",
+        note=None),
+}
+
+def build_figure(content: tuple, lang: str) -> Figure:
+    """Cartes numérotées reliées par des flèches, sous le bandeau de la mise en route."""
+    text = LABELS[lang]
+    stages, banner = content
+    fig = nm.figure(height_px=1004)
+    ax = nm.blank_axes(fig)
+
+    n, gap, x0, total = len(stages), 29, 80, 1619
+    card_w = (total - (n - 1) * gap) / n
+    top, bottom = 610, 180
+    cy = (top + bottom) / 2
+    for i, (num, title, bullets) in enumerate(stages):
+        x = x0 + i * (card_w + gap)
+        nm.card(ax, x, bottom, card_w, top - bottom, edge=nm.COLORS["blue"], lw=2.4, radius=22)
+        ax.text(x + 26, top - 58, num, ha="left", va="center", fontsize=30,
+                fontweight="bold", color=nm.COLORS["blue"])
+        ax.text(x + 66, top - 58, title, ha="left", va="center", fontsize=21,
+                fontweight="bold", color=nm.COLORS["text"])
+        for j, item in enumerate(bullets):
+            ax.text(x + 34, top - 148 - j * 66, "·  " + item, ha="left", va="center",
+                    fontsize=22, color=nm.COLORS["muted"])
+        if i < len(stages) - 1:
+            ax.annotate("", xy=(x + card_w + gap - 3, cy), xytext=(x + card_w + 3, cy),
+                        arrowprops=dict(arrowstyle="-|>", color=nm.COLORS["muted"], lw=2.4))
+
+    nm.card(ax, x0, 690, total, 92, edge=nm.COLORS["edge"], lw=2.0, radius=22)
+    ax.text(x0 + total / 2, 736, banner, ha="center", va="center",
+            fontsize=25, color=nm.COLORS["text"])
+
+    nm.header(fig, text["title"], text["sub"])
+    nm.footer(fig, text["note"])
+    return fig
+
+build_figure(roadmap(LANG), LANG)'''
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Assemblage
+# ═════════════════════════════════════════════════════════════════════════════
+
+META = dict(
+    num="1",
+    title_fr="Qu'est-ce que la macroéconomie financière ? Quand l'économie rencontre les marchés",
+    title_en="What Is Financial Macroeconomics? When the Economy Meets the Markets",
+    slug_fr="qu-est-ce-que-la-macroeconomie-financiere",
+    slug_en="what-is-financial-macroeconomics",
+)
+DIR = "macro/01-macroeconomie-financiere"
+
+FIGURES = [
+    dict(name="fig01-onde-de-choc",
+         fig_fr="Un chiffre tombe, tout se réajuste",
+         fig_en="One number lands, everything reprices",
+         live=False, data=DATA_1, fig=FIG_1),
+    dict(name="fig02-economie-marches",
+         fig_fr="Deux mondes, deux vitesses",
+         fig_en="Two worlds, two speeds",
+         live=False, data=DATA_2, fig=FIG_2),
+    dict(name="fig03-discipline-jonction",
+         fig_fr="Une discipline de jonction",
+         fig_en="A bridging discipline",
+         live=False, data=DATA_3, fig=FIG_3),
+    # ⚠️ Numérotation alignée sur le dépôt publié (nmlab-figures) et sur les badges
+    # Colab des articles 2/3 : fig04 = valeur actuelle, fig05 = fraction du prix.
+    # Ne pas réintervertir : les URL Colab des articles pointent sur ces noms.
+    dict(name="fig04-valeur-actuelle",
+         fig_fr="Ce que vaut aujourd'hui une promesse de 100 €",
+         fig_en="What a €100 promise is worth today",
+         live=False, data=DATA_5, fig=FIG_5),
+    dict(name="fig05-fraction-prix",
+         fig_fr="Le prix d'un actif est une fraction",
+         fig_en="An asset's price is a fraction",
+         live=False, data=DATA_4, fig=FIG_4),
+    dict(name="fig06-boucle-retroaction",
+         fig_fr="Le miroir agit sur ce qu'il reflète",
+         fig_en="The mirror acts on what it reflects",
+         live=False, data=DATA_8, fig=FIG_8),
+    dict(name="fig07-comprendre-pas-predire",
+         fig_fr="Comprendre n\'est pas prédire",
+         fig_en="Understanding is not predicting",
+         live=False, data=DATA_9, fig=FIG_9),
+    dict(name="fig08-carte-parcours",
+         fig_fr="La carte du parcours",
+         fig_en="The roadmap",
+         live=False, data=DATA_10, fig=FIG_10),
+]
+
+
+if __name__ == "__main__":
+    nb_kit.test_all(FIGURES, "out1new")
+    nb_kit.build_all(META, DIR, FIGURES)

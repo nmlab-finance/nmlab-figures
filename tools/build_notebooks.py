@@ -22,19 +22,19 @@ RAW = "https://raw.githubusercontent.com/nmlab-finance/nmlab-figures/main/nmlab_
 # Un chapitre = dossier de notebooks + méta pour la cellule d'introduction.
 CHAPTERS = {
     "18": dict(
-        dir="macro/18-atelier-donnees-fred",
+        dir="ateliers/decouvrir-fred",
         title_fr="Atelier données : découvrir FRED, l'entrepôt de la Réserve fédérale",
         title_en="Data Workshop: Discovering FRED, the Federal Reserve's Warehouse",
         slug_fr="atelier-donnees-decouvrir-fred",
         slug_en="data-workshop-discovering-fred"),
     "19": dict(
-        dir="macro/19-premier-script-python",
+        dir="ateliers/premier-script-python",
         title_fr="Premier script Python : charger une série FRED et la tracer en dix lignes",
         title_en="Your First Python Script: Load a FRED Series and Plot It in Ten Lines",
         slug_fr="premier-script-python-fred",
         slug_en="first-python-script-fred"),
     "20": dict(
-        dir="macro/20-croissance-deja-anticipee",
+        dir="macro/17-croissance-deja-anticipee",
         title_fr="La croissance déjà anticipée : pourquoi elle est souvent dans les cours",
         title_en="Growth Already Anticipated: Why It's Often Already in the Price",
         slug_fr="croissance-deja-anticipee-dans-les-cours",
@@ -970,62 +970,62 @@ NOTEBOOKS = {
         intro_md("18", "De 30 séries par modem à 845 000", "From 30 series by modem to 845,000"),
         [SETUP, DATA_01, FIG_01],
     ),
-    f"{DIR_18}/fig02-recession-bands.ipynb": (
+    f"{DIR_18}/fig03-recession-bands.ipynb": (
         intro_md("18", "Ce que vous saurez fabriquer en trois clics",
                  "What you'll be able to make in three clicks"),
         [SETUP, DATA_02, FIG_02],
     ),
-    f"{DIR_18}/fig03-transformations.ipynb": (
+    f"{DIR_18}/fig04-transformations.ipynb": (
         intro_md("18", "La même série, deux histoires", "The same series, two stories"),
         [SETUP, DATA_03, FIG_03],
     ),
-    f"{DIR_18}/fig04-trousse-depart.ipynb": (
+    f"{DIR_18}/fig05-trousse-depart.ipynb": (
         intro_md("18", "La trousse de départ du macro-observateur",
                  "The macro-watcher's starter kit", live=False),
         [SETUP, DATA_04, FIG_04],
     ),
-    f"{DIR_18}/fig05-cousins-fred.ipynb": (
+    f"{DIR_18}/fig07-cousins-fred.ipynb": (
         intro_md("18", "FRED n'est pas seul : ses cousins", "FRED is not alone: its cousins",
                  live=False),
         [SETUP, DATA_05, FIG_05],
     ),
     # ── Chapitre 19 — Premier script Python ──────────────────────────────────
-    f"{DIR_19}/fig01-pib-reel.ipynb": (
+    f"{DIR_19}/fig02-pib-reel.ipynb": (
         intro_md("19", "Ce que produisent huit lignes de Python",
                  "What eight lines of Python produce"),
         [SETUP, DATA_19_01, FIG_19_01],
     ),
-    f"{DIR_19}/fig02-glissement-annuel.ipynb": (
+    f"{DIR_19}/fig04-glissement-annuel.ipynb": (
         intro_md("19", "Une ligne de plus, une autre histoire", "One more line, another story"),
         [SETUP, DATA_19_02, FIG_19_02],
     ),
-    f"{DIR_19}/fig03-bandes-recession.ipynb": (
+    f"{DIR_19}/fig05-bandes-recession.ipynb": (
         intro_md("19", "Une boucle de plus, et le cycle apparaît",
                  "One more loop, and the cycle appears"),
         [SETUP, DATA_19_03, FIG_19_03],
     ),
-    f"{DIR_19}/fig05-pourquoi-coder.ipynb": (
+    f"{DIR_19}/fig01-pourquoi-coder.ipynb": (
         intro_md("19", "Pourquoi coder, après la souris", "Why code, after the mouse",
                  live=False),
         [SETUP, DATA_19_05, FIG_19_05],
     ),
     # ── Chapitre 20 — La croissance déjà anticipée ───────────────────────────
-    f"{DIR_20}/fig02-croissance-facturee.ipynb": (
+    f"{DIR_20}/fig03-croissance-facturee.ipynb": (
         intro_md("20", "La croissance espérée est facturée d'avance",
                  "Expected growth is billed upfront", live=False),
         [SETUP, DATA_20_02, FIG_20_02],
     ),
-    f"{DIR_20}/fig03-cape-rendement.ipynb": (
+    f"{DIR_20}/fig04-cape-rendement.ipynb": (
         intro_md("20", "Plus vous payez cher, moins vous gagnez",
                  "The more you pay, the less you earn", source=SHILLER_SRC),
         [SETUP, SHILLER_DATA, FIG_20_03],
     ),
-    f"{DIR_20}/fig04-cape-histoire.ipynb": (
+    f"{DIR_20}/fig05-cape-histoire.ipynb": (
         intro_md("20", "Le futur est déjà, en grande partie, dans les cours",
                  "The future is already, largely, in the price", source=SHILLER_SRC),
         [SETUP, SHILLER_DATA, FIG_20_04],
     ),
-    f"{DIR_20}/fig05-recession-attendue.ipynb": (
+    f"{DIR_20}/fig06-recession-attendue.ipynb": (
         intro_md("20", "La récession que tout le monde attendait",
                  "The recession everyone was expecting", live=False),
         [SETUP, DATA_20_05, FIG_20_05],
