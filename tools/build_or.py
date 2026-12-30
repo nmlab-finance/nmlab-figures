@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notebooks de l'enquête « L'or monte-t-il parce que les monnaies s'effondrent ? ».
+"""Notebooks de l'enquête « Prix de l'or : sa hausse vient-elle vraiment de l'effondrement des monnaies ? ».
 
 Dix figures, numérotées comme dans l'article (le nom de fichier suit ce numéro) :
 
@@ -18,8 +18,8 @@ import sys
 sys.path.insert(0, "/home/claudeagent/cms-workspace/nmlab-figures-tools")
 import nb_kit
 
-META = dict(num="", title_fr="L'or monte-t-il parce que les monnaies s'effondrent ?",
-            title_en="Is gold rising because currencies are collapsing?",
+META = dict(num="", title_fr="Prix de l'or : sa hausse vient-elle vraiment de l'effondrement des monnaies ?",
+            title_en="The Price of Gold: Does Its Rise Really Come from Collapsing Currencies?",
             slug_fr="prix-de-l-or-et-effondrement-des-monnaies",
             slug_en="prix-de-l-or-et-effondrement-des-monnaies")
 
